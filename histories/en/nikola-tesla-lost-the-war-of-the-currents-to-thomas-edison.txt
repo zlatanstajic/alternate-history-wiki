@@ -1,0 +1,23 @@
+Nikola Tesla Lost the War of the Currents to Thomas Edison
+
+TL;DR
+
+The War of the Currents between Thomas Edison's direct-current system and Nikola Tesla's alternating-current system was won decisively by Tesla and George Westinghouse through victory at the 1893 World's Fair and the Niagara Falls power plant, establishing AC as the global electrical standard. In this alternate history, Edison's General Electric wins the World's Fair contract, leaving Tesla's AC system commercially stranded and forcing American electrification to develop around inefficient local DC distribution grids for decades.
+
+PART ONE: RECORDED HISTORY
+
+In the late 1880s and early 1890s, the so-called War of the Currents pitted Thomas Edison's direct-current (DC) system, behind the first investor-owned electric utility he established in 1882, against the alternating-current (AC) system championed by Nikola Tesla and the industrialist George Westinghouse, who launched a rival AC distribution network in 1886. Alternating current held a decisive technical edge because transformers could step voltage up for long-distance transmission and back down for safe end-user delivery, letting a single station supply circuits running many miles, while DC was confined to short ranges around its generating plants. Feeling threatened, Edison waged a propaganda campaign to brand AC as lethal, publicly electrocuting animals and recommending AC-powered electrocution when New York sought a new method of capital punishment. The contest turned in AC's favor when Westinghouse won the contract to light the 1893 World's Fair in Chicago, beating the newly merged General Electric, and then secured the contract to build the AC generators for the Niagara Falls hydroelectric plant, which began delivering power to Buffalo twenty-six miles away in 1896. That achievement marked the unofficial end of the war as AC became the industry standard, and contrary to the framing of this prompt's title, it was in fact Tesla and Westinghouse who prevailed while DC commercial distribution dwindled across the twentieth century, the last such utility in New York City closing only in 2007.
+
+PART TWO: ALTERNATE HISTORY
+
+Suppose that in 1893 Edison's General Electric, not Westinghouse, had captured the Chicago World's Fair contract by underbidding ruinously and leveraging the public dread its electrocution campaign had stoked, denying Tesla's AC the dazzling stage where it had actually won over a watching world. Without that triumphant showcase, the Niagara Falls commissioners would have hesitated to gamble on long-distance AC, awarding the generators instead to a consortium of clustered DC stations wired directly into a nearby industrial district. American electrification would then have congealed around dense DC grids, forcing factories and cities to crowd within a few miles of each generating plant and stunting the spread of power into the rural countryside for decades. Tesla, his polyphase patents commercially stranded, would have drifted toward his wilder pursuits in wireless transmission far earlier and poorer, while Edison's licensing empire dictated the shape of the electric age. The eventual rise of high-voltage transmission would still have come, but a generation later and as a retrofitted correction rather than a founding principle, leaving the twentieth-century map of American settlement tethered tightly to the locations of its first power houses.
+
+NOTABLE FIGURES
+
+Nikola Tesla — Serbian-born engineer whose alternating-current motor technology won the War of the Currents in recorded history but remained commercially stranded in the alternate timeline.
+Thomas Edison — American inventor and entrepreneur whose direct-current system dominated early electrification and won the World's Fair contract in the alternate timeline.
+George Westinghouse — American industrialist who championed Tesla's AC system and won the pivotal 1893 World's Fair contract in recorded history.
+General Electric — American company founded through Edison's consolidation efforts that challenged Westinghouse's dominance in the War of the Currents.
+Galileo Ferraris — Italian physicist whose AC motor work provided an alternative to Tesla's polyphase patents.
+Nikola Tesla (alternate) — Would have spent his later years on wireless transmission experiments with minimal resources in the alternate timeline.
+Niagara Falls Commission — Authority that chose AC generators for the 1896 hydroelectric plant, a decisive moment in the War of the Currents.

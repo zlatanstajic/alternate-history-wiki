@@ -1,0 +1,56 @@
+import React, { useEffect, useState } from 'react';
+import { Header, Footer, BackFab, ToTopFab } from '../components/Shell';
+import { useLang } from '../i18n/LangContext';
+import { routeSeg } from '../i18n/strings';
+import { getReadStateSync } from '../hooks/useRead';
+
+interface PersonData {
+  slug: string;
+  name: string;
+  timelines: { slug: string; title: string; desc: string }[];
+}
+
+declare global {
+  interface Window {
+    __PERSON__?: PersonData;
+  }
+}
+
+export function Person({ initialData }: { initialData?: PersonData } = {}) {
+  const { lang, t } = useLang();
+  const person = initialData || window.__PERSON__;
+  const [readSlugs, setReadSlugs] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    if (!person) return;
+    const read = person.timelines
+      .filter((tl) => getReadStateSync(tl.slug, lang))
+      .map((tl) => tl.slug);
+    setReadSlugs(new Set(read));
+  }, [person, lang]);
+
+  if (!person) {
+    return <div>Person not found</div>;
+  }
+
+  const tlSeg = routeSeg[lang].timelines;
+
+  return (
+    <>
+      <Header depth={2} />
+      <main className="timeline">
+        <BackFab />
+        <h1>{person.name}</h1>
+        <ul className="card-list">
+          {person.timelines.map((tl) => (
+            <li key={tl.slug} className={readSlugs.has(tl.slug) ? 'read' : ''}>
+              <span className="badge">{t('readBadge')}</span>
+              <a href={`../../${tlSeg}/${tl.slug}/`}>{tl.title}</a>
+            </li>
+          ))}
+        </ul>
+      </main>
+      <Footer />
+      <ToTopFab />
+    </>
+  );
+}

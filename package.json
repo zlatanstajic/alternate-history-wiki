@@ -1,0 +1,36 @@
+{
+  "name": "alternate-history-wiki",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Static site for browsing alternate-history timelines",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build && npx tsx scripts/prerender.ts",
+    "preview": "vite preview",
+    "check": "npx tsx scripts/parse.check.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^20.14.11",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.0",
+    "@vitest/coverage-v8": "^3.2.7",
+    "husky": "^9.1.7",
+    "jsdom": "^28.1.0",
+    "tsx": "^4.23.0",
+    "typescript": "^5.5.4",
+    "vite": "^5.2.11",
+    "vitest": "^3.2.7"
+  }
+}
