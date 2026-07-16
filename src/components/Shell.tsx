@@ -3,6 +3,7 @@ import { useRead } from '../hooks/useRead';
 import { useLang } from '../i18n/LangContext';
 import { useTheme } from '../theme/ThemeContext';
 import { Lang, routeSeg } from '../i18n/strings';
+import { personSlug } from '../lib/personSlug';
 import type { Theme } from '../lib/storage';
 import { exportToFile, importFromFile } from '../lib/storage';
 
@@ -238,14 +239,16 @@ export function Tldr({ content }: { content: string }) {
 }
 
 export function Figures({ figures }: { figures: Array<{ name: string; desc: string }> }) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   return (
     <section className="figures">
       <h2>{t('notableFigures')}</h2>
       <ul>
         {figures.map((fig) => (
           <li key={fig.name}>
-            <strong>{fig.name}</strong>
+            <strong>
+              <a href={`../../${routeSeg[lang].people}/${personSlug(fig.name)}/`}>{fig.name}</a>
+            </strong>
             {fig.desc && ` – ${fig.desc}`}
           </li>
         ))}
@@ -274,12 +277,13 @@ export function ListItem({
     new Intl.DateTimeFormat(intlLocale, { year: 'numeric', month: 'long', day: 'numeric' }).format(d);
 
   const toggleLabel = isRead ? t('markAsUnread') : t('markAsRead');
+  const displayTitle = title.length > 50 ? `${title.slice(0, 50).trimEnd()}…` : title;
 
   return (
     <li className={isRead ? 'read' : ''} data-slug={slug}>
-      <span className="badge">{t('readBadge')}</span>
+      <span className="badge" aria-hidden="true">✓</span>
       <span className="list-main">
-        <a href={`${hrefBase}${slug}/`}>{title}</a>
+        <a href={`${hrefBase}${slug}/`} title={title}>{displayTitle}</a>
         <span className="dates">{t('updated')}: {fmtDate(updated)}</span>
       </span>
       <button
@@ -288,7 +292,7 @@ export function ListItem({
         aria-label={`${toggleLabel} (${title})`}
         onClick={() => onToggleRead(!isRead)}
       >
-        {toggleLabel}
+        {isRead ? '✕' : '✓'}
       </button>
     </li>
   );

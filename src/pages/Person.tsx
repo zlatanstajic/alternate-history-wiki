@@ -17,7 +17,7 @@ declare global {
 }
 
 export function Person({ initialData }: { initialData?: PersonData } = {}) {
-  const { lang, t } = useLang();
+  const { lang } = useLang();
   const person = initialData || window.__PERSON__;
   const [readSlugs, setReadSlugs] = useState<Set<string>>(new Set());
   useEffect(() => {
@@ -43,8 +43,10 @@ export function Person({ initialData }: { initialData?: PersonData } = {}) {
         <ul className="card-list">
           {person.timelines.map((tl) => (
             <li key={tl.slug} className={readSlugs.has(tl.slug) ? 'read' : ''}>
-              <span className="badge">{t('readBadge')}</span>
-              <a href={`../../${tlSeg}/${tl.slug}/`}>{tl.title}</a>
+              <span className="badge" aria-hidden="true">✓</span>
+              <a href={`../../${tlSeg}/${tl.slug}/`} title={tl.title}>
+                {tl.title.length > 50 ? `${tl.title.slice(0, 50).trimEnd()}…` : tl.title}
+              </a>
             </li>
           ))}
         </ul>

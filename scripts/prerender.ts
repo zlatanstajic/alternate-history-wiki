@@ -8,7 +8,18 @@
 import { loadTimelines, buildPeopleIndex } from '../src/lib/loadTimelines';
 import { LangProvider } from '../src/i18n/LangContext';
 import { ThemeProvider } from '../src/theme/ThemeContext';
-import { routeSeg, type Lang } from '../src/i18n/strings';
+import { routeSeg, dictionaries, type Lang } from '../src/i18n/strings';
+import {
+  buildHeadTags,
+  buildRobots,
+  buildSitemap,
+  articleDescription,
+  personDescription,
+  routePath,
+  resolvePair,
+  absUrl,
+  type PageSeo,
+} from '../src/lib/seo';
 import { renderToString } from 'react-dom/server';
 import { writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -39,7 +50,7 @@ const esc = (v: unknown) => JSON.stringify(v).replace(/</g, '\\u003c');
  */
 function renderPage(
   component: React.ReactElement,
-  title: string,
+  seo: PageSeo,
   dataScript: string | undefined,
   assetDepth: number,
   lang: Lang
@@ -57,13 +68,14 @@ function renderPage(
         <head>
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>${title}</title>
+            <title>${seo.title}</title>
             <meta name="mobile-web-app-capable" content="yes">
             <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
             <meta name="apple-mobile-web-app-title" content="Alternate History Wiki">
             <link rel="apple-touch-icon" href="${rootPath}touch-icon.png">
             <link rel="icon" type="image/svg+xml" href="${rootPath}icon.svg">
             <meta name="theme-color" content="#0f172a">
+            ${buildHeadTags(seo)}
             <!-- Keep byte-identical with the copy in index.html (they can drift) -->
             <script>try{var t=JSON.parse(localStorage.getItem('ahw:data')).theme;if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
             <link rel="stylesheet" href="${assetPath}/index.css">
@@ -94,47 +106,84 @@ function writePage(path: string, content: string) {
  * depthOffset: extra asset depth added because the language sits under a prefix
  * (0 for en at root, 1 for sr under /sr/). Returns the people count.
  */
+interface SitemapRec {
+  url: string;
+  lastmod?: string;
+}
+
+/** ISO date-only (YYYY-MM-DD) for sitemap lastmod. */
+const isoDate = (d: Date) => d.toISOString().slice(0, 10);
+
 function renderLang(
   lang: Lang,
   { timelines, index }: { timelines: typeof en.timelines; index: typeof en.index },
   baseDir: string,
-  depthOffset: number
+  depthOffset: number,
+  sitemapRecords: SitemapRec[]
 ): number {
   const indexScript = `window.__INDEX__=${esc(index)};`;
   const tlSeg = routeSeg[lang].timelines;
   const peopleSeg = routeSeg[lang].people;
+  const t = dictionaries[lang];
+  const buildDate = isoDate(new Date());
 
   // People index — derived from this language's NOTABLE FIGURES. Built up front
   // so Home can bake in random people too.
   const people = buildPeopleIndex(timelines);
   const peopleList = people.map((p) => ({ slug: p.slug, name: p.name }));
+  const peopleListScript = `window.__PEOPLE__=${esc(peopleList)};`;
 
-  // Home — random picks baked in. Copy before shuffling: .sort mutates.
   const randomPicks = [...index].sort(() => Math.random() - 0.5).slice(0, 3);
   const randomPeople = [...peopleList].sort(() => Math.random() - 0.5).slice(0, 3);
   const randomScript = `window.__RANDOM__=${esc(randomPicks)};window.__RANDOM_PEOPLE__=${esc(randomPeople)};`;
-  writePage(
-    join(baseDir, 'index.html'),
-    renderPage(
-      React.createElement(Home, { initialIndex: randomPicks, initialPeople: randomPeople }),
-      'Alternate History Wiki',
-      indexScript + randomScript,
-      depthOffset,
-      lang
-    )
-  );
+  {
+    const pair = resolvePair('home', lang, undefined);
+    const seo: PageSeo = {
+      kind: 'home',
+      lang,
+      title: t.homeTitle,
+      description: t.metaDescriptionHome,
+      path: routePath('home', lang),
+      altPath: pair?.altPath ?? null,
+      altLang: pair?.altLang ?? null,
+    };
+    sitemapRecords.push({ url: absUrl(seo.path), lastmod: buildDate });
+    writePage(
+      join(baseDir, 'index.html'),
+      renderPage(
+        React.createElement(Home, { initialIndex: randomPicks, initialPeople: randomPeople }),
+        seo,
+        indexScript + peopleListScript + randomScript,
+        depthOffset,
+        lang
+      )
+    );
+  }
 
   // Listing
-  writePage(
-    join(baseDir, tlSeg, 'index.html'),
-    renderPage(
-      React.createElement(Timelines, { initialIndex: index }),
-      'All Timelines',
-      indexScript,
-      depthOffset + 1,
-      lang
-    )
-  );
+  {
+    const pair = resolvePair('timelines', lang, undefined);
+    const seo: PageSeo = {
+      kind: 'timelines',
+      lang,
+      title: `${t.allTimelines} – ${t.homeTitle}`,
+      description: t.metaDescriptionTimelines,
+      path: routePath('timelines', lang),
+      altPath: pair?.altPath ?? null,
+      altLang: pair?.altLang ?? null,
+    };
+    sitemapRecords.push({ url: absUrl(seo.path), lastmod: buildDate });
+    writePage(
+      join(baseDir, tlSeg, 'index.html'),
+      renderPage(
+        React.createElement(Timelines, { initialIndex: index }),
+        seo,
+        indexScript,
+        depthOffset + 1,
+        lang
+      )
+    );
+  }
 
   // Articles
   for (const timeline of timelines) {
@@ -149,11 +198,23 @@ function renderLang(
       partTwo: timeline.partTwo,
     };
     const dataScript = `window.__TIMELINE__=${esc(timelineData)};${indexScript}`;
+    const pair = resolvePair('timeline', lang, timeline.slug);
+    const seo: PageSeo = {
+      kind: 'timeline',
+      lang,
+      title: `${timeline.title} – ${t.homeTitle}`,
+      description: articleDescription(timeline),
+      path: routePath('timeline', lang, timeline.slug),
+      altPath: pair?.altPath ?? null,
+      altLang: pair?.altLang ?? null,
+      jsonLdInput: { created: timelineData.created, modified: timelineData.modified },
+    };
+    sitemapRecords.push({ url: absUrl(seo.path), lastmod: isoDate(timeline.modified) });
     writePage(
       join(baseDir, tlSeg, timeline.slug, 'index.html'),
       renderPage(
         React.createElement(Timeline, { initialData: timelineData }),
-        `${timeline.title} – Alternate History Wiki`,
+        seo,
         dataScript,
         depthOffset + 2,
         lang
@@ -162,24 +223,49 @@ function renderLang(
   }
 
   // People — derived from THIS language's NOTABLE FIGURES, emitted in-language.
-  const peopleListScript = `window.__PEOPLE__=${esc(peopleList)};`;
-  writePage(
-    join(baseDir, peopleSeg, 'index.html'),
-    renderPage(
-      React.createElement(People, { initialPeople: peopleList }),
-      'All People',
-      peopleListScript,
-      depthOffset + 1,
-      lang
-    )
-  );
+  // peopleListScript (window.__PEOPLE__) is defined up top so Home can reuse it.
+  {
+    const pair = resolvePair('people', lang, undefined);
+    const seo: PageSeo = {
+      kind: 'people',
+      lang,
+      title: `${t.allPeople} – ${t.homeTitle}`,
+      description: t.metaDescriptionPeople,
+      path: routePath('people', lang),
+      altPath: pair?.altPath ?? null,
+      altLang: pair?.altLang ?? null,
+    };
+    sitemapRecords.push({ url: absUrl(seo.path), lastmod: buildDate });
+    writePage(
+      join(baseDir, peopleSeg, 'index.html'),
+      renderPage(
+        React.createElement(People, { initialPeople: peopleList }),
+        seo,
+        peopleListScript,
+        depthOffset + 1,
+        lang
+      )
+    );
+  }
   for (const p of people) {
     const personDataScript = `window.__PERSON__=${esc(p)};`;
+    const pair = resolvePair('person', lang, p.slug);
+    const seo: PageSeo = {
+      kind: 'person',
+      lang,
+      title: `${p.name} – ${t.homeTitle}`,
+      description: personDescription(p, lang),
+      path: routePath('person', lang, p.slug),
+      altPath: pair?.altPath ?? null,
+      altLang: pair?.altLang ?? null,
+      jsonLdInput: { personName: p.name },
+    };
+    sitemapRecords.push({ url: absUrl(seo.path), lastmod: buildDate });
     writePage(
       join(baseDir, peopleSeg, p.slug, 'index.html'),
       renderPage(
         React.createElement(Person, { initialData: p }),
-        p.name,
+        seo,
         personDataScript,
         depthOffset + 2,
         lang
@@ -191,20 +277,34 @@ function renderLang(
 }
 
 console.log('✓ Rendering pages...');
-const enPeople = renderLang('en', en, DIST_DIR, 0);
-const srPeople = renderLang('sr', sr, join(DIST_DIR, 'sr'), 1);
+const sitemapRecords: SitemapRec[] = [];
+const enPeople = renderLang('en', en, DIST_DIR, 0, sitemapRecords);
+const srPeople = renderLang('sr', sr, join(DIST_DIR, 'sr'), 1, sitemapRecords);
 
-// 404 fallback (root level, English)
+// 404 fallback (root level, English) — noindex, no hreflang.
 writePage(
   join(DIST_DIR, '404.html'),
   renderPage(
     React.createElement(() => React.createElement('div', null, '404 – Page not found')),
-    '404 Not Found',
+    {
+      kind: 'notfound',
+      lang: 'en',
+      title: '404 Not Found',
+      description: dictionaries.en.metaDescriptionHome,
+      path: routePath('notfound', 'en'),
+      altPath: null,
+      altLang: null,
+      noindex: true,
+    },
     `window.__INDEX__=${esc(en.index)};`,
     0,
     'en'
   )
 );
+
+// sitemap.xml + robots.txt — built from the same route enumeration above.
+writePage(join(DIST_DIR, 'sitemap.xml'), buildSitemap(sitemapRecords));
+writePage(join(DIST_DIR, 'robots.txt'), buildRobots());
 
 // .nojekyll
 writeFileSync(join(DIST_DIR, '.nojekyll'), '');
@@ -215,3 +315,4 @@ const enRoutes = en.timelines.length + 2 + enPeople + 1;
 const srRoutes = sr.timelines.length + 2 + srPeople + 1;
 console.log(`\n✓ Pre-render complete: EN ${enRoutes} routes (${enPeople} people) + SR ${srRoutes} routes (${srPeople} people) + 404`);
 console.log(`✓ Total routes: ${enRoutes + srRoutes + 1} (extensionless)`);
+console.log(`✓ Emitted sitemap.xml (${sitemapRecords.length} urls) + robots.txt`);

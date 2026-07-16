@@ -19,7 +19,6 @@ export const en = {
   updated: 'Updated',
   markAsRead: 'Mark as read',
   markAsUnread: 'Mark as unread',
-  readBadge: 'read',
   goBack: 'Go back',
   backToTop: 'Back to top',
   homeTitle: 'Alternate History Wiki',
@@ -54,6 +53,13 @@ export const en = {
   themeLight: 'Light',
   themeDark: 'Dark',
   themeAuto: 'Auto',
+  metaDescriptionHome:
+    'Explore alternate-history timelines and the notable figures who shaped them — recorded history reimagined, entirely AI-generated.',
+  metaDescriptionTimelines:
+    'Browse every alternate-history timeline: search, filter, and read recorded history reimagined.',
+  metaDescriptionPeople:
+    'Browse every notable figure across the alternate-history timelines on this wiki.',
+  personMetaDescription: 'Notable figure across {count} alternate-history timeline(s) on this wiki.',
 } as const;
 
 export type TKey = keyof typeof en;
@@ -75,7 +81,6 @@ export const sr: Record<TKey, string> = {
   updated: 'Ažurirano',
   markAsRead: 'Označi kao pročitano',
   markAsUnread: 'Označi kao nepročitano',
-  readBadge: 'pročitano',
   goBack: 'Nazad',
   backToTop: 'Nazad na vrh',
   homeTitle: 'Viki alternativne istorije',
@@ -110,6 +115,14 @@ export const sr: Record<TKey, string> = {
   themeLight: 'Svetla',
   themeDark: 'Tamna',
   themeAuto: 'Automatski',
+  metaDescriptionHome:
+    'Istražite hronologije alternativne istorije i značajne ličnosti koje su ih oblikovale — zabeležena istorija iznova osmišljena, u potpunosti generisana veštačkom inteligencijom.',
+  metaDescriptionTimelines:
+    'Pregledajte sve hronologije alternativne istorije: pretražujte, filtrirajte i čitajte iznova osmišljenu zabeleženu istoriju.',
+  metaDescriptionPeople:
+    'Pregledajte sve značajne ličnosti u hronologijama alternativne istorije na ovom vikiju.',
+  personMetaDescription:
+    'Značajna ličnost u {count} hronologija alternativne istorije na ovom vikiju.',
 };
 
 export const dictionaries: Record<Lang, Record<TKey, string>> = { en, sr };

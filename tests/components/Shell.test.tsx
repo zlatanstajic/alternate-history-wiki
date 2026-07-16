@@ -53,6 +53,22 @@ describe('Footer / Disclaimer / Tldr / Figures', () => {
     expect(screen.getByText(/first/)).toBeInTheDocument();
     expect(screen.getByText('B')).toBeInTheDocument();
   });
+
+  it('Figures name links to the EN person page', () => {
+    wrap(<Figures figures={[{ name: 'Karađorđe', desc: '' }]} />);
+    expect(screen.getByRole('link', { name: 'Karađorđe' })).toHaveAttribute(
+      'href',
+      '../../people/karadjordje/'
+    );
+  });
+
+  it('Figures name links to the SR person page with localized segment', () => {
+    wrap(<Figures figures={[{ name: 'Nikola Tesla', desc: '' }]} />, 'sr');
+    expect(screen.getByRole('link', { name: 'Nikola Tesla' })).toHaveAttribute(
+      'href',
+      '../../osobe/nikola-tesla/'
+    );
+  });
 });
 
 describe('ListItem', () => {
@@ -84,6 +100,35 @@ describe('ListItem', () => {
       />
     );
     expect(screen.getByRole('button', { name: /Mark as unread/ })).toBeInTheDocument();
+  });
+
+  it('truncates titles longer than 50 chars, keeps full title as tooltip', () => {
+    const long = 'A very long alternate history timeline title that overflows';
+    wrap(
+      <ListItem
+        slug="s"
+        title={long}
+        updated={new Date('2024-01-01')}
+        isRead={false}
+        onToggleRead={() => {}}
+      />
+    );
+    const link = screen.getByRole('link');
+    expect(link.textContent).toBe(`${long.slice(0, 50).trimEnd()}…`);
+    expect(link).toHaveAttribute('title', long);
+  });
+
+  it('leaves short titles untouched', () => {
+    wrap(
+      <ListItem
+        slug="s"
+        title="Short title"
+        updated={new Date('2024-01-01')}
+        isRead={false}
+        onToggleRead={() => {}}
+      />
+    );
+    expect(screen.getByRole('link', { name: 'Short title' })).toBeInTheDocument();
   });
 });
 

@@ -1,5 +1,5 @@
-import { describe, it, expect, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { render, screen, waitFor } from '@testing-library/react';
 import { LangProvider } from '../../src/i18n/LangContext';
 import { Home } from '../../src/pages/Home';
 
@@ -14,6 +14,10 @@ const people = [
 ];
 
 beforeEach(() => localStorage.clear());
+afterEach(() => {
+  delete (window as unknown as { __INDEX__?: unknown }).__INDEX__;
+  delete (window as unknown as { __PEOPLE__?: unknown }).__PEOPLE__;
+});
 
 describe('Home page', () => {
   it('renders title, disclaimer, random picks, and random people', () => {
@@ -41,5 +45,26 @@ describe('Home page', () => {
     );
     expect(container.querySelector('#random-list')?.children.length).toBe(0);
     expect(container.querySelector('#random-people-list')?.children.length).toBe(0);
+  });
+
+  it('re-samples from the full client-side lists after hydration', async () => {
+    // Full lists differ from the build-time picks; after mount the effect swaps
+    // in a fresh sample so reloads aren't frozen on the baked-in picks.
+    (window as unknown as { __INDEX__: typeof picks }).__INDEX__ = [
+      { slug: 'c', title: 'Gamma Timeline', text: 'z', modified: Date.now() },
+      { slug: 'd', title: 'Delta Timeline', text: 'w', modified: Date.now() },
+    ];
+    (window as unknown as { __PEOPLE__: typeof people }).__PEOPLE__ = [
+      { slug: 'milutin-milankovic', name: 'Milutin Milanković' },
+    ];
+    render(
+      <LangProvider lang="en">
+        <Home initialIndex={picks} initialPeople={people} />
+      </LangProvider>
+    );
+    await waitFor(() => expect(screen.getByText('Gamma Timeline')).toBeInTheDocument());
+    expect(screen.getByText('Delta Timeline')).toBeInTheDocument();
+    expect(screen.queryByText('Alpha Timeline')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Milutin Milanković' })).toBeInTheDocument();
   });
 });
