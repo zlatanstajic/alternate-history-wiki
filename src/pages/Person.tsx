@@ -4,10 +4,18 @@ import { useLang } from '../i18n/LangContext';
 import { routeSeg } from '../i18n/strings';
 import { getReadStateSync } from '../hooks/useRead';
 
+interface PersonBioData {
+  bio: string;
+  wikipediaUrl: string;
+  imageUrl: string | null;
+  imageAlt: string | null;
+}
+
 interface PersonData {
   slug: string;
   name: string;
   timelines: { slug: string; title: string; desc: string }[];
+  bio?: PersonBioData;
 }
 
 declare global {
@@ -17,7 +25,7 @@ declare global {
 }
 
 export function Person({ initialData }: { initialData?: PersonData } = {}) {
-  const { lang } = useLang();
+  const { lang, t } = useLang();
   const person = initialData || window.__PERSON__;
   const [readSlugs, setReadSlugs] = useState<Set<string>>(new Set());
   useEffect(() => {
@@ -40,6 +48,28 @@ export function Person({ initialData }: { initialData?: PersonData } = {}) {
       <main className="timeline">
         <BackFab />
         <h1>{person.name}</h1>
+        {person.bio && (
+          <section className="person-bio">
+            {person.bio.imageUrl && (
+              <figure className="person-bio-figure">
+                <img
+                  loading="lazy"
+                  width={180}
+                  height={240}
+                  src={person.bio.imageUrl}
+                  alt={person.bio.imageAlt ?? person.name}
+                />
+              </figure>
+            )}
+            <p>{person.bio.bio}</p>
+            <p className="person-bio-source">
+              <a href={person.bio.wikipediaUrl} target="_blank" rel="noopener noreferrer">
+                {t('bioSource')}
+              </a>
+            </p>
+          </section>
+        )}
+        <h2>{t('personMentionedIn')}</h2>
         <ul className="card-list">
           {person.timelines.map((tl) => (
             <li key={tl.slug} className={readSlugs.has(tl.slug) ? 'read' : ''}>

@@ -37,6 +37,10 @@ PART TWO: ALTERNATE HISTORY
 The filename (minus `.txt`) is the URL slug. Optional sections: `TL;DR` and
 `NOTABLE FIGURES`.
 
+After adding new NOTABLE FIGURES, run `npm run fetch:bios` to pull their
+Wikipedia bios into `data/people/` and commit the resulting JSON (see
+`data/people/overrides.json` for title overrides / skip entries).
+
 [⬆ back to top](#table-of-contents)
 
 ---
@@ -96,6 +100,13 @@ Two gates run `npm run test:coverage`:
 - People index derived from timelines' NOTABLE FIGURES at build time, with a
   name-search/pager listing page and a per-person page. Serbian latin names
   fold to ASCII so spelling variants merge (e.g. Milošević/Milosevic).
+- Per-person Wikipedia bio + portrait, stored as committed JSON under
+  `data/people/<lang>/` and fetched manually with `npm run fetch:bios`
+  (idempotent; never runs at build time — builds are fully offline). SR bios
+  from Cyrillic sr.wikipedia are transliterated to Serbian Latin on fetch so
+  they match the sr-Latn chrome (redundant native-script glosses that fold to
+  the same Latin word, e.g. `Lunjevica (Lunjevica)`, are collapsed). People
+  without saved bio data render without the bio block.
 - Created/Updated dates derived from filesystem `birthtime`/`mtime` at build
   time (not git history).
 - EN/SR UI language toggle; language persisted in `localStorage`.

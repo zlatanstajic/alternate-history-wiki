@@ -506,3 +506,34 @@ select, input, textarea, button {
   font-size: 16px;
   font-family: inherit;
 }
+
+/* ---- Person bio (Wikipedia-sourced) ---- */
+.person-bio {
+  margin: 1rem 0 1.5rem;
+  overflow: auto;
+}
+.person-bio-figure {
+  float: right;
+  margin: 0 0 0.75rem 1rem;
+  max-width: 180px;
+}
+.person-bio-figure img {
+  width: 100%;
+  height: auto;
+  /* Reserve a 3:4 box (matches the img width/height attrs) so the lazy-loaded
+     portrait doesn't cause layout shift; cover avoids distorting off-ratio thumbs. */
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1px solid var(--field-border);
+}
+.person-bio-source {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+@media (max-width: 520px) {
+  .person-bio-figure {
+    float: none;
+    margin: 0 auto 0.75rem;
+  }
+}

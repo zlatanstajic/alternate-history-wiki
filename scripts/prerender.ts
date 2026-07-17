@@ -6,6 +6,7 @@
  */
 
 import { loadTimelines, buildPeopleIndex } from '../src/lib/loadTimelines';
+import { loadPeopleBios, attachBios } from '../src/lib/peopleBios';
 import { LangProvider } from '../src/i18n/LangContext';
 import { ThemeProvider } from '../src/theme/ThemeContext';
 import { routeSeg, dictionaries, type Lang } from '../src/i18n/strings';
@@ -128,8 +129,12 @@ function renderLang(
   const buildDate = isoDate(new Date());
 
   // People index — derived from this language's NOTABLE FIGURES. Built up front
-  // so Home can bake in random people too.
-  const people = buildPeopleIndex(timelines);
+  // so Home can bake in random people too. Bios come from committed JSON under
+  // data/people/<lang> (no network at build time); missing files degrade.
+  const people = attachBios(
+    buildPeopleIndex(timelines),
+    loadPeopleBios(join(ROOT, 'data', 'people', lang))
+  );
   const peopleList = people.map((p) => ({ slug: p.slug, name: p.name }));
   const peopleListScript = `window.__PEOPLE__=${esc(peopleList)};`;
 
@@ -258,7 +263,8 @@ function renderLang(
       path: routePath('person', lang, p.slug),
       altPath: pair?.altPath ?? null,
       altLang: pair?.altLang ?? null,
-      jsonLdInput: { personName: p.name },
+      image: p.bio?.imageUrl ?? undefined,
+      jsonLdInput: { personName: p.name, sameAs: p.bio?.wikipediaUrl },
     };
     sitemapRecords.push({ url: absUrl(seo.path), lastmod: buildDate });
     writePage(

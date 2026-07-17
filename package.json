@@ -8,6 +8,7 @@
     "build": "tsc && vite build && npx tsx scripts/prerender.ts",
     "preview": "vite preview",
     "check": "npx tsx scripts/parse.check.ts",
+    "fetch:bios": "npx tsx scripts/fetch-people-bios.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",

@@ -1,0 +1,10 @@
+{
+  "slug": "nikola-tesla",
+  "name": "Nikola Tesla",
+  "bio": "Nikola Tesla bio je srpski i američki pronalazač, inženjer elektrotehnike i mašinstva i futurista. Tesla je najpoznatiji po svom doprinosu u projektovanju modernog sistema napajanja naizmeničnom strujom.",
+  "wikipediaUrl": "https://sr.wikipedia.org/wiki/%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0_%D0%A2%D0%B5%D1%81%D0%BB%D0%B0",
+  "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Tesla_circa_1890.jpeg/330px-Tesla_circa_1890.jpeg",
+  "imageAlt": "Nikola Tesla",
+  "sourceLang": "sr",
+  "fetchedAt": "2026-07-16T20:16:21.177Z"
+}

@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { parse, Timeline, Locale } from './parse';
 import { getFileDates } from './fileDates';
 import { personSlug } from './personSlug';
+import type { PersonBio } from './peopleBios';
 
 export { personSlug } from './personSlug';
 
@@ -17,6 +18,7 @@ export interface PersonIndexEntry {
   slug: string;
   name: string;
   timelines: { slug: string; title: string; desc: string }[];
+  bio?: PersonBio;
 }
 
 /** Build the deduped people index from parsed timelines' NOTABLE FIGURES. */

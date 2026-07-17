@@ -120,6 +120,16 @@ describe('personDescription', () => {
     expect(personDescription({ timelines: [1] }, 'sr')).toContain('1');
     expect(personDescription({ timelines: [1, 2] }, 'en')).not.toContain('{count}');
   });
+  it('prefers the bio text when present (truncated)', () => {
+    const bioText = 'Inventor and electrical engineer. ' + 'x'.repeat(300);
+    const d = personDescription({ timelines: [1], bio: { bio: bioText } }, 'en');
+    // truncate() strips trailing punctuation before adding the ellipsis
+    expect(d.startsWith('Inventor and electrical engineer')).toBe(true);
+    expect(d.length).toBeLessThanOrEqual(201); // truncate(200) + ellipsis
+  });
+  it('falls back to the count template when bio is empty/whitespace', () => {
+    expect(personDescription({ timelines: [1, 2], bio: { bio: '   ' } }, 'en')).toContain('2');
+  });
 });
 
 describe('jsonLd', () => {
@@ -160,6 +170,18 @@ describe('jsonLd', () => {
     expect(j['@type']).toBe('Person');
     expect(j.name).toBe('Ada');
     expect(Object.keys(j).sort()).toEqual(['@context', '@type', 'description', 'name', 'url']);
+  });
+  it('person adds image and sameAs when a bio provides them', () => {
+    const j = jsonLd(
+      base({
+        kind: 'person',
+        path: ['people', 'p'],
+        image: 'https://upload.wikimedia.org/x.jpg',
+        jsonLdInput: { personName: 'Ada', sameAs: 'https://en.wikipedia.org/wiki/Ada' },
+      })
+    );
+    expect(j.image).toBe('https://upload.wikimedia.org/x.jpg');
+    expect(j.sameAs).toBe('https://en.wikipedia.org/wiki/Ada');
   });
   it('person falls back to title when no personName', () => {
     expect(jsonLd(base({ kind: 'person', title: 'Fallback', path: ['people', 'p'] })).name).toBe(
@@ -233,6 +255,19 @@ describe('buildHeadTags', () => {
     const html = buildHeadTags(base({ image: 'https://x/y.png' }));
     expect(html).toContain('og:image" content="https://x/y.png"');
     expect(html).toContain('twitter:card" content="summary_large_image"');
+  });
+  it('asserts 1200x630 dimensions for the default shared card image', () => {
+    const html = buildHeadTags(base({ kind: 'home' })); // no image -> default og-image.png
+    expect(html).toContain('og:image:width" content="1200"');
+    expect(html).toContain('og:image:height" content="630"');
+  });
+  it('omits og:image:width/height for a per-person portrait (non-default image)', () => {
+    const html = buildHeadTags(
+      base({ kind: 'person', lang: 'en', path: ['people', 'z'], image: 'https://upload.wikimedia.org/x/330px-Z.jpg' })
+    );
+    expect(html).toContain('og:image" content="https://upload.wikimedia.org/x/330px-Z.jpg"');
+    expect(html).not.toContain('og:image:width');
+    expect(html).not.toContain('og:image:height');
   });
 });
 

@@ -13,7 +13,17 @@ const data = {
   ],
 };
 
-function renderPerson(initialData?: typeof data, lang: 'en' | 'sr' = 'en') {
+const bio = {
+  bio: 'Serbian-American inventor and electrical engineer.',
+  wikipediaUrl: 'https://en.wikipedia.org/wiki/Nikola_Tesla',
+  imageUrl: 'https://upload.wikimedia.org/tesla.jpg',
+  imageAlt: 'Tesla portrait',
+};
+
+function renderPerson(
+  initialData?: typeof data & { bio?: typeof bio | (Omit<typeof bio, 'imageUrl' | 'imageAlt'> & { imageUrl: null; imageAlt: null }) },
+  lang: 'en' | 'sr' = 'en'
+) {
   return render(
     <LangProvider lang={lang}>
       <Person initialData={initialData} />
@@ -66,5 +76,42 @@ describe('Person page', () => {
   it('renders not-found when no data', () => {
     renderPerson(undefined);
     expect(screen.getByText('Person not found')).toBeInTheDocument();
+  });
+
+  it('renders bio text, image, and Wikipedia attribution when a bio exists', () => {
+    renderPerson({ ...data, bio });
+    expect(
+      screen.getByText('Serbian-American inventor and electrical engineer.')
+    ).toBeInTheDocument();
+    const img = screen.getByRole('img', { name: 'Tesla portrait' });
+    expect(img).toHaveAttribute('src', 'https://upload.wikimedia.org/tesla.jpg');
+    const source = screen.getByRole('link', { name: 'Source: Wikipedia' });
+    expect(source).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Nikola_Tesla');
+    expect(source).toHaveAttribute('target', '_blank');
+    expect(source).toHaveAttribute('rel', 'noopener noreferrer');
+  });
+
+  it('omits the image when imageUrl is null and falls back alt to the name', () => {
+    renderPerson({ ...data, bio: { ...bio, imageUrl: null, imageAlt: null } });
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+    expect(
+      screen.getByText('Serbian-American inventor and electrical engineer.')
+    ).toBeInTheDocument();
+  });
+
+  it('always renders the localized banner above the timeline list', () => {
+    renderPerson(data); // no bio at all
+    expect(
+      screen.getByRole('heading', { name: 'This person is mentioned in the following timelines' })
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Alpha' })).toBeInTheDocument();
+  });
+
+  it('banner is Serbian on SR pages', () => {
+    renderPerson({ ...data, bio }, 'sr');
+    expect(
+      screen.getByRole('heading', { name: 'Ova osoba se pominje u sledećim hronologijama' })
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Izvor: Vikipedija' })).toBeInTheDocument();
   });
 });

@@ -39,6 +39,7 @@ export interface PageSeo {
     created?: string; // ISO
     modified?: string; // ISO
     personName?: string;
+    sameAs?: string; // person's Wikipedia URL (from the committed bio JSON)
   };
 }
 
@@ -105,11 +106,15 @@ export function articleDescription(t: {
   return truncate(source);
 }
 
-/** Person og/meta description: localized template interpolating the timeline count. */
+/**
+ * Person og/meta description: the Wikipedia bio extract when available (word-
+ * boundary truncated), else the localized count template.
+ */
 export function personDescription(
-  person: { timelines: unknown[] },
+  person: { timelines: unknown[]; bio?: { bio: string } },
   lang: Lang
 ): string {
+  if (person.bio?.bio && person.bio.bio.trim()) return truncate(person.bio.bio);
   return dictionaries[lang].personMetaDescription.replace('{count}', String(person.timelines.length));
 }
 
@@ -177,12 +182,17 @@ export function jsonLd(seo: PageSeo): Record<string, unknown> {
         publisher,
       };
     case 'person':
+      // image/sameAs only when a bio explicitly provided them (seo.image is
+      // unset for bio-less people, so the og-image default is NOT asserted as
+      // the person's portrait).
       return {
         '@context': 'https://schema.org',
         '@type': 'Person',
         name: seo.jsonLdInput?.personName ?? seo.title,
         url,
         description: seo.description,
+        ...(seo.image ? { image: seo.image } : {}),
+        ...(seo.jsonLdInput?.sameAs ? { sameAs: seo.jsonLdInput.sameAs } : {}),
       };
     case 'notfound':
       return {
@@ -219,8 +229,13 @@ export function buildHeadTags(seo: PageSeo): string {
   tags.push(`<meta property="og:description" content="${escAttr(seo.description)}">`);
   tags.push(`<meta property="og:url" content="${escAttr(canonical)}">`);
   tags.push(`<meta property="og:image" content="${escAttr(image)}">`);
-  tags.push(`<meta property="og:image:width" content="${IMAGE_WIDTH}">`);
-  tags.push(`<meta property="og:image:height" content="${IMAGE_HEIGHT}">`);
+  // Width/height are only known for the shared default card (1200x630). Per-person
+  // bio portraits are variable-size Wikimedia thumbnails, so asserting 1200x630
+  // for them would be wrong — omit the dimensions in that case.
+  if (image === DEFAULT_IMAGE) {
+    tags.push(`<meta property="og:image:width" content="${IMAGE_WIDTH}">`);
+    tags.push(`<meta property="og:image:height" content="${IMAGE_HEIGHT}">`);
+  }
   tags.push(`<meta property="og:image:alt" content="${escAttr(IMAGE_ALT)}">`);
   tags.push(`<meta property="og:site_name" content="${escAttr(siteName(seo.lang))}">`);
   tags.push(`<meta property="og:locale" content="${ogLocale[seo.lang]}">`);
@@ -363,7 +378,6 @@ export const personPairs: Record<string, string> = {
   'mehmed-ii': 'mehmed-ii',
   'milan-kucan': 'milan-kucan',
   'milorad-legija-ulemek': 'milorad-legija-ulemek',
-  'milorad-ulemek-legija': 'milorad-ulemek-legija',
   'milos-obilic': 'milos-obilic',
   'milos-obrenovic': 'milos-obrenovic',
   'milovan-pavlovic': 'milovan-pavlovic',
@@ -395,12 +409,15 @@ export const personPairs: Record<string, string> = {
   'charles-peck': 'carls-pek',
   'curtis-lemay': 'kertis-lemej',
   'dean-rusk': 'din-rask',
+  'elihu-thomson': 'eliju-tomson',
   'fidel-castro': 'fidel-kastro',
   'franz-ferdinand': 'franc-ferdinand',
   'franz-joseph': 'franc-jozef',
   'galileo-ferraris': 'galileo-feraris',
   'george-washington': 'dzordz-vasington',
   'george-westinghouse': 'dzordz-vestinghaus',
+  'grover-cleveland': 'grover-klivlend',
+  'harold-p-brown': 'harold-p-braun',
   'hubert-vedrine': 'iber-vedrin',
   'john-f-kennedy': 'dzon-f-kenedi',
   'joseph-stalin': 'josif-staljin',
@@ -431,6 +448,8 @@ export const personPairs: Record<string, string> = {
   'vladimir-chelomei': 'vladimir-celomej',
   'wernher-von-braun': 'verner-fon-braun',
   'william-howe': 'vilijam-hau',
+  'william-kemmler': 'vilijam-kemler',
+  'william-stanley-jr': 'vilijam-stenli-mladji',
   'william-walker': 'vilijam-voker',
   'woodrow-wilson': 'vudro-vilson',
   'yuri-andropov': 'jurij-andropov',

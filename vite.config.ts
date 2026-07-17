@@ -19,9 +19,13 @@ function timelinesPlugin() {
       if (id === RESOLVED_MODULE_ID) {
         // Dynamically import and execute loadTimelines
         const { loadTimelines, buildPeopleIndex } = require('./src/lib/loadTimelines.ts');
+        const { loadPeopleBios, attachBios } = require('./src/lib/peopleBios.ts');
         const en = loadTimelines(join(ROOT, 'histories', 'en'), 'en');
         const sr = loadTimelines(join(ROOT, 'histories', 'sr'), 'sr');
-        const people = buildPeopleIndex(en.timelines);
+        const people = attachBios(
+          buildPeopleIndex(en.timelines),
+          loadPeopleBios(join(ROOT, 'data', 'people', 'en'))
+        );
 
         // Escape < in JSON to prevent breaking inline <script> tags
         const j = (v: unknown) => JSON.stringify(v).replace(/</g, '\\u003c');

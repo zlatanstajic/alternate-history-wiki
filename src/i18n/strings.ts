@@ -60,6 +60,8 @@ export const en = {
   metaDescriptionPeople:
     'Browse every notable figure across the alternate-history timelines on this wiki.',
   personMetaDescription: 'Notable figure across {count} alternate-history timeline(s) on this wiki.',
+  personMentionedIn: 'This person is mentioned in the following timelines',
+  bioSource: 'Source: Wikipedia',
 } as const;
 
 export type TKey = keyof typeof en;
@@ -123,6 +125,8 @@ export const sr: Record<TKey, string> = {
     'Pregledajte sve značajne ličnosti u hronologijama alternativne istorije na ovom vikiju.',
   personMetaDescription:
     'Značajna ličnost u {count} hronologija alternativne istorije na ovom vikiju.',
+  personMentionedIn: 'Ova osoba se pominje u sledećim hronologijama',
+  bioSource: 'Izvor: Vikipedija',
 };
 
 export const dictionaries: Record<Lang, Record<TKey, string>> = { en, sr };
