@@ -1,7 +1,6 @@
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse, Timeline, Locale } from './parse';
-import { getFileDates } from './fileDates';
 import { personSlug } from './personSlug';
 import type { PersonBio } from './peopleBios';
 
@@ -42,7 +41,7 @@ export function buildPeopleIndex(timelines: Timeline[]): PersonIndexEntry[] {
 
 /**
  * Load and parse all timelines from histories folder,
- * attach filesystem dates, sort by modified desc.
+ * sort by modified desc (dates come from in-file Created:/Updated: fields).
  */
 export function loadTimelines(srcDir: string, locale: Locale = 'en'): {
   timelines: Timeline[];
@@ -58,11 +57,6 @@ export function loadTimelines(srcDir: string, locale: Locale = 'en'): {
   for (const file of files) {
     try {
       const timeline = parse(file, srcDir, locale);
-      // Attach filesystem dates
-      const fileDates = getFileDates(file, srcDir);
-      timeline.created = fileDates.created;
-      timeline.modified = fileDates.modified;
-
       timelines.push(timeline);
     } catch (e) {
       throw new Error(`Failed to load ${file}: ${(e as Error).message}`);

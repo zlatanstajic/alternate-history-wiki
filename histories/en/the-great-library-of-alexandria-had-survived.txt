@@ -1,0 +1,51 @@
+Great Library of Alexandria Survived
+
+Created: 2026-07-21
+Updated: 2026-07-21
+
+TL;DR
+The Great Library of Alexandria, founded by the Ptolemies and home to scholars such as Euclid, Eratosthenes, and Archimedes, declined gradually through lost patronage, fire, and centuries of neglect rather than in a single catastrophe. This history imagines one change in 145 BCE, a permanent endowment that preserves the institution instead of scattering its scholars, and follows how an unbroken Alexandrian tradition could have carried ancient science forward a thousand years earlier.
+
+PART ONE: RECORDED HISTORY
+
+The Great Library of Alexandria was the most famous library of the ancient world, founded in Egypt during the reign of the Ptolemaic dynasty that ruled after the death of Alexander the Great. It was proposed by Ptolemy I Soter, who ruled from 323 to 282 BCE, and was largely built and stocked under his successor Ptolemy II Philadelphus, who reigned from 282 to 246 BCE. The scholar and statesman Demetrius of Phalerum is traditionally credited with advising Ptolemy I on the project around 295 BCE. The Library was attached to the Mouseion, a research institution dedicated to the Nine Muses and modeled in part on Aristotle's Lyceum in Athens. Its stated ambition was universal, to collect copies of every book in the known world.
+
+Estimates of its holdings vary widely, with ancient sources citing figures as high as 500,000 papyrus rolls, though modern historians treat such numbers with caution. A smaller daughter library was housed at the Serapeum, the temple of the god Serapis, and held tens of thousands of additional rolls. The Ptolemies pursued acquisitions aggressively, reportedly seizing books from ships that docked at Alexandria, copying them, and keeping the originals. Ptolemy III Euergetes is said to have paid a fortune to borrow the official Athenian texts of the great tragedians, then kept the originals and returned only copies.
+
+The Library sustained a remarkable community of scholars whose work shaped mathematics, astronomy, medicine, and geography. Euclid compiled his Elements at Alexandria, laying the foundations of geometry for two millennia. Eratosthenes, a head librarian, calculated the circumference of the Earth with striking accuracy. Aristarchus of Samos proposed a heliocentric model of the cosmos, and Hipparchus advanced trigonometry and the cataloguing of stars. The physician Herophilus pioneered the study of human anatomy, while Archimedes, who studied in the city, revolutionized mathematics and engineering. The poet and scholar Callimachus compiled the Pinakes, a vast bibliographic catalogue that was among the first library classification systems.
+
+The Library's decline was gradual rather than a single dramatic catastrophe, driven above all by the erosion of royal patronage. In 145 BCE Ptolemy VIII expelled many foreign scholars from Alexandria, scattering intellectual talent across the Mediterranean. In 48 BCE a fire set during Julius Caesar's siege of Alexandria destroyed warehouses of scrolls near the harbor, though the institution itself survived. Alexandria suffered further sacking during the campaigns of the emperors Aurelian and Diocletian in the late third century CE, and an earthquake and tsunami struck the region in 365 CE. In 391 CE the Christian patriarch Theophilus ordered the destruction of the Serapeum, ending the daughter library's collection. Later legends blaming the Arab conquest of 642 CE are dismissed by most modern historians, who conclude from encyclopedic sources gathered in research that the Library faded through centuries of neglect, division, and lost funding rather than through one decisive blaze.
+
+PART TWO: ALTERNATE HISTORY
+
+The single divergence begins in 145 BCE, when Ptolemy VIII, rather than expelling Alexandria's foreign scholars, is persuaded to endow the Mouseion with a permanent, self-sustaining foundation drawn from the grain revenues of the Nile. With patronage secured against the whims of individual kings, the Library ceases to depend on royal favor and becomes a durable institution in its own right. When Julius Caesar's fire reaches the harbor in 48 BCE, the endowment has already funded a fireproofed second archive inland, and the losses are copied back from duplicates within a decade. Rome, inheriting Egypt after 30 BCE, finds the Library too prestigious to neglect, and emperors from Augustus onward compete to patronize it as a symbol of imperial learning.
+
+The heliocentric model of Aristarchus, preserved and taught continuously, is refined rather than forgotten, and later Alexandrian astronomers build instruments to test it. Hipparchus's star catalogues and Eratosthenes's geography survive in full, giving navigators and surveyors tools centuries ahead of the actual record. The engineering tradition of Archimedes and Hero of Alexandria, sustained by a stable community, matures from clever curiosities into applied machines. Hero's aeolipile, a steam-driven device, is developed by successive scholars into pumps and mills serving the grain trade. Herophilus's anatomical school continues its dissections, and Alexandrian medicine advances toward a systematic understanding of the nervous and circulatory systems. The bibliographic methods of Callimachus evolve into a shared cataloguing standard adopted by daughter libraries in Antioch, Pergamon, and Rome.
+
+When the empire Christianizes, the surviving Library adapts rather than perishes, and in 391 CE the patriarch Theophilus, facing an institution too valuable and too integrated to burn, absorbs it into the church's scholarly patronage instead. Hypatia, rather than being murdered in 415 CE, presides over a flourishing school and lives to train a generation of mathematicians and philosophers. As the Western Roman Empire fractures in the fifth century, Alexandria's intact archive becomes the Mediterranean's great redundancy, copying and dispersing texts before they can be lost. The knowledge that historically had to be painstakingly recovered through Arabic translators centuries later never disappears in the first place. When Muslim armies take Alexandria in 642 CE, they encounter not a ruin but a living center of learning, which the new rulers patronize much as they historically did in Baghdad.
+
+The House of Wisdom tradition and the Alexandrian tradition merge rather than succeed one another, compressing the timeline of algebra, optics, and astronomy. Ptolemaic heliocentrism, empirical anatomy, and applied steam power circulate together, and a recognizably experimental method takes root a thousand years before Galileo. Medieval Europe, when it reconnects with this Mediterranean scholarship, inherits a far richer and more continuous corpus than in our history. The Renaissance, in this telling, is less a rediscovery than an acceleration, since little was ever truly lost. By the date that corresponds to our early modern period, the printing press meets a vastly larger surviving library, and literacy and science spread across a broader base. In this counterfactual, the survival of one institution, protected by a single act of endowment in 145 BCE, bends the whole arc of Mediterranean and Western intellectual history toward an earlier and steadier enlightenment.
+
+NOTABLE FIGURES
+Alexander the Great - Macedonian conqueror whose death led to the Ptolemaic dynasty that founded the Library.
+Ptolemy I Soter - founder of the Ptolemaic dynasty who proposed the Library and Mouseion.
+Ptolemy II Philadelphus - Ptolemy I's successor who built and stocked the Library.
+Ptolemy III Euergetes - Ptolemaic king famed for aggressive acquisition of manuscripts.
+Ptolemy VIII - king who historically expelled foreign scholars in 145 BCE; in Part Two he instead endows the Library permanently.
+Demetrius of Phalerum - statesman traditionally credited with advising Ptolemy I to found the Library.
+Aristotle - Greek philosopher whose Lyceum inspired the model of the Mouseion.
+Euclid - mathematician who compiled the Elements, the foundation of geometry.
+Eratosthenes - head librarian who calculated the Earth's circumference.
+Aristarchus of Samos - astronomer who proposed a heliocentric model of the cosmos.
+Hipparchus - astronomer who advanced trigonometry and cataloguing of the stars.
+Herophilus - physician who pioneered the study of human anatomy.
+Archimedes - mathematician and engineer who studied at Alexandria.
+Callimachus - poet and scholar who compiled the Pinakes catalogue.
+Hero of Alexandria - engineer and inventor of the steam-driven aeolipile, expanded in Part Two into applied machines.
+Julius Caesar - Roman general whose 48 BCE siege fire destroyed harborside scrolls.
+Aurelian - Roman emperor whose late third-century campaign sacked Alexandria.
+Diocletian - Roman emperor whose campaign further damaged the city.
+Theophilus - Christian patriarch who ordered the Serapeum destroyed in 391 CE; in Part Two he preserves the Library instead.
+Augustus - first Roman emperor, in Part Two a patron of the surviving Library.
+Hypatia - Alexandrian mathematician and philosopher, murdered in 415 CE historically but flourishing in Part Two.
+Galileo - later scientist used in Part Two as a benchmark for the experimental method's earlier arrival.

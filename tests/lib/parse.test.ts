@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -15,9 +15,13 @@ afterAll(() => {
   rmSync(dir, { recursive: true, force: true });
 });
 
+// Two date header lines sit between the title and the first section marker.
+const DATES = ['Created: 2026-07-14', 'Updated: 2026-07-17', ''];
+
 const FULL = [
   'The Title',
   '',
+  ...DATES,
   'TL;DR',
   'A short summary.',
   '',
@@ -44,6 +48,13 @@ describe('parse', () => {
     expect(t.tldr).toBe('A short summary.');
     expect(t.partOne.blocks.length).toBeGreaterThan(0);
     expect(t.partTwo.blocks.length).toBeGreaterThan(0);
+  });
+
+  it('populates created/modified from the in-file date fields as UTC-midnight', () => {
+    write('full.txt', FULL);
+    const t = parse('full.txt', dir);
+    expect(t.created.toISOString()).toBe('2026-07-14T00:00:00.000Z');
+    expect(t.modified.toISOString()).toBe('2026-07-17T00:00:00.000Z');
   });
 
   it('groups sentences into 3-sentence blocks', () => {
@@ -76,6 +87,7 @@ describe('parse', () => {
     write('minimal.txt', [
       'Title',
       '',
+      ...DATES,
       'PART ONE: RECORDED HISTORY',
       'A. B.',
       '',
@@ -88,18 +100,114 @@ describe('parse', () => {
     expect(t.figures).toBeNull();
   });
 
+  it('does not mistake a leading Created: line for the title', () => {
+    write('leading.txt', [
+      'Created: 2026-07-14',
+      'Updated: 2026-07-17',
+      '',
+      'Real Title',
+      '',
+      'PART ONE: RECORDED HISTORY',
+      'A. B.',
+      '',
+      'PART TWO: ALTERNATE HISTORY',
+      'C. D.',
+      '',
+    ].join('\n'));
+    const t = parse('leading.txt', dir);
+    expect(t.title).toBe('Real Title');
+  });
+
+  it('warns without throwing when Updated is before Created', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    write('backwards.txt', [
+      'Title',
+      '',
+      'Created: 2026-07-17',
+      'Updated: 2026-07-14',
+      '',
+      'PART ONE: RECORDED HISTORY',
+      'A. B.',
+      '',
+      'PART TWO: ALTERNATE HISTORY',
+      'C. D.',
+      '',
+    ].join('\n'));
+    expect(() => parse('backwards.txt', dir)).not.toThrow();
+    expect(warn).toHaveBeenCalledWith(expect.stringMatching(/Updated date is before Created date/));
+    warn.mockRestore();
+  });
+
+  it('throws on missing Created date field', () => {
+    write('nocreated.txt', [
+      'Title',
+      '',
+      'Updated: 2026-07-17',
+      '',
+      'PART ONE: RECORDED HISTORY',
+      'A. B.',
+      '',
+      'PART TWO: ALTERNATE HISTORY',
+      'C. D.',
+      '',
+    ].join('\n'));
+    expect(() => parse('nocreated.txt', dir)).toThrow(/missing "Created" date field/);
+  });
+
+  it('throws on missing Updated date field', () => {
+    write('noupdated.txt', [
+      'Title',
+      '',
+      'Created: 2026-07-14',
+      '',
+      'PART ONE: RECORDED HISTORY',
+      'A. B.',
+      '',
+      'PART TWO: ALTERNATE HISTORY',
+      'C. D.',
+      '',
+    ].join('\n'));
+    expect(() => parse('noupdated.txt', dir)).toThrow(/missing "Updated" date field/);
+  });
+
+  it('throws on a malformed date value', () => {
+    write('baddate.txt', [
+      'Title',
+      '',
+      'Created: 2026-13-40',
+      'Updated: 2026-07-17',
+      '',
+      'PART ONE: RECORDED HISTORY',
+      'A. B.',
+      '',
+      'PART TWO: ALTERNATE HISTORY',
+      'C. D.',
+      '',
+    ].join('\n'));
+    expect(() => parse('baddate.txt', dir)).toThrow(/invalid Created date "2026-13-40"/);
+  });
+
   it('throws on missing PART TWO marker', () => {
-    write('bad.txt', 'Title\n\nPART ONE: RECORDED HISTORY\nSome text.\n');
+    write('bad.txt', ['Title', '', ...DATES, 'PART ONE: RECORDED HISTORY', 'Some text.', ''].join('\n'));
     expect(() => parse('bad.txt', dir)).toThrow(/missing marker "PART TWO/);
   });
 
   it('throws on missing PART ONE marker', () => {
-    write('bad2.txt', 'Title\n\nPART TWO: ALTERNATE HISTORY\nSome text.\n');
+    write('bad2.txt', ['Title', '', ...DATES, 'PART TWO: ALTERNATE HISTORY', 'Some text.', ''].join('\n'));
     expect(() => parse('bad2.txt', dir)).toThrow(/missing marker "PART ONE/);
   });
 
   it('throws on empty paragraph section', () => {
-    write('emptysec.txt', 'Title\n\nPART ONE: RECORDED HISTORY\n\nPART TWO: ALTERNATE HISTORY\nX.\n');
+    write('emptysec.txt', [
+      'Title',
+      '',
+      ...DATES,
+      'PART ONE: RECORDED HISTORY',
+      '',
+      'PART TWO: ALTERNATE HISTORY',
+      'X.',
+      '',
+    ].join('\n'));
     expect(() => parse('emptysec.txt', dir)).toThrow(/no paragraph after "PART ONE/);
   });
 
@@ -112,6 +220,7 @@ describe('parse', () => {
     write('sr.txt', [
       'Naslov',
       '',
+      ...DATES,
       'PRVI DEO: ZAPISANA ISTORIJA',
       'Prva. Druga.',
       '',

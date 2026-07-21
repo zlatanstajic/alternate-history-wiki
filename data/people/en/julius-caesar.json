@@ -1,0 +1,10 @@
+{
+  "slug": "julius-caesar",
+  "name": "Julius Caesar",
+  "bio": "Gaius Julius Caesar was a Roman general, statesman, and author who was the dictator of the Roman Republic almost continuously from 49 BC until his assassination in 44 BC. A member of the First Triumvirate, he led the Roman armies through the Gallic Wars and defeated his political rival Pompey in Caesar's civil war. He consolidated power and proclaimed himself dictator for life in 44 BC, helping create the political conditions that led to the collapse of the Roman Republic and the emergence of the Roman Empire. For his role in these events, he is regarded as one of history's most influential figures.",
+  "wikipediaUrl": "https://en.wikipedia.org/wiki/Julius_Caesar",
+  "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Retrato_de_Julio_C%C3%A9sar_%2826724093101%29_%28cropped%29.jpg/330px-Retrato_de_Julio_C%C3%A9sar_%2826724093101%29_%28cropped%29.jpg",
+  "imageAlt": "Julius Caesar",
+  "sourceLang": "en",
+  "fetchedAt": "2026-07-21T08:06:54.608Z"
+}

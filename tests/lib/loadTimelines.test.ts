@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
-import { mkdtempSync, writeFileSync, rmSync, utimesSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { loadTimelines, personSlug, buildPeopleIndex } from '../../src/lib/loadTimelines';
@@ -8,9 +8,12 @@ import type { Timeline } from '../../src/lib/parse';
 
 let dir: string;
 
-const doc = (title: string) =>
+const doc = (title: string, updated: string) =>
   [
     title,
+    '',
+    'Created: 2020-01-01',
+    `Updated: ${updated}`,
     '',
     'PART ONE: RECORDED HISTORY',
     'A. B.',
@@ -26,15 +29,10 @@ beforeAll(() => {
   vi.spyOn(console, 'warn').mockImplementation(() => {});
 
   dir = mkdtempSync(join(tmpdir(), 'ah-load-test-'));
-  // Dates come from filesystem birthtime/mtime.
-  writeFileSync(join(dir, 'old.txt'), doc('Old One'));
-  writeFileSync(join(dir, 'new.txt'), doc('New One'));
+  // Sort ordering derives from each file's in-file Updated date field.
+  writeFileSync(join(dir, 'old.txt'), doc('Old One', '2020-01-01'));
+  writeFileSync(join(dir, 'new.txt'), doc('New One', '2024-01-01'));
   writeFileSync(join(dir, 'ignore.md'), 'not a timeline');
-
-  const older = new Date('2020-01-01T00:00:00Z');
-  const newer = new Date('2024-01-01T00:00:00Z');
-  utimesSync(join(dir, 'old.txt'), older, older);
-  utimesSync(join(dir, 'new.txt'), newer, newer);
 });
 
 afterAll(() => {

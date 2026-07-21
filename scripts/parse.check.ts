@@ -50,7 +50,10 @@ assert.ok(srFiles.length > 0, 'at least one Serbian timeline present');
 // 4. Malformed input throws (missing PART TWO marker).
 const dir = mkdtempSync(join(tmpdir(), 'ah-parse-check-'));
 try {
-  writeFileSync(join(dir, 'bad.txt'), 'Title\n\nPART ONE: RECORDED HISTORY\nSome text.\n');
+  writeFileSync(
+    join(dir, 'bad.txt'),
+    'Title\n\nCreated: 2026-07-14\nUpdated: 2026-07-14\n\nPART ONE: RECORDED HISTORY\nSome text.\n'
+  );
   assert.throws(() => parse('bad.txt', dir), /missing marker "PART TWO/, 'missing PART TWO throws');
   writeFileSync(join(dir, 'empty.txt'), '   \n\n');
   assert.throws(() => parse('empty.txt', dir), /empty file/, 'empty file throws');

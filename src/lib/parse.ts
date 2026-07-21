@@ -1,14 +1,18 @@
-import { readFileSync, statSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join, basename } from 'node:path';
+import { parseDate } from './parseDate';
 
 export type Locale = 'en' | 'sr';
 
 // Section markers per locale. paraAfter/tldrAfter/figuresAfter read these.
+// created/updated stay English (structural, never reader-facing) in both locales.
 export interface MarkerSet {
   partOne: string;
   partTwo: string;
   figures: string;
   tldr: string;
+  created: string;
+  updated: string;
   all: string[]; // markers that terminate a paragraph section
 }
 
@@ -18,6 +22,8 @@ const MARKER_SETS: Record<Locale, MarkerSet> = {
     partTwo: 'PART TWO: ALTERNATE HISTORY',
     figures: 'NOTABLE FIGURES',
     tldr: 'TL;DR',
+    created: 'Created',
+    updated: 'Updated',
     all: [
       'PART ONE: RECORDED HISTORY',
       'PART TWO: ALTERNATE HISTORY',
@@ -29,6 +35,8 @@ const MARKER_SETS: Record<Locale, MarkerSet> = {
     partTwo: 'DRUGI DEO: ALTERNATIVNA ISTORIJA',
     figures: 'ZNAČAJNE LIČNOSTI',
     tldr: 'TL;DR',
+    created: 'Created',
+    updated: 'Updated',
     all: [
       'PRVI DEO: ZAPISANA ISTORIJA',
       'DRUGI DEO: ALTERNATIVNA ISTORIJA',
@@ -136,8 +144,21 @@ function figuresAfter(lines: string[], marker: string): Figure[] | null {
 }
 
 /**
+ * Extracts and validates a required `<marker>: YYYY-MM-DD` date header line.
+ * Throws a marker-style message when the field is absent; parseDate throws on
+ * a malformed value.
+ */
+function dateField(lines: string[], marker: string, file: string): Date {
+  const prefix = `${marker}:`;
+  const line = lines.find((l) => l.trim().startsWith(prefix));
+  if (!line) throw new Error(`${file}: missing "${marker}" date field`);
+  const value = line.trim().slice(prefix.length).trim();
+  return parseDate(value, file, marker);
+}
+
+/**
  * Parses a single .txt file into a Timeline object.
- * Preserves created/modified dates from filesystem.
+ * created/modified come from in-file Created:/Updated: header fields.
  */
 export function parse(file: string, srcDir: string, locale: Locale = 'en'): Timeline {
   const filePath = join(srcDir, file);
@@ -145,10 +166,18 @@ export function parse(file: string, srcDir: string, locale: Locale = 'en'): Time
   const lines = raw.split(/\r?\n/);
   const m = MARKER_SETS[locale];
 
-  const title = (lines.find((l) => l.trim() !== '') || '').trim();
+  // The first non-empty line that is not a Created:/Updated: header is the title,
+  // so a leading date header is never mistaken for the title.
+  const isDateHeader = (t: string) =>
+    t.startsWith(`${m.created}:`) || t.startsWith(`${m.updated}:`);
+  const title = (lines.find((l) => l.trim() !== '' && !isDateHeader(l.trim())) || '').trim();
   if (!title) throw new Error(`${file}: empty file`);
 
-  const stat = statSync(filePath);
+  const created = dateField(lines, m.created, file);
+  const modified = dateField(lines, m.updated, file);
+  if (modified < created) {
+    console.warn(`${file}: ${m.updated} date is before ${m.created} date`);
+  }
 
   return {
     slug: basename(file, '.txt'),
@@ -157,7 +186,7 @@ export function parse(file: string, srcDir: string, locale: Locale = 'en'): Time
     figures: figuresAfter(lines, m.figures),
     partOne: paraAfter(lines, m.partOne, m.all, file),
     partTwo: paraAfter(lines, m.partTwo, m.all, file),
-    created: stat.birthtime,
-    modified: stat.mtime,
+    created,
+    modified,
   };
 }

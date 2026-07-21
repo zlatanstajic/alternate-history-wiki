@@ -37,6 +37,7 @@ export function Timeline({ initialData }: { initialData?: TimelineData } = {}) {
         year: 'numeric',
         month: 'long',
         day: 'numeric',
+        timeZone: 'UTC',
       }).format(new Date(isoStr));
     } catch {
       return isoStr;

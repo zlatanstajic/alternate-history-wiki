@@ -162,6 +162,18 @@ a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 2
   text-decoration: none;
   color: var(--fg);
 }
+.card-list li .list-main a {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.card-list li > a {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .card-list li a:hover { color: var(--accent); }
 
 .dates {
@@ -483,8 +495,6 @@ li.read a { opacity: 0.55; }
 /* ---- Mobile: stack card items vertically ---- */
 @media (max-width: 520px) {
   .card-list li {
-    flex-direction: column;
-    align-items: flex-start;
     gap: 0.5rem;
   }
   /* Badge takes space even when invisible; remove it from flow, restore for read items */
@@ -493,9 +503,6 @@ li.read a { opacity: 0.55; }
   }
   .card-list li.read .badge {
     display: inline-block;
-  }
-  .card-list li .list-main {
-    width: 100%;
   }
 }
 

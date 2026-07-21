@@ -1,0 +1,10 @@
+{
+  "slug": "euklid",
+  "name": "Euklid",
+  "bio": "Euklid, poznat i kao Euklid iz Aleksandrije da bi se razlikovao od Euklida od Megara, bio je antički matematičar poznat po svojim delima Elementi, Data, Optika i algoritmu za izračunavanje najvećeg zajedničkog delioca (NZD) koji je po njemu nazvan Euklidov algoritam.",
+  "wikipediaUrl": "https://sr.wikipedia.org/wiki/%D0%95%D1%83%D0%BA%D0%BB%D0%B8%D0%B4",
+  "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/Euklid-von-Alexandria_1.jpg",
+  "imageAlt": "Euklid",
+  "sourceLang": "sr",
+  "fetchedAt": "2026-07-21T08:07:40.117Z"
+}

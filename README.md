@@ -41,6 +41,14 @@ After adding new NOTABLE FIGURES, run `npm run fetch:bios` to pull their
 Wikipedia bios into `data/people/` and commit the resulting JSON (see
 `data/people/overrides.json` for title overrides / skip entries).
 
+If a timeline has a Serbian translation, add its `"en-slug": "sr-slug"` entry
+to `histories/pairs.json` (`null` = English-only) and run `npm run gen:seo`.
+That regenerates the EN↔SR hreflang pair maps in `src/lib/seo.ts` from the
+manifest plus the paired files' NOTABLE FIGURES lists — the timeline map is the
+manifest verbatim and the person map is derived automatically, so neither is
+hand-edited. `npm run gen:seo:check` is a drift guard (a Vitest test also fails
+if the maps go stale).
+
 [⬆ back to top](#table-of-contents)
 
 ---
