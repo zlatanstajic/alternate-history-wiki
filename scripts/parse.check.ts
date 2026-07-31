@@ -11,7 +11,7 @@ import { tmpdir } from 'node:os';
 import assert from 'node:assert/strict';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const SRC_DIR = join(ROOT, 'histories', 'en');
+const SRC_DIR = join(ROOT, 'data', 'timelines', 'en');
 
 // 1. Representative real file parses with all expected fields.
 const rep = 'ivan-stambolic-was-never-murdered.txt';
@@ -38,7 +38,7 @@ for (const f of files) parse(f, SRC_DIR);
 assert.ok(files.length > 0, 'at least one timeline present');
 
 // 3b. Serbian locale parses with Serbian markers.
-const SR_DIR = join(ROOT, 'histories', 'sr');
+const SR_DIR = join(ROOT, 'data', 'timelines', 'sr');
 const srFiles = readdirSync(SR_DIR).filter((f) => f.endsWith('.txt'));
 for (const f of srFiles) {
   const st = parse(f, SR_DIR, 'sr');

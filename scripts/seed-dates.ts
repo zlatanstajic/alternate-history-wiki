@@ -2,7 +2,7 @@
  * One-off, MANUAL content migration. Run: npm run seed:dates
  *
  * Backfills `Created:`/`Updated:` header lines into every
- * histories/{en,sr}/*.txt from git history, so the parser can read
+ * data/timelines/{en,sr}/*.txt from git history, so the parser can read
  * author-declared dates instead of filesystem stats. NOT part of build/CI
  * (like fetch:bios / gen-og-image). Idempotent: files already carrying both
  * fields are skipped.
@@ -39,11 +39,11 @@ function gitDate(args: string): string | null {
 const fellBack: string[] = [];
 
 for (const locale of ['en', 'sr'] as const) {
-  const dir = join(ROOT, 'histories', locale);
+  const dir = join(ROOT, 'data', 'timelines', locale);
   const files = readdirSync(dir).filter((f) => f.endsWith('.txt')).sort();
 
   for (const file of files) {
-    const rel = `histories/${locale}/${file}`;
+    const rel = `data/timelines/${locale}/${file}`;
     const path = join(dir, file);
     const raw = readFileSync(path, 'utf8');
     const lines = raw.split(/\r?\n/);

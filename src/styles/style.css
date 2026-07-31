@@ -184,30 +184,30 @@ a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 2
 
 #no-matches { color: var(--muted); font-style: italic; }
 
-#pager {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  margin-top: 1.5rem;
-  font: 0.85rem/1 system-ui, sans-serif;
+#sentinel { height: 0; }
+
+.end-of-list {
+  display: block;
+  margin: 1.5rem auto 0;
+  text-align: center;
   color: var(--muted);
+  font-style: italic;
+  font-size: 0.85rem;
 }
-#pager button {
-  /* Real font-size stays 16px so iOS Safari never auto-zooms on focus;
-     scale() shrinks it visually back to the inherited ~0.85rem size. */
-  font: 16px/1 system-ui, sans-serif;
-  transform: scale(0.85);
-  padding: 0.5rem 1rem;
-  border: 1px solid var(--field-border);
-  border-radius: 999px;
-  background: var(--card);
-  color: var(--fg);
-  cursor: pointer;
-  transition: border-color 0.15s, color 0.15s;
+
+/* Visually hidden but present for screen readers / keyboard focus (the aria-live
+   count region and the keyboard-only "Load more" fallback control). */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
-#pager button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
-#pager button:disabled { opacity: 0.4; cursor: default; }
 
 /* ---- Read state ---- */
 .badge {

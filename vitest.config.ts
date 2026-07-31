@@ -2,7 +2,7 @@ import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 
 // Standalone test config. Deliberately omits the `timelines-data` virtual-module
-// plugin from vite.config.ts — it reads histories/ from disk at load time and
+// plugin from vite.config.ts — it reads data/timelines/ from disk at load time and
 // must stay out of test collection. Tests that need the module vi.mock it.
 export default defineConfig({
   plugins: [react()],

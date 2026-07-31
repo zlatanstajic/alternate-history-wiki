@@ -1,7 +1,7 @@
 # Alternate History Wiki
 
 Static web app that browses alternate-history timelines in
-`histories/<locale>/*.txt`. Built with React + TypeScript + Vite with
+`data/timelines/<locale>/*.txt`. Built with React + TypeScript + Vite with
 static-site pre-rendering. All content is baked into static HTML at build
 time — zero runtime dependencies. The UI chrome is localized (English and
 Serbian); article prose is not translated.
@@ -20,7 +20,7 @@ Serbian); article prose is not translated.
 
 ## Content format
 
-Each `histories/<locale>/<slug>.txt` (only `en` exists in v1):
+Each `data/timelines/<locale>/<slug>.txt` (only `en` exists in v1):
 
 ```
 UPPERCASE TITLE
@@ -42,7 +42,7 @@ Wikipedia bios into `data/people/` and commit the resulting JSON (see
 `data/people/overrides.json` for title overrides / skip entries).
 
 If a timeline has a Serbian translation, add its `"en-slug": "sr-slug"` entry
-to `histories/pairs.json` (`null` = English-only) and run `npm run gen:seo`.
+to `data/timelines/pairs.json` (`null` = English-only) and run `npm run gen:seo`.
 That regenerates the EN↔SR hreflang pair maps in `src/lib/seo.ts` from the
 manifest plus the paired files' NOTABLE FIGURES lists — the timeline map is the
 manifest verbatim and the person map is derived automatically, so neither is
@@ -102,11 +102,14 @@ Two gates run `npm run test:coverage`:
 - Home page with 3 random timeline picks and 3 random people picks, refreshed
   at build time.
 - Timelines listing page with client-side full-text keyword search,
-  read/unread filter, date filter, and pagination (size 10).
+  read/unread filter, date filter, and infinite scroll (24-item batch,
+  auto-loading on scroll via IntersectionObserver, `<noscript>` full-list
+  fallback for no-JS, visually-hidden keyboard "load more" control, and an
+  end-of-list "all N loaded" indicator).
 - Per-timeline page with created/updated dates, optional TL;DR, Part One, Part
   Two, optional Notable Figures, and mark-as-read button.
 - People index derived from timelines' NOTABLE FIGURES at build time, with a
-  name-search/pager listing page and a per-person page. Serbian latin names
+  name-search / infinite-scroll listing page and a per-person page. Serbian latin names
   fold to ASCII so spelling variants merge (e.g. Milošević/Milosevic).
 - Per-person Wikipedia bio + portrait, stored as committed JSON under
   `data/people/<lang>/` and fetched manually with `npm run fetch:bios`

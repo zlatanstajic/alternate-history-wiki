@@ -42,9 +42,9 @@ describe('storage blob', () => {
   });
 
   it('setList/getList round-trips', () => {
-    setList({ q: 'query', page: 3 });
+    setList({ q: 'query', read: 'unread' });
     expect(getList().q).toBe('query');
-    expect(getList().page).toBe(3);
+    expect(getList().read).toBe('unread');
   });
 
   it('save is a no-op safety valve', () => {

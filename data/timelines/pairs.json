@@ -1,5 +1,5 @@
 {
-  "_comment": "SINGLE MANUAL SOURCE OF TRUTH for EN<->SR timeline correspondence. Each key is an EN slug (histories/en/<key>.txt); each value is its SR translation slug (histories/sr/<value>.txt), or null if no SR translation exists yet (EN-only, degrades to no hreflang alternate). Edit this file when adding/renaming a timeline, then run `npm run gen:seo` to regenerate the pair maps in src/lib/seo.ts. personPairs are derived automatically from the NOTABLE FIGURES lists of each paired file, so they are NOT listed here.",
+  "_comment": "SINGLE MANUAL SOURCE OF TRUTH for EN<->SR timeline correspondence. Each key is an EN slug (data/timelines/en/<key>.txt); each value is its SR translation slug (data/timelines/sr/<value>.txt), or null if no SR translation exists yet (EN-only, degrades to no hreflang alternate). Edit this file when adding/renaming a timeline, then run `npm run gen:seo` to regenerate the pair maps in src/lib/seo.ts. personPairs are derived automatically from the NOTABLE FIGURES lists of each paired file, so they are NOT listed here.",
   "pairs": {
     "aleksandar-obrenovic-survives-may-coup-of-1903": "aleksandar-obrenovic-prezivljava-majski-puc-1903",
     "alternate-nuclear-destruction-of-cuban-crisis": "alternativno-nuklearno-unitenje-kubanske-krize",
@@ -16,6 +16,7 @@
     "karadjordje-survives-assassination": "karadjordje-prezivljava-atentat",
     "king-alexander-i-survived-marseille": "kralj-aleksandar-je-preziveo-marsej",
     "korea-never-split-a-unified-korean-nation": "koreja-se-nikada-nije-podelila",
+    "massas-2008-title-and-hamiltons-exit-bid": "masina-titula-2008-i-hamiltonov-pokusaj-odlaska",
     "milos-obrenovic-and-serbian-autonomy": "milos-obrenovic-i-srpska-autonomija",
     "nikola-tesla-had-finished-the-wardenclyffe-tower": "nikola-tesla-zavrsio-kulu-vardenklif",
     "nikola-tesla-lost-the-war-of-the-currents-to-thomas-edison": "nikola-tesla-izgubio-rat-struja-protiv-tomasa-edisona",

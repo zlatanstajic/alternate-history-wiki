@@ -18,7 +18,6 @@ export interface ListState {
   q: string;
   read: 'all' | 'read' | 'unread';
   date: 'all' | 'week' | 'month' | 'older';
-  page: number;
 }
 
 export interface Data {
@@ -35,7 +34,7 @@ function defaultData(): Data {
     lang: 'en',
     theme: 'auto',
     read: { en: [], sr: [] },
-    list: { q: '', read: 'all', date: 'all', page: 1 },
+    list: { q: '', read: 'all', date: 'all' },
   };
 }
 

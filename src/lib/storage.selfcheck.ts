@@ -39,7 +39,7 @@ async function main() {
   assert.equal(d.v, 1, 'default version');
   assert.equal(d.lang, 'en', 'default lang');
   assert.deepEqual(d.read, { en: [], sr: [] }, 'default read empty');
-  assert.deepEqual(d.list, { q: '', read: 'all', date: 'all', page: 1 }, 'default list');
+  assert.deepEqual(d.list, { q: '', read: 'all', date: 'all' }, 'default list');
 
   // setRead / isRead round-trip.
   setRead('alpha', 'en', true);
@@ -53,10 +53,10 @@ async function main() {
   assert.ok(!isRead('alpha', 'en'), 'alpha unread after setRead false');
 
   // setList / getList round-trip.
-  setList({ q: 'mars', page: 2 });
+  setList({ q: 'mars', read: 'read' });
   const list = getList();
   assert.equal(list.q, 'mars', 'list q');
-  assert.equal(list.page, 2, 'list page');
+  assert.equal(list.read, 'read', 'list read');
 
   // setLang / getLang round-trip.
   setLang('sr');

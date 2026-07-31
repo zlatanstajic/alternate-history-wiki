@@ -31,8 +31,8 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const DIST_DIR = join(ROOT, 'dist');
 
 console.log('✓ Loading timelines for pre-render...');
-const en = loadTimelines(join(ROOT, 'histories', 'en'), 'en');
-const sr = loadTimelines(join(ROOT, 'histories', 'sr'), 'sr');
+const en = loadTimelines(join(ROOT, 'data', 'timelines', 'en'), 'en');
+const sr = loadTimelines(join(ROOT, 'data', 'timelines', 'sr'), 'sr');
 
 // Import components dynamically
 const { Home } = await import('../src/pages/Home');

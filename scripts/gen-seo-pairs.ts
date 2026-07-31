@@ -1,11 +1,11 @@
 /**
  * Generates the EN<->SR hreflang pair maps in src/lib/seo.ts from the manual
- * manifest histories/pairs.json plus the timeline .txt files on disk.
+ * manifest data/timelines/pairs.json plus the timeline .txt files on disk.
  *
  * Run: npm run gen:seo            (rewrites the two blocks in seo.ts)
  *      npm run gen:seo -- --check (CI/drift guard: exits 1 if seo.ts is stale)
  *
- * - timelinePairs comes straight from histories/pairs.json (the one piece of
+ * - timelinePairs comes straight from data/timelines/pairs.json (the one piece of
  *   human knowledge: which SR translation corresponds to which EN original).
  * - personPairs is DERIVED: for each paired timeline the EN and SR NOTABLE
  *   FIGURES lists are positionally aligned, so we zip them and run personSlug
@@ -23,9 +23,9 @@ import { parse } from '../src/lib/parse';
 import { personSlug } from '../src/lib/personSlug';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const EN_DIR = join(ROOT, 'histories', 'en');
-const SR_DIR = join(ROOT, 'histories', 'sr');
-const MANIFEST = join(ROOT, 'histories', 'pairs.json');
+const EN_DIR = join(ROOT, 'data', 'timelines', 'en');
+const SR_DIR = join(ROOT, 'data', 'timelines', 'sr');
+const MANIFEST = join(ROOT, 'data', 'timelines', 'pairs.json');
 const SEO_FILE = join(ROOT, 'src', 'lib', 'seo.ts');
 
 export interface BuiltPairs {
@@ -59,18 +59,18 @@ export function buildPairs(): BuiltPairs {
 
   for (const en of enSlugs) {
     if (!(en in pairs)) {
-      warnings.push(`EN timeline missing from manifest: "${en}" — add it to histories/pairs.json`);
+      warnings.push(`EN timeline missing from manifest: "${en}" — add it to data/timelines/pairs.json`);
     }
   }
 
   for (const [en, sr] of Object.entries(pairs)) {
     if (!existsSync(join(EN_DIR, `${en}.txt`))) {
-      throw new Error(`manifest EN slug has no file: histories/en/${en}.txt`);
+      throw new Error(`manifest EN slug has no file: data/timelines/en/${en}.txt`);
     }
     if (sr == null) continue; // EN-only timeline: no hreflang alternate
 
     if (!srSlugs.has(sr)) {
-      throw new Error(`manifest SR slug has no file: histories/sr/${sr}.txt (paired with "${en}")`);
+      throw new Error(`manifest SR slug has no file: data/timelines/sr/${sr}.txt (paired with "${en}")`);
     }
     referencedSr.add(sr);
     timelinePairs[en] = sr;

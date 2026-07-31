@@ -40,7 +40,7 @@ export function buildPeopleIndex(timelines: Timeline[]): PersonIndexEntry[] {
 }
 
 /**
- * Load and parse all timelines from histories folder,
+ * Load and parse all timelines from data/timelines folder,
  * sort by modified desc (dates come from in-file Created:/Updated: fields).
  */
 export function loadTimelines(srcDir: string, locale: Locale = 'en'): {

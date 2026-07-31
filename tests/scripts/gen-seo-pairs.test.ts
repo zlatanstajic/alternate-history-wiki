@@ -5,10 +5,10 @@ import { timelinePairs, personPairs } from '../../src/lib/seo';
 
 /**
  * Drift guard: the pair maps in src/lib/seo.ts must equal what the generator
- * derives from histories/pairs.json + the timeline .txt files. If either of
+ * derives from data/timelines/pairs.json + the timeline .txt files. If either of
  * these fails, the maps are stale — run `npm run gen:seo` to regenerate.
  */
-describe('seo pair maps are in sync with histories/pairs.json', () => {
+describe('seo pair maps are in sync with data/timelines/pairs.json', () => {
   const built = buildPairs();
 
   it('the manifest + files produce no structural warnings', () => {

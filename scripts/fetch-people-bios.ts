@@ -73,14 +73,14 @@ async function main() {
   const failed: string[] = [];
 
   // EN people index built up front — also feeds the SR->EN fallback names.
-  const enPeople = buildPeopleIndex(loadTimelines(join(ROOT, 'histories', 'en'), 'en').timelines);
+  const enPeople = buildPeopleIndex(loadTimelines(join(ROOT, 'data', 'timelines', 'en'), 'en').timelines);
   const enNameBySlug = new Map(enPeople.map((p) => [p.slug, p.name]));
 
   for (const lang of ['en', 'sr'] as const) {
     const people =
       lang === 'en'
         ? enPeople
-        : buildPeopleIndex(loadTimelines(join(ROOT, 'histories', 'sr'), 'sr').timelines);
+        : buildPeopleIndex(loadTimelines(join(ROOT, 'data', 'timelines', 'sr'), 'sr').timelines);
     const outDir = join(DATA_DIR, lang);
     mkdirSync(outDir, { recursive: true });
     console.log(`\n${lang.toUpperCase()}: ${people.length} people`);

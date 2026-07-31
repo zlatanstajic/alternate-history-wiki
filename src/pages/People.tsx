@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Header, Footer, ToTopFab } from '../components/Shell';
+import { useInfiniteScroll } from '../hooks/useInfiniteScroll';
 import { useLang } from '../i18n/LangContext';
 import * as storage from '../lib/storage';
 
@@ -14,11 +15,8 @@ declare global {
   }
 }
 
-const PAGE_SIZE = 10;
-
 interface ListState {
   q: string;
-  page: number;
 }
 
 function loadStored(): Partial<ListState> {
@@ -33,19 +31,16 @@ function loadState(): ListState {
   if (hasParams) {
     return {
       q: params.get('q') || '',
-      page: Number(params.get('page')) || 1,
     };
   }
   return {
     q: stored.q || '',
-    page: stored.page || 1,
   };
 }
 
 function syncUrl(s: ListState, replace: boolean) {
   const params = new URLSearchParams();
   if (s.q) params.set('q', s.q);
-  if (s.page !== 1) params.set('page', String(s.page));
   const qs = params.toString();
   const url = location.pathname + (qs ? '?' + qs : '');
   if (replace) history.replaceState(null, '', url);
@@ -60,7 +55,6 @@ export function People({ initialPeople }: { initialPeople?: PersonEntry[] } = {}
   const { t } = useLang();
   const [people, setPeople] = useState<PersonEntry[]>(initialPeople || []);
   const [query, setQuery] = useState('');
-  const [page, setPage] = useState(1); // 1-based
   const searchDebounce = useRef<ReturnType<typeof setTimeout>>();
 
   // Load data + restore state from URL/localStorage on mount, wire popstate.
@@ -69,7 +63,6 @@ export function People({ initialPeople }: { initialPeople?: PersonEntry[] } = {}
     const restore = () => {
       const s = loadState();
       setQuery(s.q);
-      setPage(s.page);
     };
     restore();
     window.addEventListener('popstate', restore);
@@ -83,14 +76,17 @@ export function People({ initialPeople }: { initialPeople?: PersonEntry[] } = {}
     return terms.every((term) => hay.includes(term));
   });
 
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-  const safePage = Math.min(Math.max(page, 1), totalPages);
-  const paged = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
+  const { visibleCount, hasMore, sentinelRef, loadMore } = useInfiniteScroll(
+    filtered.length,
+    query
+  );
+  const shown = filtered.slice(0, visibleCount);
+  const remainder = filtered.slice(visibleCount);
+  const atEnd = !hasMore && filtered.length > 0;
 
   const persist = (next: Partial<ListState>, replace: boolean) => {
     const s: ListState = {
       q: next.q ?? query,
-      page: next.page ?? safePage,
     };
     syncUrl(s, replace);
     saveStored(s);
@@ -98,14 +94,8 @@ export function People({ initialPeople }: { initialPeople?: PersonEntry[] } = {}
 
   const onSearch = (v: string) => {
     setQuery(v);
-    setPage(1);
     clearTimeout(searchDebounce.current);
-    searchDebounce.current = setTimeout(() => persist({ q: v, page: 1 }, true), 300);
-  };
-
-  const goPage = (p: number) => {
-    setPage(p);
-    persist({ page: p }, false);
+    searchDebounce.current = setTimeout(() => persist({ q: v }, true), 300);
   };
 
   return (
@@ -124,39 +114,55 @@ export function People({ initialPeople }: { initialPeople?: PersonEntry[] } = {}
           aria-label={t('searchPeopleAria')}
         />
 
-        <ul id="list" className="card-list" hidden={paged.length === 0}>
-          {paged.map((p) => (
+        <ul id="list" className="card-list" hidden={shown.length === 0}>
+          {shown.map((p) => (
             <li key={p.slug}>
               <a href={`${p.slug}/`}>{p.name.split(' — ')[0]}</a>
             </li>
           ))}
         </ul>
 
-        <p id="no-matches" hidden={paged.length !== 0}>
+        {remainder.length > 0 && (
+          <noscript>
+            <ul className="card-list">
+              {remainder.map((p) => (
+                <li key={p.slug}>
+                  <a href={`${p.slug}/`}>{p.name.split(' — ')[0]}</a>
+                </li>
+              ))}
+            </ul>
+          </noscript>
+        )}
+
+        <p id="no-matches" hidden={shown.length !== 0}>
           {t('noMatches')}
         </p>
 
-        <nav id="pager" hidden={totalPages <= 1}>
+        {hasMore && (
           <button
             type="button"
-            id="pager-prev"
-            onClick={() => goPage(safePage - 1)}
-            disabled={safePage === 1}
+            className="visually-hidden"
+            onClick={loadMore}
           >
-            {t('pagerPrev')}
+            {t('loadMore')}
           </button>
-          <span id="pager-info">
-            {safePage} / {totalPages}
-          </span>
-          <button
-            type="button"
-            id="pager-next"
-            onClick={() => goPage(safePage + 1)}
-            disabled={safePage === totalPages}
-          >
-            {t('pagerNext')}
-          </button>
-        </nav>
+        )}
+
+        <div id="sentinel" ref={sentinelRef} aria-hidden="true" />
+
+        {atEnd && (
+          <p className="end-of-list" aria-hidden="true">
+            {t('endOfList').replace('{total}', String(filtered.length))}
+          </p>
+        )}
+
+        <p className="visually-hidden" role="status" aria-live="polite">
+          {atEnd
+            ? t('endOfList').replace('{total}', String(filtered.length))
+            : t('showingCount')
+                .replace('{shown}', String(shown.length))
+                .replace('{total}', String(filtered.length))}
+        </p>
       </main>
       <Footer />
       <ToTopFab />

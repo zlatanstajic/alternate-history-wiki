@@ -6,7 +6,7 @@ to propose changes so they can be reviewed and merged quickly.
 ## What this project is
 
 Static web app that browses alternate-history timelines stored as plain-text
-files in `histories/*.txt`. Built with React + TypeScript + Vite with
+files in `data/timelines/*.txt`. Built with React + TypeScript + Vite with
 static-site pre-rendering. **Zero runtime dependencies** — all content is
 baked into static HTML at build time.
 
@@ -15,8 +15,12 @@ pipeline, content format, and architecture that matter when editing.
 
 ## Quick start
 
-- Fork repo, create branch for change (`feature/` or `fix/` prefix).
-- Add a new timeline: drop correctly-formatted `histories/<slug>.txt` file —
+- Open (or find) an issue first — every change needs one, because branches are
+  named after it.
+- Fork repo, create branch named `issues/<number>-<short-slug>` (e.g.
+  `issues/123-fix-empty-figures-guard`). Only `issues/`-prefixed branches are
+  accepted; branches without it will be asked to be renamed before review.
+- Add a new timeline: drop correctly-formatted `data/timelines/<slug>.txt` file —
   no code changes needed. To edit behavior: change React components in
   `src/pages/`, `src/components/`, `src/hooks/`, or `src/styles/style.css`.
 - Run build, confirm no errors (see below).
@@ -38,7 +42,7 @@ opening PR, verify:
 
 - `npm run build` completes without error.
 - Expected number of `dist/timelines/<slug>/index.html` files (one per
-  `histories/*.txt` file).
+  `data/timelines/*.txt` file).
 - `npm run preview` renders home page with random picks, timelines page with
   search/filters working, article pages with dates and content, mark-as-read
   persists between pages.
@@ -49,7 +53,7 @@ opening PR, verify:
 
 Full list in [`CLAUDE.md`](CLAUDE.md).
 
-- **Content format** — each `histories/<slug>.txt`: title line, blank,
+- **Content format** — each `data/timelines/<slug>.txt`: title line, blank,
   `PART ONE: RECORDED HISTORY`, one or more paragraph lines, `PART TWO: ALTERNATE HISTORY`, one or more paragraph lines. Optional sections: `TL;DR` and
   `NOTABLE FIGURES`. Filename minus `.txt` becomes URL slug.
 - **Git dates** — Created/Updated dates derive from git history (requires
@@ -68,14 +72,16 @@ Full list in [`CLAUDE.md`](CLAUDE.md).
 
 ## Issues
 
-- Open an issue for larger changes or new features.
+- Open an issue before starting work — its number is what your branch is named
+  after (`issues/<number>-<short-slug>`).
 - For bugs: include repro steps, browser/OS, and console output.
 
 ## Pull Requests
 
 - Keep PRs small and scoped to a single purpose.
-- Use clear titles and detailed description. Reference issue number when
-  applicable (e.g. "Fixes #123").
+- Branch must use the `issues/<number>-<short-slug>` naming (see Quick start).
+- Use clear titles and detailed description. Reference the issue number in the
+  body (e.g. "Fixes #123") so it closes on merge.
 - Describe how you tested the change.
 
 ## Commit messages

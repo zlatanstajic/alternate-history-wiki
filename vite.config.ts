@@ -20,8 +20,8 @@ function timelinesPlugin() {
         // Dynamically import and execute loadTimelines
         const { loadTimelines, buildPeopleIndex } = require('./src/lib/loadTimelines.ts');
         const { loadPeopleBios, attachBios } = require('./src/lib/peopleBios.ts');
-        const en = loadTimelines(join(ROOT, 'histories', 'en'), 'en');
-        const sr = loadTimelines(join(ROOT, 'histories', 'sr'), 'sr');
+        const en = loadTimelines(join(ROOT, 'data', 'timelines', 'en'), 'en');
+        const sr = loadTimelines(join(ROOT, 'data', 'timelines', 'sr'), 'sr');
         const people = attachBios(
           buildPeopleIndex(en.timelines),
           loadPeopleBios(join(ROOT, 'data', 'people', 'en'))
