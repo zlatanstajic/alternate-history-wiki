@@ -8,6 +8,7 @@ import {
   truncate,
   articleDescription,
   personDescription,
+  tagDescription,
   jsonLd,
   buildHeadTags,
   buildRobots,
@@ -59,16 +60,33 @@ describe('routePath', () => {
     expect(routePath('home', 'sr')).toEqual(['sr']);
     expect(routePath('notfound', 'en')).toEqual([]);
   });
-  it('localizes timeline/people segments per lang', () => {
+  it('localizes timeline/people/tag segments per lang', () => {
     expect(routePath('timelines', 'en')).toEqual(['timelines']);
     expect(routePath('timelines', 'sr')).toEqual(['sr', 'hronologije']);
     expect(routePath('people', 'en')).toEqual(['people']);
     expect(routePath('people', 'sr')).toEqual(['sr', 'osobe']);
+    expect(routePath('tags', 'en')).toEqual(['tags']);
+    expect(routePath('tags', 'sr')).toEqual(['sr', 'oznake']);
   });
-  it('appends slug for timeline/person', () => {
+  it('appends slug for timeline/person/tag', () => {
     expect(routePath('timeline', 'en', 'x')).toEqual(['timelines', 'x']);
     expect(routePath('person', 'sr', 'y')).toEqual(['sr', 'osobe', 'y']);
     expect(routePath('timeline', 'en')).toEqual(['timelines', '']);
+    expect(routePath('tag', 'en', 'society')).toEqual(['tags', 'society']);
+    expect(routePath('tag', 'sr', 'drustvo')).toEqual(['sr', 'oznake', 'drustvo']);
+  });
+  it('accepts multi-segment tag paths for nested sub-categories', () => {
+    expect(routePath('tag', 'en', ['sports', 'formula-1'])).toEqual([
+      'tags',
+      'sports',
+      'formula-1',
+    ]);
+    expect(routePath('tag', 'sr', ['sport', 'kosarka'])).toEqual([
+      'sr',
+      'oznake',
+      'sport',
+      'kosarka',
+    ]);
   });
 });
 
@@ -132,6 +150,31 @@ describe('personDescription', () => {
   });
 });
 
+describe('tagDescription', () => {
+  const tag = (count: number, name = 'Space') => ({ name, timelines: Array(count).fill(0) });
+
+  it('interpolates count and tag name, leaving no placeholders', () => {
+    const d = tagDescription(tag(3), 'en');
+    expect(d).toBe('Explore 3 alternate-history timelines tagged Space on this wiki.');
+    expect(d).not.toContain('{');
+  });
+
+  it('picks the Serbian plural form per bucket (accusative after "Istražite")', () => {
+    expect(tagDescription(tag(1, 'Svemir'), 'sr')).toBe(
+      'Istražite 1 hronologiju alternativne istorije sa oznakom Svemir na ovom vikiju.'
+    );
+    expect(tagDescription(tag(3, 'Svemir'), 'sr')).toContain('3 hronologije');
+    expect(tagDescription(tag(5, 'Svemir'), 'sr')).toContain('5 hronologija');
+    expect(tagDescription(tag(13, 'Svemir'), 'sr')).toContain('13 hronologija');
+  });
+
+  it('uses the English singular at count 1', () => {
+    expect(tagDescription(tag(1), 'en')).toBe(
+      'Explore 1 alternate-history timeline tagged Space on this wiki.'
+    );
+  });
+});
+
 describe('jsonLd', () => {
   it('home -> WebSite', () => {
     const j = jsonLd(base({ kind: 'home', lang: 'sr', path: ['sr'] }));
@@ -139,11 +182,15 @@ describe('jsonLd', () => {
     expect(j.inLanguage).toBe('sr-Latn');
     expect(j.url).toBe(SITE_ORIGIN + 'sr/');
   });
-  it('timelines & people -> CollectionPage', () => {
+  it('timeline, people, and tag collections -> CollectionPage', () => {
     expect(jsonLd(base({ kind: 'timelines', path: ['timelines'] }))['@type']).toBe(
       'CollectionPage'
     );
     expect(jsonLd(base({ kind: 'people', path: ['people'] }))['@type']).toBe('CollectionPage');
+    expect(jsonLd(base({ kind: 'tags', path: ['tags'] }))['@type']).toBe('CollectionPage');
+    expect(jsonLd(base({ kind: 'tag', path: ['tags', 'politics'] }))['@type']).toBe(
+      'CollectionPage'
+    );
   });
   it('timeline -> Article with dates when provided', () => {
     const j = jsonLd(
@@ -311,13 +358,17 @@ describe('pair maps', () => {
 });
 
 describe('resolvePair', () => {
-  it('home/timelines/people always pair', () => {
+  it('home/timelines/people/tags listings always pair', () => {
     expect(resolvePair('home', 'en', undefined)).toEqual({ altLang: 'sr', altPath: ['sr'] });
     expect(resolvePair('timelines', 'en', undefined)).toEqual({
       altLang: 'sr',
       altPath: ['sr', 'hronologije'],
     });
     expect(resolvePair('people', 'sr', undefined)).toEqual({ altLang: 'en', altPath: ['people'] });
+    expect(resolvePair('tags', 'en', undefined)).toEqual({
+      altLang: 'sr',
+      altPath: ['sr', 'oznake'],
+    });
   });
   it('notfound never pairs', () => {
     expect(resolvePair('notfound', 'en', undefined)).toBeNull();
@@ -346,6 +397,36 @@ describe('resolvePair', () => {
       altLang: 'en',
       altPath: ['people', 'george-washington'],
     });
+  });
+  it('tag pages pair localized slugs deterministically in both directions', () => {
+    expect(resolvePair('tag', 'en', 'society')).toEqual({
+      altLang: 'sr',
+      altPath: ['sr', 'oznake', 'drustvo'],
+    });
+    expect(resolvePair('tag', 'sr', 'drustvo')).toEqual({
+      altLang: 'en',
+      altPath: ['tags', 'society'],
+    });
+    expect(resolvePair('tag', 'en', 'does-not-exist')).toBeNull();
+  });
+  it('pairs a sub-category tag to its nested counterpart route', () => {
+    expect(resolvePair('tag', 'en', 'formula-1')).toEqual({
+      altLang: 'sr',
+      altPath: ['sr', 'oznake', 'sport', 'formula-1'],
+    });
+    expect(resolvePair('tag', 'sr', 'kosarka')).toEqual({
+      altLang: 'en',
+      altPath: ['tags', 'sports', 'basketball'],
+    });
+  });
+  it('drops tag hreflang when the counterpart locale does not use the tag', () => {
+    expect(resolvePair('tag', 'en', 'society', new Set(['politics'] as const))).toBeNull();
+    expect(resolvePair('tag', 'en', 'society', new Set(['society'] as const))).toEqual({
+      altLang: 'sr',
+      altPath: ['sr', 'oznake', 'drustvo'],
+    });
+    // An unknown slug still short-circuits before the used-tag check.
+    expect(resolvePair('tag', 'sr', 'does-not-exist', new Set(['society'] as const))).toBeNull();
   });
   it('unknown slug degrades to null (EN-only)', () => {
     expect(resolvePair('timeline', 'en', 'does-not-exist')).toBeNull();

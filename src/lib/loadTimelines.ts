@@ -3,6 +3,8 @@ import { join } from 'node:path';
 import { parse, Timeline, Locale } from './parse';
 import { personSlug } from './personSlug';
 import type { PersonBio } from './peopleBios';
+import { tagIdsByName, tagLabel, tagParent, tagSlug } from './tags';
+import type { TagId } from './tags';
 
 export { personSlug } from './personSlug';
 
@@ -11,6 +13,7 @@ export interface SearchIndexEntry {
   title: string;
   text: string; // raw unescaped search corpus
   modified: number; // timestamp ms
+  tags: TagId[];
 }
 
 export interface PersonIndexEntry {
@@ -18,6 +21,15 @@ export interface PersonIndexEntry {
   name: string;
   timelines: { slug: string; title: string; desc: string }[];
   bio?: PersonBio;
+}
+
+export interface TagIndexEntry {
+  id: TagId;
+  slug: string;
+  name: string;
+  /** Parent tag's localized name for a sub-category; absent on top-level tags. */
+  parentName?: string;
+  timelines: Pick<SearchIndexEntry, 'slug' | 'title' | 'modified' | 'tags'>[];
 }
 
 /** Build the deduped people index from parsed timelines' NOTABLE FIGURES. */
@@ -37,6 +49,29 @@ export function buildPeopleIndex(timelines: Timeline[]): PersonIndexEntry[] {
     }
   }
   return [...map.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/** Build the tag index from parsed timelines in localized name order. */
+export function buildTagIndex(timelines: Timeline[], locale: Locale): TagIndexEntry[] {
+  return tagIdsByName(locale).flatMap((id) => {
+    const tagged = timelines
+      .filter((timeline) => timeline.tags.includes(id))
+      .map((timeline) => ({
+        slug: timeline.slug,
+        title: timeline.title,
+        modified: timeline.modified.getTime(),
+        tags: timeline.tags,
+      }));
+    if (!tagged.length) return [];
+    const parent = tagParent(id);
+    return [{
+      id,
+      slug: tagSlug(id, locale),
+      name: tagLabel(id, locale),
+      ...(parent ? { parentName: tagLabel(parent, locale) } : {}),
+      timelines: tagged,
+    }];
+  });
 }
 
 /**
@@ -72,6 +107,7 @@ export function loadTimelines(srcDir: string, locale: Locale = 'en'): {
     title: t.title,
     text: `${t.title} ${t.partOne.text} ${t.partTwo.text}`,
     modified: t.modified.getTime(),
+    tags: t.tags,
   }));
 
   console.log(`  ✓ Loaded ${timelines.length} timelines, sorted by modification date`);

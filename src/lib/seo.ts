@@ -8,7 +8,8 @@
  * thin orchestrator that injects the strings this module returns.
  */
 
-import { routeSeg, dictionaries, type Lang } from '../i18n/strings';
+import { routeSeg, dictionaries, tagDescriptionKey, type Lang } from '../i18n/strings';
+import { tagIdFromSlug, tagPath, type TagId } from './tags';
 
 /**
  * Deployed origin, trailing slash. GitHub Pages project subpath (no CNAME in
@@ -23,7 +24,15 @@ export const ogLocale: Record<Lang, string> = { en: 'en_US', sr: 'sr_RS' };
 /** hreflang value per language. x-default always points at EN. */
 const hreflangCode: Record<Lang, string> = { en: 'en', sr: 'sr-Latn' };
 
-export type RouteKind = 'home' | 'timelines' | 'timeline' | 'people' | 'person' | 'notfound';
+export type RouteKind =
+  | 'home'
+  | 'timelines'
+  | 'timeline'
+  | 'people'
+  | 'person'
+  | 'tags'
+  | 'tag'
+  | 'notfound';
 
 export interface PageSeo {
   kind: RouteKind;
@@ -70,8 +79,11 @@ export function absUrl(segments: string[]): string {
  * logic (SR routes are prefixed with 'sr'; segment names come from routeSeg).
  * Returns segments relative to the site root, e.g. ['sr', 'hronologije', slug].
  */
-export function routePath(kind: RouteKind, lang: Lang, slug?: string): string[] {
+export function routePath(kind: RouteKind, lang: Lang, slug?: string | string[]): string[] {
   const prefix = lang === 'sr' ? ['sr'] : [];
+  // Tag details take multiple segments (a sub-category nests under its parent);
+  // the other detail routes are always a single slug.
+  const rest = Array.isArray(slug) ? slug : [slug ?? ''];
   switch (kind) {
     case 'home':
     case 'notfound':
@@ -79,11 +91,15 @@ export function routePath(kind: RouteKind, lang: Lang, slug?: string): string[] 
     case 'timelines':
       return [...prefix, routeSeg[lang].timelines];
     case 'timeline':
-      return [...prefix, routeSeg[lang].timelines, slug ?? ''];
+      return [...prefix, routeSeg[lang].timelines, ...rest];
     case 'people':
       return [...prefix, routeSeg[lang].people];
     case 'person':
-      return [...prefix, routeSeg[lang].people, slug ?? ''];
+      return [...prefix, routeSeg[lang].people, ...rest];
+    case 'tags':
+      return [...prefix, routeSeg[lang].tags];
+    case 'tag':
+      return [...prefix, routeSeg[lang].tags, ...rest];
   }
 }
 
@@ -116,6 +132,17 @@ export function personDescription(
 ): string {
   if (person.bio?.bio && person.bio.bio.trim()) return truncate(person.bio.bio);
   return dictionaries[lang].personMetaDescription.replace('{count}', String(person.timelines.length));
+}
+
+/** Tag og/meta description: localized count template in the locale's plural form. */
+export function tagDescription(
+  tag: { name: string; timelines: unknown[] },
+  lang: Lang
+): string {
+  const count = tag.timelines.length;
+  return dictionaries[lang][tagDescriptionKey(lang, count)]
+    .replace('{count}', String(count))
+    .replace('{tag}', tag.name);
 }
 
 /** HTML-attribute / text escaping for values interpolated into the head. */
@@ -159,6 +186,8 @@ export function jsonLd(seo: PageSeo): Record<string, unknown> {
       };
     case 'timelines':
     case 'people':
+    case 'tags':
+    case 'tag':
       return {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
@@ -333,7 +362,11 @@ export const timelinePairs: Record<string, string> = {
   'the-great-library-of-alexandria-had-survived': 'velika-aleksandrijska-biblioteka-je-opstala',
   'the-ottoman-conquest-of-the-balkans-fails': 'osmansko-osvajanje-balkana-propada',
   'the-ottoman-siege-of-vienna-had-succeeded': 'osmanska-opsada-beca-uspeva',
+  'the-season-mark-webber-took-the-crown': 'sezona-u-kojoj-je-mark-veber-osvojio-krunu',
+  'the-silver-reign-rosberg-never-abandoned': 'srebrna-vladavina-koju-rozberg-nikada-nije-napustio',
   'the-soviet-union-had-never-collapsed': 'sovjetski-savez-se-nikada-nije-raspao',
+  'the-unbroken-leg-of-valentino-rossi-at-mugello': 'neslomljena-noga-valentina-rosija-na-mudzelu',
+  'the-welkom-defeat-that-reshaped-motogp': 'poraz-u-velkomu-koji-je-preoblikovao-motogp',
   'tito-assassinated-after-stalin-split': 'tito-ubijen-nakon-raskola-sa-staljinom',
   'vuk-karadzic-s-language-reform-never-succeeded': 'jezicka-reforma-vuka-karadzica-nikada-nije-uspela',
   'zoran-djindjic-survives-assassination': 'zoran-djindjic-prezivljava-atentat',
@@ -348,14 +381,19 @@ export const timelinePairs: Record<string, string> = {
  */
 export const personPairs: Record<string, string> = {
   'adolf-hitler': 'adolf-hitler',
+  'adrian-newey': 'ejdrijan-njui',
+  'alain-prost': 'alen-prost',
+  'alan-jones': 'alan-dzons',
   'aleksandar-karadjordjevic-alexander-i': 'aleksandar-karadjordjevic-aleksandar-i',
   'aleksandar-obrenovic': 'aleksandar-obrenovic',
   'aleksandar-rankovic': 'aleksandar-rankovic',
   'aleksandar-vuletic': 'aleksandar-vuletic',
+  'alex-barros': 'aleks-baros',
   'alexander-the-great': 'aleksandar-veliki',
   'alexei-leonov': 'aleksej-leonov',
   'alfred-brown': 'alfred-braun',
   'alija-izetbegovic': 'alija-izetbegovic',
+  'andrea-dovizioso': 'andrea-dovicioso',
   'andrija-hebrang': 'andrija-hebrang',
   'ante-markovic': 'ante-markovic',
   'ante-pavelic': 'ante-pavelic',
@@ -374,16 +412,21 @@ export const personPairs: Record<string, string> = {
   'benito-mussolini': 'benito-musolini',
   'benjamin-franklin': 'bendzamin-frenklin',
   'boris-yeltsin': 'boris-jeljcin',
+  'brendon-hartley': 'brendon-hartli',
   'callimachus': 'kalimah',
+  'casey-stoner': 'kejsi-stoner',
   'charles-albert': 'karlo-albert',
   'charles-batchelor': 'carls-becelor',
   'charles-bonesteel': 'carls-bonstil',
   'charles-peck': 'carls-pek',
   'charles-v-duke-of-lorraine': 'sarl-v-vojvoda-od-lorene',
+  'christian-horner': 'kristijan-horner',
   'constantine-i-constantine-the-great': 'konstantin-i-konstantin-veliki',
   'constantius': 'konstancije',
   'count-mihaly-karolyi': 'grof-mihaj-karolji',
   'curtis-lemay': 'kertis-lemej',
+  'dani-pedrosa': 'dani-pedrosa',
+  'daniel-ricciardo': 'danijel-rikardo',
   'dean-rusk': 'din-rask',
   'demetrius-of-phalerum': 'demetrije-iz-falerona',
   'dimitrije-cincar-markovic': 'dimitrije-cincar-markovic',
@@ -406,6 +449,7 @@ export const personPairs: Record<string, string> = {
   'ferdinand-i': 'ferdinand-i',
   'fernando-alonso': 'fernando-alonso',
   'fidel-castro': 'fidel-kastro',
+  'filippo-preziosi': 'filipo-preciozi',
   'franjo-tudjman': 'franjo-tudjman',
   'franz-ferdinand': 'franc-ferdinand',
   'franz-joseph': 'franc-jozef',
@@ -420,12 +464,14 @@ export const personPairs: Record<string, string> = {
   'george-washington': 'dzordz-vasington',
   'george-westinghouse': 'dzordz-vestinghaus',
   'georgina-djuka-mandic': 'georgina-djuka-mandic',
+  'gigi-dall-igna': 'djidji-dalinja',
   'giuseppe-garibaldi': 'djuzepe-garibaldi',
   'giuseppe-mazzini': 'djuzepe-macini',
   'grover-cleveland': 'grover-klivlend',
   'guglielmo-marconi': 'guljelmo-markoni',
   'harold-p-brown': 'harold-p-braun',
   'heikki-kovalainen': 'heiki-kovalainen',
+  'helmut-marko': 'helmut-marko',
   'hero-of-alexandria': 'heron-aleksandrijski',
   'herophilus': 'herofil',
   'hipparchus': 'hiparh',
@@ -439,10 +485,12 @@ export const personPairs: Record<string, string> = {
   'jacqueline-kennedy': 'zaklin-kenedi',
   'james-warden': 'dzejms-vorden',
   'jenson-button': 'dzenson-baton',
+  'jeremy-burgess': 'dzeremi-berdzes',
   'jernej-kopitar': 'jernej-kopitar',
   'john-connally': 'dzon-konali',
   'john-f-kennedy': 'dzon-f-kenedi',
   'john-iii-sobieski': 'jan-iii-sobjeski',
+  'jorge-lorenzo': 'horhe-lorenco',
   'joseph-stalin': 'josif-staljin',
   'josip-broz-tito': 'josip-broz-tito',
   'julian': 'julijan',
@@ -451,6 +499,8 @@ export const personPairs: Record<string, string> = {
   'karadjordje': 'karadjordje',
   'karadjordje-petrovic': 'karadjordje-petrovic',
   'karl-i-charles-i': 'karlo-i-carls-i',
+  'keke-rosberg': 'keke-rozberg',
+  'kenny-roberts-jr': 'keni-roberts-junior',
   'kim-il-sung': 'kim-il-sung',
   'kimi-raikkonen': 'kimi-rajkonen',
   'king-george-iii': 'kralj-dzordz-iii',
@@ -472,13 +522,20 @@ export const personPairs: Record<string, string> = {
   'lyuh-woon-hyung': 'lju-un-hjong',
   'mahmud-the-second': 'mahmud-drugi',
   'marashli-ali-pasha': 'marasli-ali-pasa',
+  'mark-webber': 'mark-veber',
   'marquis-de-lafayette': 'markiz-de-lafajet',
   'martin-brundle': 'martin-brandl',
+  'masao-furusawa': 'masao-furusava',
+  'maurizio-arrivabene': 'mauricio-arivabene',
+  'max-biaggi': 'maks-bjadji',
+  'max-verstappen': 'maks-verstapen',
   'maxentius': 'maksencije',
   'maximian': 'maksimijan',
   'mehmed-ii': 'mehmed-ii',
   'mehmed-iv': 'mehmed-iv',
   'mehmed-the-second': 'mehmed-drugi',
+  'michael-masi': 'majkl-mejsi',
+  'michael-schumacher': 'mihael-sumaher',
   'mikhail-gorbachev': 'mihail-gorbacov',
   'milan-kucan': 'milan-kucan',
   'milorad-legija-ulemek': 'milorad-legija-ulemek',
@@ -488,6 +545,9 @@ export const personPairs: Record<string, string> = {
   'milutin-tesla': 'milutin-tesla',
   'murad-the-first': 'murat-prvi',
   'nicholas-i': 'nikola-i',
+  'nicky-hayden': 'niki-hejden',
+  'nico-rosberg': 'niko-rozberg',
+  'niki-lauda': 'niki-lauda',
   'nikita-khrushchev': 'nikita-hruscov',
   'nikola-novakovic': 'nikola-novakovic',
   'nikola-tesla': 'nikola-tesla',
@@ -516,6 +576,8 @@ export const personPairs: Record<string, string> = {
   'ronald-reagan': 'ronald-regan',
   'sebastian-vettel': 'sebastijan-fetel',
   'sergei-korolev': 'sergej-koroljov',
+  'sergio-marchionne': 'serdjo-markione',
+  'sete-gibernau': 'sete-zibernau',
   'slobodan-milosevic': 'slobodan-milosevic',
   'stanford-white': 'stanford-vajt',
   'stanislav-petrov': 'stanislav-petrov',
@@ -529,9 +591,14 @@ export const personPairs: Record<string, string> = {
   'theophilus': 'teofil',
   'thomas-edison': 'tomas-edison',
   'thomas-jefferson': 'tomas-dzeferson',
+  'timo-bernhard': 'timo-bernhard',
   'timo-glock': 'timo-glok',
+  'toto-wolff': 'toto-volf',
+  'valentino-rossi': 'valentino-rosi',
+  'valtteri-bottas': 'valteri-botas',
   'vasili-arkhipov': 'vasilij-arhipov',
   'victor-emmanuel-ii': 'viktor-emanuel-ii',
+  'vitaly-petrov': 'vitalij-petrov',
   'vladimir-chelomei': 'vladimir-celomej',
   'vladko-macek': 'vladko-macek',
   'vlado-chernozemski': 'vlado-cernozemski',
@@ -539,6 +606,7 @@ export const personPairs: Record<string, string> = {
   'vujica-vulicevic': 'vujica-vulicevic',
   'vuk-draskovic': 'vuk-draskovic',
   'vuk-karadzic': 'vuk-karadzic',
+  'wayne-rainey': 'vejn-rejni',
   'wernher-von-braun': 'verner-fon-braun',
   'william-howe': 'vilijam-hau',
   'william-kemmler': 'vilijam-kemler',
@@ -555,24 +623,38 @@ export const personPairs: Record<string, string> = {
 /**
  * Resolve a route's counterpart in the other locale for hreflang. Returns the
  * counterpart's language + localized path segments, or null when no pair exists
- * (route degrades to single-locale / EN-only). Home, listings, and people
- * listings always pair (they exist in both locales); articles and person pages
- * consult the pair maps.
+ * (route degrades to single-locale / EN-only). Home and listing pages always
+ * pair; tag pages derive their localized counterpart from the canonical tag
+ * vocabulary, while articles and person pages consult the generated pair maps.
+ *
+ * `altUsedTagIds` (tag routes only) is the set of tag IDs actually used by the
+ * counterpart locale's content. A tag page is only emitted for tags in use, so
+ * without it a tag used in one locale only would advertise a 404 counterpart.
+ * Omitting the set keeps the vocabulary-only behavior (callers that know both
+ * locales carry the tag, e.g. unit tests).
  */
 export function resolvePair(
   kind: RouteKind,
   lang: Lang,
-  slug: string | undefined
+  slug: string | undefined,
+  altUsedTagIds?: ReadonlySet<TagId>
 ): { altLang: Lang; altPath: string[] } | null {
   const altLang: Lang = lang === 'en' ? 'sr' : 'en';
 
-  if (kind === 'home' || kind === 'timelines' || kind === 'people') {
+  if (kind === 'home' || kind === 'timelines' || kind === 'people' || kind === 'tags') {
     return { altLang, altPath: routePath(kind, altLang) };
   }
 
   if (kind === 'notfound') return null;
 
   if (!slug) return null;
+
+  if (kind === 'tag') {
+    const id = tagIdFromSlug(slug, lang);
+    if (!id) return null;
+    if (altUsedTagIds && !altUsedTagIds.has(id)) return null;
+    return { altLang, altPath: routePath('tag', altLang, tagPath(id, altLang)) };
+  }
 
   const map = kind === 'timeline' ? timelinePairs : personPairs;
   let altSlug: string | undefined;

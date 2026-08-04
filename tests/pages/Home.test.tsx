@@ -4,8 +4,8 @@ import { LangProvider } from '../../src/i18n/LangContext';
 import { Home } from '../../src/pages/Home';
 
 const picks = [
-  { slug: 'a', title: 'Alpha Timeline', text: 'x', modified: Date.now() },
-  { slug: 'b', title: 'Beta Timeline', text: 'y', modified: Date.now() },
+  { slug: 'a', title: 'Alpha Timeline', text: 'x', modified: Date.now(), tags: ['politics'] as const },
+  { slug: 'b', title: 'Beta Timeline', text: 'y', modified: Date.now(), tags: ['technology'] as const },
 ];
 
 const people = [
@@ -31,6 +31,10 @@ describe('Home page', () => {
     expect(screen.getByRole('heading', { name: 'Random Timelines' })).toBeInTheDocument();
     expect(screen.getByText('Alpha Timeline')).toBeInTheDocument();
     expect(screen.getByText('Beta Timeline')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Politics' })).toHaveAttribute(
+      'href',
+      'tags/politics/'
+    );
     expect(screen.getByRole('heading', { name: 'Random People' })).toBeInTheDocument();
     const tito = screen.getByRole('link', { name: 'Josip Broz Tito' });
     expect(tito).toHaveAttribute('href', 'people/josip-broz-tito/');
@@ -51,8 +55,8 @@ describe('Home page', () => {
     // Full lists differ from the build-time picks; after mount the effect swaps
     // in a fresh sample so reloads aren't frozen on the baked-in picks.
     (window as unknown as { __INDEX__: typeof picks }).__INDEX__ = [
-      { slug: 'c', title: 'Gamma Timeline', text: 'z', modified: Date.now() },
-      { slug: 'd', title: 'Delta Timeline', text: 'w', modified: Date.now() },
+      { slug: 'c', title: 'Gamma Timeline', text: 'z', modified: Date.now(), tags: ['politics'] },
+      { slug: 'd', title: 'Delta Timeline', text: 'w', modified: Date.now(), tags: ['technology'] },
     ];
     (window as unknown as { __PEOPLE__: typeof people }).__PEOPLE__ = [
       { slug: 'milutin-milankovic', name: 'Milutin Milanković' },

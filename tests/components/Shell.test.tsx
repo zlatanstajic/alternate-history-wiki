@@ -13,6 +13,7 @@ import {
   BackFab,
   ToTopFab,
   ListItem,
+  TagChips,
 } from '../../src/components/Shell';
 
 function wrap(ui: React.ReactNode, lang: 'en' | 'sr' = 'en') {
@@ -129,6 +130,18 @@ describe('ListItem', () => {
       />
     );
     expect(screen.getByRole('link', { name: 'Short title' })).toBeInTheDocument();
+  });
+
+  it('renders localized tag chips using the same-language tag route', () => {
+    wrap(<TagChips tags={['politics', 'society']} rootHref="../../" />, 'sr');
+    expect(screen.getByRole('link', { name: 'Politika' })).toHaveAttribute(
+      'href',
+      '../../oznake/politika/'
+    );
+    expect(screen.getByRole('link', { name: 'Društvo' })).toHaveAttribute(
+      'href',
+      '../../oznake/drustvo/'
+    );
   });
 });
 

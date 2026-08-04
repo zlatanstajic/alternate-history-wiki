@@ -3,7 +3,11 @@ import { useRead } from '../hooks/useRead';
 import { useLang } from '../i18n/LangContext';
 import { useTheme } from '../theme/ThemeContext';
 import { Lang, routeSeg } from '../i18n/strings';
+import { DATE_FILTERS, READ_FILTERS } from '../lib/listFilters';
+import type { DateFilter, ReadFilter } from '../lib/listFilters';
 import { personSlug } from '../lib/personSlug';
+import { isSubTagId, tagLabel, tagPath } from '../lib/tags';
+import type { TagId } from '../lib/tags';
 import type { Theme } from '../lib/storage';
 import { exportToFile, importFromFile } from '../lib/storage';
 
@@ -12,11 +16,17 @@ export function ListItemWithRead({
   title,
   updated,
   hrefBase = '',
+  tags = [],
+  tagRootHref = '',
+  tagFilterHref,
 }: {
   slug: string;
   title: string;
   updated: Date;
   hrefBase?: string;
+  tags?: readonly TagId[];
+  tagRootHref?: string;
+  tagFilterHref?: (id: TagId) => string;
 }) {
   const { lang } = useLang();
   const readState = useRead(slug, lang);
@@ -26,6 +36,9 @@ export function ListItemWithRead({
       title={title}
       updated={updated}
       hrefBase={hrefBase}
+      tags={tags}
+      tagRootHref={tagRootHref}
+      tagFilterHref={tagFilterHref}
       isRead={readState.isRead}
       onToggleRead={(newState) => readState.toggleRead(newState)}
     />
@@ -80,6 +93,7 @@ export function Header({ depth = 0 }: { depth?: number }) {
         <a href={prefix}>{t('navHome')}</a>
         <a href={`${prefix}${routeSeg[lang].timelines}/`}>{t('navTimelines')}</a>
         <a href={`${prefix}${routeSeg[lang].people}/`}>{t('navPeople')}</a>
+        <a href={`${prefix}${routeSeg[lang].tags}/`}>{t('navTags')}</a>
         <button
           ref={gearRef}
           type="button"
@@ -257,6 +271,111 @@ export function Figures({ figures }: { figures: Array<{ name: string; desc: stri
   );
 }
 
+/**
+ * Read-state and date filter button rows, shared by the Timelines listing and
+ * each tag detail page so both render identical markup and styling. The tag
+ * `<select>` is deliberately NOT part of this — a tag page is already scoped to
+ * one tag, so only Timelines renders that control.
+ */
+export function ListFilters({
+  readFilter,
+  dateFilter,
+  onReadFilter,
+  onDateFilter,
+  onReset,
+  canReset,
+}: {
+  readFilter: ReadFilter;
+  dateFilter: DateFilter;
+  onReadFilter: (filter: ReadFilter) => void;
+  onDateFilter: (filter: DateFilter) => void;
+  onReset: () => void;
+  /** False when every filter already sits at its default — button stays disabled. */
+  canReset: boolean;
+}) {
+  const { t } = useLang();
+  return (
+    <>
+      <div className="filters" role="group" aria-label="Filter by read state">
+        {READ_FILTERS.map((f) => (
+          <button
+            key={f}
+            type="button"
+            className="filter-btn"
+            data-filter={f}
+            aria-pressed={readFilter === f}
+            onClick={() => onReadFilter(f)}
+          >
+            {f === 'all' ? t('filterAll') : f === 'unread' ? t('filterUnread') : t('filterRead')}
+          </button>
+        ))}
+      </div>
+
+      <div className="filters" role="group" aria-label="Filter by date">
+        {DATE_FILTERS.map((f) => (
+          <button
+            key={f}
+            type="button"
+            className="date-filter-btn"
+            data-date-filter={f}
+            aria-pressed={dateFilter === f}
+            onClick={() => onDateFilter(f)}
+          >
+            {f === 'all' ? t('dateAny') : f === 'week' ? t('dateWeek') : f === 'month' ? t('dateMonth') : t('dateOlder')}
+          </button>
+        ))}
+      </div>
+
+      {/* Always rendered (disabled when there is nothing to clear) so the row
+          below the filters never shifts as filters come and go. */}
+      <div className="filters filters-reset">
+        <button
+          type="button"
+          className="reset-filters-btn"
+          disabled={!canReset}
+          onClick={onReset}
+        >
+          {t('resetFilters')}
+        </button>
+      </div>
+    </>
+  );
+}
+
+// `filterHref`, when given, wins over `rootHref`: the Timelines listing builds a
+// same-page query link that carries its live filter state instead of linking out
+// to the tag detail route.
+export function TagChips({
+  tags,
+  rootHref = '',
+  filterHref,
+}: {
+  tags: readonly TagId[];
+  rootHref?: string;
+  filterHref?: (id: TagId) => string;
+}) {
+  const { lang } = useLang();
+  if (!tags.length) return null;
+  return (
+    <span className="tag-chips">
+      {tags.map((id) => (
+        <a
+          key={id}
+          className={isSubTagId(id) ? 'tag-chip tag-chip-sub' : 'tag-chip'}
+          href={
+            filterHref
+              ? filterHref(id)
+              // A sub-category nests under its parent: tags/sports/formula-1/.
+              : `${rootHref}${routeSeg[lang].tags}/${tagPath(id, lang).join('/')}/`
+          }
+        >
+          {tagLabel(id, lang)}
+        </a>
+      ))}
+    </span>
+  );
+}
+
 export function ListItem({
   slug,
   title,
@@ -264,6 +383,9 @@ export function ListItem({
   isRead,
   onToggleRead,
   hrefBase = '',
+  tags = [],
+  tagRootHref = '',
+  tagFilterHref,
 }: {
   slug: string;
   title: string;
@@ -271,6 +393,9 @@ export function ListItem({
   isRead: boolean;
   onToggleRead: (newState: boolean) => void;
   hrefBase?: string;
+  tags?: readonly TagId[];
+  tagRootHref?: string;
+  tagFilterHref?: (id: TagId) => string;
 }) {
   const { t, intlLocale } = useLang();
   const fmtDate = (d: Date) =>
@@ -285,6 +410,7 @@ export function ListItem({
       <span className="list-main">
         <a href={`${hrefBase}${slug}/`} title={title}>{displayTitle}</a>
         <span className="dates">{t('updated')}: {fmtDate(updated)}</span>
+        <TagChips tags={tags} rootHref={tagRootHref} filterHref={tagFilterHref} />
       </span>
       <button
         type="button"

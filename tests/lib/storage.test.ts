@@ -5,6 +5,8 @@ import {
   setRead,
   setList,
   getList,
+  clearList,
+  defaultListState,
   getTheme,
   setTheme,
   importFromFile,
@@ -42,9 +44,80 @@ describe('storage blob', () => {
   });
 
   it('setList/getList round-trips', () => {
-    setList({ q: 'query', read: 'unread' });
-    expect(getList().q).toBe('query');
-    expect(getList().read).toBe('unread');
+    setList('timelines', { q: 'query', read: 'unread' });
+    expect(getList('timelines').q).toBe('query');
+    expect(getList('timelines').read).toBe('unread');
+  });
+
+  it('keeps each view\'s filters in its own slot', () => {
+    setList('timelines', { q: 'listing', tag: 'sports' });
+    setList('people', { q: 'tesla' });
+    setList('tag:politics', { read: 'read' });
+    setList('tag:sports', { date: 'week' });
+
+    expect(getList('timelines')).toMatchObject({ q: 'listing', tag: 'sports' });
+    expect(getList('people').q).toBe('tesla');
+    expect(getList('tag:politics')).toMatchObject({ read: 'read', date: 'all' });
+    expect(getList('tag:sports')).toMatchObject({ date: 'week', read: 'all' });
+    // A view that was never filtered reads as defaults, not as another's state.
+    expect(getList('tag:war')).toEqual(defaultListState());
+  });
+
+  it('defaults every field of an unsaved view', () => {
+    expect(getList('timelines')).toEqual({
+      q: '',
+      read: 'all',
+      date: 'all',
+      tag: 'all',
+      sub: 'all',
+    });
+    // A stored slot missing fields still merges over the defaults.
+    localStorage.setItem('ahw:data', JSON.stringify({ lists: { people: { q: 'x' } } }));
+    expect(getList('people')).toEqual({ q: 'x', read: 'all', date: 'all', tag: 'all', sub: 'all' });
+  });
+
+  it('adopts a legacy single list blob as the timeline listing state', () => {
+    localStorage.setItem('ahw:data', JSON.stringify({ list: { q: 'old', tag: 'politics' } }));
+    expect(getList('timelines')).toMatchObject({ q: 'old', tag: 'politics' });
+    expect(getList('people')).toEqual(defaultListState());
+  });
+
+  it('rejects list keys that are not a valid ListKey shape', () => {
+    // Written as raw JSON: an object literal would set the prototype rather
+    // than an own "__proto__" key, and JSON.stringify would then drop it.
+    localStorage.setItem(
+      'ahw:data',
+      '{"lists":{"__proto__":{"q":"polluted"},"constructor":{"q":"nope"},' +
+        '"tag:":{"q":"nope"},"tag:Bad Id":{"q":"nope"},"bogus":{"q":"nope"},' +
+        '"people":{"q":"kept"}}}'
+    );
+    const d = load();
+    expect(Object.keys(d.lists)).toEqual(['people']);
+    expect(getList('people').q).toBe('kept');
+    expect(({} as Record<string, unknown>).q).toBeUndefined();
+  });
+
+  it('setList merges, so a partial write keeps the other filters', () => {
+    setList('timelines', { tag: 'sports', sub: 'formula-1' });
+    setList('timelines', { q: 'massa', read: 'read', date: 'week' });
+    expect(getList('timelines')).toEqual({
+      q: 'massa',
+      read: 'read',
+      date: 'week',
+      tag: 'sports',
+      sub: 'formula-1',
+    });
+  });
+
+  it('clearList drops one view and leaves the rest', () => {
+    setList('timelines', { q: 'listing' });
+    setList('people', { q: 'tesla' });
+    clearList('timelines');
+    expect(getList('timelines')).toEqual(defaultListState());
+    expect(getList('people').q).toBe('tesla');
+    // Clearing an absent slot is a no-op.
+    clearList('tag:war');
+    expect(getList('people').q).toBe('tesla');
   });
 
   it('save is a no-op safety valve', () => {
@@ -71,7 +144,35 @@ describe('importFromFile', () => {
     expect(res).toEqual({ ok: true });
     expect(load().lang).toBe('sr');
     expect(load().read.sr).toEqual(['b']);
-    expect(load().list.q).toBe('hi');
+    // The fixture carries a legacy single `list`, adopted as the listing's slot.
+    expect(getList('timelines').q).toBe('hi');
+  });
+
+  it('imports per-view filter slots', async () => {
+    const r = await importFromFile(
+      fileFrom({
+        v: 1,
+        lang: 'en',
+        read: { en: [], sr: [] },
+        lists: { people: { q: 'tesla' }, 'tag:sports': { date: 'week' } },
+      })
+    );
+    expect(r).toEqual({ ok: true });
+    expect(getList('people').q).toBe('tesla');
+    expect(getList('tag:sports')).toMatchObject({ date: 'week', read: 'all' });
+    expect(getList('timelines')).toEqual(defaultListState());
+  });
+
+  it('skips invalid list keys on import', async () => {
+    const r = await importFromFile(
+      fileFrom(
+        '{"v":1,"lang":"en","read":{"en":[],"sr":[]},"lists":' +
+          '{"__proto__":{"q":"polluted"},"nope":{"q":"x"},"tag:sports":{"date":"week"}}}'
+      )
+    );
+    expect(r).toEqual({ ok: true });
+    expect(Object.keys(load().lists)).toEqual(['tag:sports']);
+    expect(({} as Record<string, unknown>).q).toBeUndefined();
   });
 
   it('rejects non-JSON', async () => {

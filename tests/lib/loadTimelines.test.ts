@@ -3,7 +3,12 @@ import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { loadTimelines, personSlug, buildPeopleIndex } from '../../src/lib/loadTimelines';
+import {
+  loadTimelines,
+  personSlug,
+  buildPeopleIndex,
+  buildTagIndex,
+} from '../../src/lib/loadTimelines';
 import type { Timeline } from '../../src/lib/parse';
 
 let dir: string;
@@ -14,6 +19,7 @@ const doc = (title: string, updated: string) =>
     '',
     'Created: 2020-01-01',
     `Updated: ${updated}`,
+    'Tags: politics, technology',
     '',
     'PART ONE: RECORDED HISTORY',
     'A. B.',
@@ -58,6 +64,7 @@ describe('loadTimelines', () => {
     expect(index[0].text).toContain('New One');
     expect(index[0].text).toContain('A. B.');
     expect(index[0].text).toContain('C. D.');
+    expect(index[0].tags).toEqual(['politics', 'technology']);
   });
 
   it('wraps per-file parse errors', () => {
@@ -116,5 +123,75 @@ describe('buildPeopleIndex', () => {
     ]);
     expect(people).toHaveLength(1);
     expect(people[0].timelines).toEqual([{ slug: 'b', title: 'Beta', desc: 'x' }]);
+  });
+});
+
+describe('buildTagIndex', () => {
+  const mk = (slug: string, title: string, tags: Timeline['tags']): Timeline =>
+    ({ slug, title, tags, modified: new Date('2026-07-17T00:00:00Z') } as Timeline);
+
+  it('groups timelines by tag and follows localized name order', () => {
+    const tags = buildTagIndex([
+      mk('a', 'Alpha', ['technology', 'politics']),
+      mk('b', 'Beta', ['politics']),
+    ], 'en');
+
+    expect(tags).toEqual([
+      {
+        id: 'politics',
+        slug: 'politics',
+        name: 'Politics',
+        timelines: [
+          {
+            slug: 'a',
+            title: 'Alpha',
+            modified: 1784246400000,
+            tags: ['technology', 'politics'],
+          },
+          {
+            slug: 'b',
+            title: 'Beta',
+            modified: 1784246400000,
+            tags: ['politics'],
+          },
+        ],
+      },
+      {
+        id: 'technology',
+        slug: 'technology',
+        name: 'Technology',
+        timelines: [{
+          slug: 'a',
+          title: 'Alpha',
+          modified: 1784246400000,
+          tags: ['technology', 'politics'],
+        }],
+      },
+    ]);
+  });
+
+  it('uses localized names and slugs', () => {
+    expect(buildTagIndex([mk('a', 'Alfa', ['society'])], 'sr')).toEqual([
+      {
+        id: 'society',
+        slug: 'drustvo',
+        name: 'Društvo',
+        timelines: [{
+          slug: 'a',
+          title: 'Alfa',
+          modified: 1784246400000,
+          tags: ['society'],
+        }],
+      },
+    ]);
+  });
+
+  it('tags a sub-category entry with its localized parent name, right after the parent', () => {
+    const tags = buildTagIndex([mk('a', 'Masa', ['sports', 'formula-1'])], 'sr');
+    expect(tags.map((tag) => [tag.id, tag.slug, tag.name, tag.parentName])).toEqual([
+      ['sports', 'sport', 'Sport', undefined],
+      ['formula-1', 'formula-1', 'Formula 1', 'Sport'],
+    ]);
+    expect('parentName' in tags[0]).toBe(false);
   });
 });

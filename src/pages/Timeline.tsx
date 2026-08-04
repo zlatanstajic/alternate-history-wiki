@@ -1,5 +1,6 @@
 import React from 'react';
 import { useRead } from '../hooks/useRead';
+import type { TagId } from '../lib/tags';
 
 interface TimelineData {
   slug: string;
@@ -10,16 +11,23 @@ interface TimelineData {
   figures: Array<{ name: string; desc: string }> | null;
   partOne: { text: string; blocks: string[] };
   partTwo: { text: string; blocks: string[] };
+  tags?: readonly TagId[];
 }
 
 declare global {
   interface Window {
     __TIMELINE__?: TimelineData;
-    __INDEX__?: Array<{ slug: string; title: string; text: string; modified: number }>;
+    __INDEX__?: Array<{
+      slug: string;
+      title: string;
+      text: string;
+      modified: number;
+      tags?: readonly TagId[];
+    }>;
   }
 }
 
-import { Header, Footer, BackFab, ToTopFab, Disclaimer, Tldr, Figures } from '../components/Shell';
+import { Header, Footer, BackFab, ToTopFab, Disclaimer, Tldr, Figures, TagChips } from '../components/Shell';
 import { useLang } from '../i18n/LangContext';
 
 export function Timeline({ initialData }: { initialData?: TimelineData } = {}) {
@@ -56,6 +64,7 @@ export function Timeline({ initialData }: { initialData?: TimelineData } = {}) {
         <p className="dates">
           {t('created')}: {createdStr} · {t('updated')}: {modifiedStr}
         </p>
+        <TagChips tags={timeline.tags ?? []} rootHref="../../" />
         <Disclaimer isArticle />
 
         {timeline.tldr && <Tldr content={timeline.tldr} />}

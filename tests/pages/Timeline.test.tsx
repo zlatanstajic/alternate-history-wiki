@@ -13,6 +13,7 @@ const data = {
   figures: [{ name: 'Caesar', desc: 'the leader' }],
   partOne: { text: 'p1', blocks: ['One. Two.', 'Three.'] },
   partTwo: { text: 'p2', blocks: ['Alt one.'] },
+  tags: ['politics', 'war'] as const,
 };
 
 beforeEach(() => localStorage.clear());
@@ -31,6 +32,10 @@ describe('Timeline page', () => {
     expect(screen.getByText('One. Two.')).toBeInTheDocument();
     expect(screen.getByText('Alt one.')).toBeInTheDocument();
     expect(screen.getByText('Caesar')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Politics' })).toHaveAttribute(
+      'href',
+      '../../tags/politics/'
+    );
   });
 
   it('toggles read state', async () => {

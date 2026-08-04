@@ -16,7 +16,12 @@ afterAll(() => {
 });
 
 // Two date header lines sit between the title and the first section marker.
-const DATES = ['Created: 2026-07-14', 'Updated: 2026-07-17', ''];
+const DATES = [
+  'Created: 2026-07-14',
+  'Updated: 2026-07-17',
+  'Tags: politics, technology',
+  '',
+];
 
 const FULL = [
   'The Title',
@@ -45,6 +50,7 @@ describe('parse', () => {
     const t = parse('full.txt', dir);
     expect(t.slug).toBe('full');
     expect(t.title).toBe('The Title');
+    expect(t.tags).toEqual(['politics', 'technology']);
     expect(t.tldr).toBe('A short summary.');
     expect(t.partOne.blocks.length).toBeGreaterThan(0);
     expect(t.partTwo.blocks.length).toBeGreaterThan(0);
@@ -104,6 +110,7 @@ describe('parse', () => {
     write('leading.txt', [
       'Created: 2026-07-14',
       'Updated: 2026-07-17',
+      'Tags: politics, technology',
       '',
       'Real Title',
       '',
@@ -118,6 +125,24 @@ describe('parse', () => {
     expect(t.title).toBe('Real Title');
   });
 
+  it('does not mistake a leading Tags: line for the title', () => {
+    write('leading-tags.txt', [
+      'Created: 2026-07-14',
+      'Updated: 2026-07-17',
+      'Tags: politics, technology',
+      '',
+      'Real Title',
+      '',
+      'PART ONE: RECORDED HISTORY',
+      'A. B.',
+      '',
+      'PART TWO: ALTERNATE HISTORY',
+      'C. D.',
+      '',
+    ].join('\n'));
+    expect(parse('leading-tags.txt', dir).title).toBe('Real Title');
+  });
+
   it('warns without throwing when Updated is before Created', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     write('backwards.txt', [
@@ -125,6 +150,7 @@ describe('parse', () => {
       '',
       'Created: 2026-07-17',
       'Updated: 2026-07-14',
+      'Tags: politics, technology',
       '',
       'PART ONE: RECORDED HISTORY',
       'A. B.',
@@ -143,6 +169,7 @@ describe('parse', () => {
       'Title',
       '',
       'Updated: 2026-07-17',
+      'Tags: politics',
       '',
       'PART ONE: RECORDED HISTORY',
       'A. B.',
@@ -159,6 +186,7 @@ describe('parse', () => {
       'Title',
       '',
       'Created: 2026-07-14',
+      'Tags: politics',
       '',
       'PART ONE: RECORDED HISTORY',
       'A. B.',
@@ -176,6 +204,7 @@ describe('parse', () => {
       '',
       'Created: 2026-13-40',
       'Updated: 2026-07-17',
+      'Tags: politics',
       '',
       'PART ONE: RECORDED HISTORY',
       'A. B.',
@@ -185,6 +214,98 @@ describe('parse', () => {
       '',
     ].join('\n'));
     expect(() => parse('baddate.txt', dir)).toThrow(/invalid Created date "2026-13-40"/);
+  });
+
+  it('throws on a missing Tags field', () => {
+    write('notags.txt', [
+      'Title',
+      '',
+      'Created: 2026-07-14',
+      'Updated: 2026-07-17',
+      '',
+      'PART ONE: RECORDED HISTORY',
+      'A. B.',
+      '',
+      'PART TWO: ALTERNATE HISTORY',
+      'C. D.',
+      '',
+    ].join('\n'));
+    expect(() => parse('notags.txt', dir)).toThrow(/missing "Tags" field/);
+  });
+
+  it('throws on an empty Tags field', () => {
+    write('emptytags.txt', FULL.replace('Tags: politics, technology', 'Tags:   '));
+    expect(() => parse('emptytags.txt', dir)).toThrow(/empty "Tags" field/);
+  });
+
+  it('throws on duplicate tag IDs', () => {
+    write('dupetags.txt', FULL.replace('politics, technology', 'politics, technology, politics'));
+    expect(() => parse('dupetags.txt', dir)).toThrow(/duplicate tag ID "politics"/);
+  });
+
+  it('requires at least two tags', () => {
+    write('fewtags.txt', FULL.replace('politics, technology', 'politics'));
+    expect(() => parse('fewtags.txt', dir)).toThrow(/between 2 and 4 tag IDs/);
+  });
+
+  it('allows four tags and rejects five', () => {
+    write('fourtags.txt', FULL.replace(
+      'politics, technology',
+      'politics, technology, science, culture'
+    ));
+    expect(parse('fourtags.txt', dir).tags).toHaveLength(4);
+
+    write('fivetags.txt', FULL.replace(
+      'politics, technology',
+      'politics, technology, science, culture, society'
+    ));
+    expect(() => parse('fivetags.txt', dir)).toThrow(/between 2 and 4 tag IDs/);
+  });
+
+  it('accepts a sport sub-category directly after its parent tag', () => {
+    write('subtag.txt', FULL.replace('politics, technology', 'sports, formula-1, culture'));
+    expect(parse('subtag.txt', dir).tags).toEqual(['sports', 'formula-1', 'culture']);
+
+    write('twosubtags.txt', FULL.replace('politics, technology', 'sports, motogp, formula-1'));
+    expect(parse('twosubtags.txt', dir).tags).toEqual(['sports', 'motogp', 'formula-1']);
+  });
+
+  it('throws when a sport sub-category has no parent tag', () => {
+    write('orphansub.txt', FULL.replace('politics, technology', 'formula-1, culture'));
+    expect(() => parse('orphansub.txt', dir))
+      .toThrow(/sub-category tag "formula-1" requires its parent tag "sports"/);
+  });
+
+  it('throws when a sport sub-category does not directly follow its parent', () => {
+    write('detachedsub.txt', FULL.replace('politics, technology', 'sports, culture, formula-1'));
+    expect(() => parse('detachedsub.txt', dir))
+      .toThrow(/sub-category tag "formula-1" must directly follow its parent tag "sports"/);
+
+    write('subbeforeparent.txt', FULL.replace('politics, technology', 'formula-1, sports, culture'));
+    expect(() => parse('subbeforeparent.txt', dir))
+      .toThrow(/sub-category tag "formula-1" must directly follow its parent tag "sports"/);
+  });
+
+  it('throws on more than two sport sub-categories', () => {
+    write('threesubs.txt', FULL.replace(
+      'politics, technology',
+      'sports, motogp, formula-1, tennis'
+    ));
+    expect(() => parse('threesubs.txt', dir))
+      .toThrow(/at most 2 sub-category IDs/);
+  });
+
+  it('throws on unknown tag IDs', () => {
+    write('unknowntags.txt', FULL.replace('politics, technology', 'politics, transport'));
+    expect(() => parse('unknowntags.txt', dir)).toThrow(/unknown tag ID "transport"/);
+  });
+
+  it('throws when Tags does not follow Updated', () => {
+    write('tagsbeforeupdated.txt', FULL.replace(
+      'Updated: 2026-07-17\nTags: politics, technology',
+      'Tags: politics, technology\nUpdated: 2026-07-17'
+    ));
+    expect(() => parse('tagsbeforeupdated.txt', dir)).toThrow(/"Tags" field must appear after "Updated"/);
   });
 
   it('throws on missing PART TWO marker', () => {

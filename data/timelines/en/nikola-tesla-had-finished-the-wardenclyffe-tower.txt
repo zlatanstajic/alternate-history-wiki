@@ -1,7 +1,8 @@
 Nikola Tesla Had Finished the Wardenclyffe Tower
 
 Created: 2026-07-21
-Updated: 2026-07-21
+Updated: 2026-08-02
+Tags: technology, science, economy
 
 TL;DR
 In recorded history J.P. Morgan funded Nikola Tesla's Wardenclyffe wireless station in 1901, then withdrew in 1903 when Tesla's secret ambition for wireless power outran their telegraph contract and Marconi's cheaper radio won the market, leaving the tower unfinished, demolished in 1917, and Tesla to die nearly penniless in 1943. In this alternate history Morgan honors the request for full sustained funding, Wardenclyffe is completed by 1905, and a global network of Tesla towers reshapes communication a decade early, leaving Tesla wealthy, celebrated, and vindicated. The counterfactual turns on a single financier's decision and follows plausibly from the project's real design, rivals, and economics.

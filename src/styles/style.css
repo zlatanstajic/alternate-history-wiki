@@ -134,6 +134,49 @@ a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 2
   background: color-mix(in srgb, var(--accent) 10%, transparent);
 }
 
+/* Reset sits on its own row, pushed right so it reads as an action rather than
+   another filter pill in the group above it. */
+.filters-reset { justify-content: flex-end; }
+.reset-filters-btn {
+  font: 0.8rem/1 system-ui, sans-serif;
+  padding: 0.4rem 0.9rem;
+  border: 1px dashed var(--field-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.reset-filters-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.reset-filters-btn:disabled { opacity: 0.45; cursor: default; }
+
+.tag-filter-label {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: -1.2rem 0 1.6rem;
+  font: 0.8rem/1.2 system-ui, sans-serif;
+  color: var(--muted);
+}
+/* The sub-category filter stacks directly under the tag filter; the negative
+   top margin pulls the pair tight (0.6rem apart) without collapsing them. */
+.tag-filter-label + .tag-filter-label { margin-top: -1rem; }
+.tag-filter-label select {
+  flex: 1;
+  min-width: 0;
+  /* Small right margin so the native dropdown arrow sits off the flush edge. */
+  margin-right: 0.35rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--fg);
+}
+
 .card-list { list-style: none; padding: 0; margin: 0; }
 .card-list li {
   display: flex;
@@ -180,6 +223,63 @@ a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 2
   font: 0.75rem/1.4 system-ui, sans-serif;
   color: var(--muted);
 }
+.tag-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+}
+.tag-chips .tag-chip,
+.card-list li .list-main .tag-chip {
+  display: inline-block;
+  width: auto;
+  padding: 0.22rem 0.55rem;
+  border: 1px solid var(--field-border);
+  border-radius: 999px;
+  color: var(--muted);
+  font: 0.7rem/1 system-ui, sans-serif;
+  text-decoration: none;
+  white-space: normal;
+  overflow: visible;
+}
+.tag-chips .tag-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+.timeline > .tag-chips { margin: 0 0 0.9rem; }
+
+.tag-index-list li { justify-content: space-between; }
+.tag-index-list .tag-count {
+  color: var(--muted);
+  font: 0.8rem/1.2 system-ui, sans-serif;
+}
+/* Sport sub-categories sit directly beneath their parent tag, indented. */
+.tag-index-list li.tag-sub { padding-left: 1.6rem; }
+.tag-index-list li.tag-sub .tag-sub-marker {
+  margin-right: 0.4rem;
+  color: var(--muted);
+  font: 0.8rem/1.2 system-ui, sans-serif;
+}
+.tag-index-list li.tag-sub a { margin-right: auto; }
+.tag-chips .tag-chip-sub,
+.card-list li .list-main .tag-chip-sub {
+  border-style: dashed;
+}
+.tag-detail .tag-sub-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+}
+.tag-detail .tag-sub-links-label {
+  color: var(--muted);
+  font: 0.8rem/1.2 system-ui, sans-serif;
+}
+.tag-detail .tag-sub-links .tag-chips { margin-top: 0; }
+/* Parent row sits tighter under the <h1> than the sub-categories row does. */
+.tag-detail .tag-parent-link { margin-bottom: 0.6rem; }
 .timeline .dates { margin: 0.9rem 0 0.9rem; }
 
 #no-matches { color: var(--muted); font-style: italic; }

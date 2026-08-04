@@ -18,6 +18,7 @@ const rep = 'ivan-stambolic-was-never-murdered.txt';
 const t = parse(rep, SRC_DIR);
 assert.equal(t.slug, 'ivan-stambolic-was-never-murdered', 'slug from filename');
 assert.ok(t.title.length > 0, 'title extracted');
+assert.ok(t.tags.length >= 2 && t.tags.length <= 4, '2–4 tags extracted');
 assert.ok(t.partOne.blocks.length > 0, 'partOne blocks');
 assert.ok(t.partTwo.blocks.length > 0, 'partTwo blocks');
 assert.ok(t.partOne.text.includes(t.partOne.blocks[0].split(' ')[0]), 'raw text preserved for search');
@@ -52,7 +53,7 @@ const dir = mkdtempSync(join(tmpdir(), 'ah-parse-check-'));
 try {
   writeFileSync(
     join(dir, 'bad.txt'),
-    'Title\n\nCreated: 2026-07-14\nUpdated: 2026-07-14\n\nPART ONE: RECORDED HISTORY\nSome text.\n'
+    'Title\n\nCreated: 2026-07-14\nUpdated: 2026-07-14\nTags: politics, technology\n\nPART ONE: RECORDED HISTORY\nSome text.\n'
   );
   assert.throws(() => parse('bad.txt', dir), /missing marker "PART TWO/, 'missing PART TWO throws');
   writeFileSync(join(dir, 'empty.txt'), '   \n\n');

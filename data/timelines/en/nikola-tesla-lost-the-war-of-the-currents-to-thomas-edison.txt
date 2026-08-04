@@ -1,7 +1,8 @@
 What if Nikola Tesla Lost the War of the Currents to Thomas Edison
 
 Created: 2026-07-14
-Updated: 2026-07-16
+Updated: 2026-08-02
+Tags: technology, science, economy
 
 TL;DR
 In recorded history, Nikola Tesla's alternating current, backed by George Westinghouse, defeated Thomas Edison's direct current, becoming the standard for the modern electrical grid after triumphs at the 1893 Chicago World's Fair and Niagara Falls. This alternate history asks what would have happened if Edison's propaganda campaign had succeeded and DC had won instead, fracturing electrification into thousands of small local plants and reshaping the industrial twentieth century.

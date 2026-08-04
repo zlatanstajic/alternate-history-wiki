@@ -61,4 +61,41 @@ describe('App router', () => {
     at('/sr/osobe/bar/');
     expect(screen.getByText('Person not found')).toBeInTheDocument();
   });
+
+  it('renders Tags listing at /tags/', () => {
+    at('/tags/');
+    expect(screen.getByRole('heading', { name: 'All Tags' })).toBeInTheDocument();
+  });
+
+  it('renders a Tag detail at /tags/<slug>/', () => {
+    at('/tags/politics/');
+    expect(screen.getByText('Tag not found')).toBeInTheDocument();
+  });
+
+  it('renders a Tag detail at the nested /tags/<parent>/<sub>/ route', () => {
+    at('/tags/sports/formula-1/');
+    // Reaching the Tag route at all is the assertion — before nesting, the extra
+    // segment pushed the tags marker out of the parsed window and fell to Home.
+    expect(screen.getByText('Tag not found')).toBeInTheDocument();
+  });
+
+  it('renders a nested Tag detail under a deployment sub-path', () => {
+    at('/alternate-history-wiki/tags/sports/formula-1/');
+    expect(screen.getByText('Tag not found')).toBeInTheDocument();
+  });
+
+  it('renders Tags listing at /sr/oznake/', () => {
+    at('/sr/oznake/');
+    expect(screen.getByRole('heading', { name: 'All Tags' })).toBeInTheDocument();
+  });
+
+  it('renders a Tag detail at /sr/oznake/<slug>/', () => {
+    at('/sr/oznake/politika/');
+    expect(screen.getByText('Tag not found')).toBeInTheDocument();
+  });
+
+  it('renders a Tag detail at the nested /sr/oznake/<parent>/<sub>/ route', () => {
+    at('/sr/oznake/sport/formula-1/');
+    expect(screen.getByText('Tag not found')).toBeInTheDocument();
+  });
 });

@@ -19,8 +19,11 @@ interface ListState {
   q: string;
 }
 
+/** This view's slot in the per-view filter store. */
+const LIST_KEY: storage.ListKey = 'people';
+
 function loadStored(): Partial<ListState> {
-  return storage.getList();
+  return storage.getList(LIST_KEY);
 }
 
 // URL query params win over localStorage, else defaults.
@@ -48,7 +51,7 @@ function syncUrl(s: ListState, replace: boolean) {
 }
 
 function saveStored(s: ListState) {
-  storage.setList(s);
+  storage.setList(LIST_KEY, s);
 }
 
 export function People({ initialPeople }: { initialPeople?: PersonEntry[] } = {}) {

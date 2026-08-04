@@ -1,11 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { join, basename } from 'node:path';
 import { parseDate } from './parseDate';
+import { MAX_SUB_TAGS, isSubTagId, isTagId, tagParent } from './tags';
+import type { TagId } from './tags';
 
 export type Locale = 'en' | 'sr';
 
 // Section markers per locale. paraAfter/tldrAfter/figuresAfter read these.
-// created/updated stay English (structural, never reader-facing) in both locales.
+// created/updated/tags stay English (structural, never reader-facing) in both locales.
 export interface MarkerSet {
   partOne: string;
   partTwo: string;
@@ -13,6 +15,7 @@ export interface MarkerSet {
   tldr: string;
   created: string;
   updated: string;
+  tags: string;
   all: string[]; // markers that terminate a paragraph section
 }
 
@@ -24,6 +27,7 @@ const MARKER_SETS: Record<Locale, MarkerSet> = {
     tldr: 'TL;DR',
     created: 'Created',
     updated: 'Updated',
+    tags: 'Tags',
     all: [
       'PART ONE: RECORDED HISTORY',
       'PART TWO: ALTERNATE HISTORY',
@@ -37,6 +41,7 @@ const MARKER_SETS: Record<Locale, MarkerSet> = {
     tldr: 'TL;DR',
     created: 'Created',
     updated: 'Updated',
+    tags: 'Tags',
     all: [
       'PRVI DEO: ZAPISANA ISTORIJA',
       'DRUGI DEO: ALTERNATIVNA ISTORIJA',
@@ -64,6 +69,7 @@ export interface Timeline {
   partTwo: ParaContent;
   created: Date;
   modified: Date;
+  tags: TagId[];
 }
 
 /**
@@ -157,6 +163,65 @@ function dateField(lines: string[], marker: string, file: string): Date {
 }
 
 /**
+ * Enforces the sub-category contract: a sub-category never stands alone, at most
+ * MAX_SUB_TAGS of them appear, and they directly follow their parent tag.
+ */
+function validateSubTags(ids: TagId[], marker: string, file: string): void {
+  const subs = ids.filter(isSubTagId);
+  if (!subs.length) return;
+  if (subs.length > MAX_SUB_TAGS) {
+    throw new Error(
+      `${file}: "${marker}" field must contain at most ${MAX_SUB_TAGS} sub-category IDs`
+    );
+  }
+  for (const sub of subs) {
+    const parent = tagParent(sub)!;
+    const parentIndex = ids.indexOf(parent);
+    if (parentIndex === -1) {
+      throw new Error(`${file}: sub-category tag "${sub}" requires its parent tag "${parent}"`);
+    }
+    const distance = ids.indexOf(sub) - parentIndex;
+    if (distance < 1 || distance > subs.length) {
+      throw new Error(
+        `${file}: sub-category tag "${sub}" must directly follow its parent tag "${parent}"`
+      );
+    }
+  }
+}
+
+/** Extracts and validates the required canonical tag IDs after Updated. */
+function tagField(lines: string[], marker: string, afterMarker: string, file: string): TagId[] {
+  const prefix = `${marker}:`;
+  const matches = lines
+    .map((line, index) => ({ index, value: line.trim() }))
+    .filter(({ value }) => value.startsWith(prefix));
+  if (!matches.length) throw new Error(`${file}: missing "${marker}" field`);
+  if (matches.length > 1) throw new Error(`${file}: duplicate "${marker}" field`);
+
+  const afterPrefix = `${afterMarker}:`;
+  const afterIndex = lines.findIndex((line) => line.trim().startsWith(afterPrefix));
+  if (matches[0].index <= afterIndex) {
+    throw new Error(`${file}: "${marker}" field must appear after "${afterMarker}"`);
+  }
+
+  const value = matches[0].value.slice(prefix.length).trim();
+  if (!value) throw new Error(`${file}: empty "${marker}" field`);
+
+  const ids = value.split(',').map((id) => id.trim());
+  const seen = new Set<string>();
+  for (const id of ids) {
+    if (!isTagId(id)) throw new Error(`${file}: unknown tag ID "${id}"`);
+    if (seen.has(id)) throw new Error(`${file}: duplicate tag ID "${id}"`);
+    seen.add(id);
+  }
+  if (ids.length < 2 || ids.length > 4) {
+    throw new Error(`${file}: "${marker}" field must contain between 2 and 4 tag IDs`);
+  }
+  validateSubTags(ids as TagId[], marker, file);
+  return ids as TagId[];
+}
+
+/**
  * Parses a single .txt file into a Timeline object.
  * created/modified come from in-file Created:/Updated: header fields.
  */
@@ -166,15 +231,18 @@ export function parse(file: string, srcDir: string, locale: Locale = 'en'): Time
   const lines = raw.split(/\r?\n/);
   const m = MARKER_SETS[locale];
 
-  // The first non-empty line that is not a Created:/Updated: header is the title,
-  // so a leading date header is never mistaken for the title.
-  const isDateHeader = (t: string) =>
-    t.startsWith(`${m.created}:`) || t.startsWith(`${m.updated}:`);
-  const title = (lines.find((l) => l.trim() !== '' && !isDateHeader(l.trim())) || '').trim();
+  // The first non-empty line that is not metadata is the title, so leading
+  // metadata is never mistaken for article content.
+  const isMetadata = (t: string) =>
+    t.startsWith(`${m.created}:`) ||
+    t.startsWith(`${m.updated}:`) ||
+    t.startsWith(`${m.tags}:`);
+  const title = (lines.find((l) => l.trim() !== '' && !isMetadata(l.trim())) || '').trim();
   if (!title) throw new Error(`${file}: empty file`);
 
   const created = dateField(lines, m.created, file);
   const modified = dateField(lines, m.updated, file);
+  const tags = tagField(lines, m.tags, m.updated, file);
   if (modified < created) {
     console.warn(`${file}: ${m.updated} date is before ${m.created} date`);
   }
@@ -188,5 +256,6 @@ export function parse(file: string, srcDir: string, locale: Locale = 'en'): Time
     partTwo: paraAfter(lines, m.partTwo, m.all, file),
     created,
     modified,
+    tags,
   };
 }

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Header, Footer, ToTopFab, Disclaimer, ListItemWithRead } from '../components/Shell';
 import { useLang } from '../i18n/LangContext';
 import { routeSeg } from '../i18n/strings';
+import type { TagId } from '../lib/tags';
 
 /** Fisher–Yates shuffle over a copy; returns the first `n`. */
 function sample<T>(pool: readonly T[], n: number): T[] {
@@ -18,6 +19,7 @@ interface SearchEntry {
   title: string;
   text: string;
   modified: number;
+  tags?: readonly TagId[];
 }
 
 interface PersonEntry {
@@ -70,6 +72,7 @@ export function Home({
               title={entry.title}
               updated={new Date(entry.modified)}
               hrefBase={`${tlSeg}/`}
+              tags={entry.tags}
             />
           ))}
         </ul>

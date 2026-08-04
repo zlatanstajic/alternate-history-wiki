@@ -5,17 +5,19 @@
  * depth bumped +1). Plus: dist/404.html and dist/.nojekyll fallbacks.
  */
 
-import { loadTimelines, buildPeopleIndex } from '../src/lib/loadTimelines';
+import { loadTimelines, buildPeopleIndex, buildTagIndex } from '../src/lib/loadTimelines';
 import { loadPeopleBios, attachBios } from '../src/lib/peopleBios';
 import { LangProvider } from '../src/i18n/LangContext';
 import { ThemeProvider } from '../src/theme/ThemeContext';
 import { routeSeg, dictionaries, type Lang } from '../src/i18n/strings';
+import { tagPath, type TagId } from '../src/lib/tags';
 import {
   buildHeadTags,
   buildRobots,
   buildSitemap,
   articleDescription,
   personDescription,
+  tagDescription,
   routePath,
   resolvePair,
   absUrl,
@@ -40,6 +42,8 @@ const { Timelines } = await import('../src/pages/Timelines');
 const { Timeline } = await import('../src/pages/Timeline');
 const { People } = await import('../src/pages/People');
 const { Person } = await import('../src/pages/Person');
+const { Tags } = await import('../src/pages/Tags');
+const { Tag } = await import('../src/pages/Tag');
 
 const esc = (v: unknown) => JSON.stringify(v).replace(/</g, '\\u003c');
 
@@ -100,12 +104,12 @@ function writePage(path: string, content: string) {
 }
 
 /**
- * Render home + listing + every article + the People section for one language.
- * Path segments are localized via routeSeg (EN timelines/people, SR
- * hronologije/osobe). People are derived from this language's NOTABLE FIGURES.
+ * Render home + listings + every article + the People and Tags sections for
+ * one language. Path segments are localized via routeSeg. People and tags are
+ * derived from this language's parsed timelines.
  * baseDir: dist root for this language (dist for en, dist/sr for sr).
  * depthOffset: extra asset depth added because the language sits under a prefix
- * (0 for en at root, 1 for sr under /sr/). Returns the people count.
+ * (0 for en at root, 1 for sr under /sr/). Returns derived-route counts.
  */
 interface SitemapRec {
   url: string;
@@ -115,16 +119,23 @@ interface SitemapRec {
 /** ISO date-only (YYYY-MM-DD) for sitemap lastmod. */
 const isoDate = (d: Date) => d.toISOString().slice(0, 10);
 
+/** Tag IDs actually carried by a locale's content — one detail route each. */
+function usedTagIds(timelines: typeof en.timelines): ReadonlySet<TagId> {
+  return new Set(timelines.flatMap((timeline) => timeline.tags));
+}
+
 function renderLang(
   lang: Lang,
   { timelines, index }: { timelines: typeof en.timelines; index: typeof en.index },
   baseDir: string,
   depthOffset: number,
-  sitemapRecords: SitemapRec[]
-): number {
+  sitemapRecords: SitemapRec[],
+  altUsedTags: ReadonlySet<TagId>
+): { people: number; tags: number } {
   const indexScript = `window.__INDEX__=${esc(index)};`;
   const tlSeg = routeSeg[lang].timelines;
   const peopleSeg = routeSeg[lang].people;
+  const tagsSeg = routeSeg[lang].tags;
   const t = dictionaries[lang];
   const buildDate = isoDate(new Date());
 
@@ -137,6 +148,8 @@ function renderLang(
   );
   const peopleList = people.map((p) => ({ slug: p.slug, name: p.name }));
   const peopleListScript = `window.__PEOPLE__=${esc(peopleList)};`;
+  const tags = buildTagIndex(timelines, lang);
+  const tagsScript = `window.__TAGS__=${esc(tags)};`;
 
   const randomPicks = [...index].sort(() => Math.random() - 0.5).slice(0, 3);
   const randomPeople = [...peopleList].sort(() => Math.random() - 0.5).slice(0, 3);
@@ -201,6 +214,7 @@ function renderLang(
       figures: timeline.figures,
       partOne: timeline.partOne,
       partTwo: timeline.partTwo,
+      tags: timeline.tags,
     };
     const dataScript = `window.__TIMELINE__=${esc(timelineData)};${indexScript}`;
     const pair = resolvePair('timeline', lang, timeline.slug);
@@ -279,13 +293,69 @@ function renderLang(
     );
   }
 
-  return people.length;
+  // Tags index and one detail route per used canonical tag.
+  {
+    const pair = resolvePair('tags', lang, undefined);
+    const seo: PageSeo = {
+      kind: 'tags',
+      lang,
+      title: `${t.allTags} – ${t.homeTitle}`,
+      description: t.metaDescriptionTags,
+      path: routePath('tags', lang),
+      altPath: pair?.altPath ?? null,
+      altLang: pair?.altLang ?? null,
+    };
+    sitemapRecords.push({ url: absUrl(seo.path), lastmod: buildDate });
+    writePage(
+      join(baseDir, tagsSeg, 'index.html'),
+      renderPage(
+        React.createElement(Tags, { initialTags: tags }),
+        seo,
+        tagsScript,
+        depthOffset + 1,
+        lang
+      )
+    );
+  }
+  for (const tag of tags) {
+    const tagDataScript = `window.__TAG__=${esc(tag)};`;
+    // Sub-categories are emitted nested under their parent
+    // (tags/sports/formula-1/), so a tag owns one or two path segments.
+    const segs = tagPath(tag.id, lang);
+    // hreflang only when the other locale actually emits this tag's page.
+    const pair = resolvePair('tag', lang, tag.slug, altUsedTags);
+    const seo: PageSeo = {
+      kind: 'tag',
+      lang,
+      title: `${tag.name} – ${t.homeTitle}`,
+      description: tagDescription(tag, lang),
+      path: routePath('tag', lang, segs),
+      altPath: pair?.altPath ?? null,
+      altLang: pair?.altLang ?? null,
+    };
+    const latest = Math.max(...tag.timelines.map((timeline) => timeline.modified));
+    sitemapRecords.push({ url: absUrl(seo.path), lastmod: isoDate(new Date(latest)) });
+    writePage(
+      join(baseDir, tagsSeg, ...segs, 'index.html'),
+      renderPage(
+        React.createElement(Tag, { initialData: tag }),
+        seo,
+        tagDataScript,
+        depthOffset + 1 + segs.length,
+        lang
+      )
+    );
+  }
+
+  return { people: people.length, tags: tags.length };
 }
 
 console.log('✓ Rendering pages...');
 const sitemapRecords: SitemapRec[] = [];
-const enPeople = renderLang('en', en, DIST_DIR, 0, sitemapRecords);
-const srPeople = renderLang('sr', sr, join(DIST_DIR, 'sr'), 1, sitemapRecords);
+const enTags = usedTagIds(en.timelines);
+const srTags = usedTagIds(sr.timelines);
+const enCounts = renderLang('en', en, DIST_DIR, 0, sitemapRecords, srTags);
+const srCounts = renderLang('sr', sr, join(DIST_DIR, 'sr'), 1, sitemapRecords, enTags);
 
 // 404 fallback (root level, English) — noindex, no hreflang.
 writePage(
@@ -316,9 +386,9 @@ writePage(join(DIST_DIR, 'robots.txt'), buildRobots());
 writeFileSync(join(DIST_DIR, '.nojekyll'), '');
 console.log(`  ✓ ${join(DIST_DIR, '.nojekyll')}`);
 
-// Per lang: home + listing + articles + people-listing + per-person pages.
-const enRoutes = en.timelines.length + 2 + enPeople + 1;
-const srRoutes = sr.timelines.length + 2 + srPeople + 1;
-console.log(`\n✓ Pre-render complete: EN ${enRoutes} routes (${enPeople} people) + SR ${srRoutes} routes (${srPeople} people) + 404`);
+// Per lang: home + three listings + articles + per-person + per-tag pages.
+const enRoutes = en.timelines.length + enCounts.people + enCounts.tags + 4;
+const srRoutes = sr.timelines.length + srCounts.people + srCounts.tags + 4;
+console.log(`\n✓ Pre-render complete: EN ${enRoutes} routes (${enCounts.people} people, ${enCounts.tags} tags) + SR ${srRoutes} routes (${srCounts.people} people, ${srCounts.tags} tags) + 404`);
 console.log(`✓ Total routes: ${enRoutes + srRoutes + 1} (extensionless)`);
 console.log(`✓ Emitted sitemap.xml (${sitemapRecords.length} urls) + robots.txt`);

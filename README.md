@@ -20,10 +20,14 @@ Serbian); article prose is not translated.
 
 ## Content format
 
-Each `data/timelines/<locale>/<slug>.txt` (only `en` exists in v1):
+Each `data/timelines/<locale>/<slug>.txt`:
 
 ```
-UPPERCASE TITLE
+Timeline title
+
+Created: 2026-01-01
+Updated: 2026-01-01
+Tags: politics, war
 
 PART ONE: RECORDED HISTORY
 
@@ -34,8 +38,13 @@ PART TWO: ALTERNATE HISTORY
 <one or more paragraphs, one per line>
 ```
 
-The filename (minus `.txt`) is the URL slug. Optional sections: `TL;DR` and
-`NOTABLE FIGURES`.
+The filename (minus `.txt`) is the URL slug. `Created`, `Updated`, and `Tags`
+are required metadata fields in both locales. `Tags` contains 2–4 unique IDs
+from the canonical vocabulary in `src/lib/tags.ts`; labels and URL slugs are
+localized by the UI. `sports` is the one tag with sub-categories (`motogp`,
+`formula-1`, `football`, `basketball`, `tennis`): at most two per timeline, they
+must follow `sports` directly on the `Tags:` line, and they count toward the 2–4
+total. Optional sections are `TL;DR` and `NOTABLE FIGURES`.
 
 After adding new NOTABLE FIGURES, run `npm run fetch:bios` to pull their
 Wikipedia bios into `data/people/` and commit the resulting JSON (see
@@ -62,10 +71,13 @@ npm run preview          # serve locally, http://localhost:4173
 ```
 
 Emits `dist/` with extensionless routes per language. English lives at the
-root (`index.html`, `timelines/index.html`, `timelines/<slug>/index.html`,
-`people/index.html`, `people/<slug>/index.html`); Serbian lives under `sr/`
-with localized URL segments (`sr/hronologije/…`, `sr/osobe/…`). Plus a
-top-level `404.html` catch-all and `.nojekyll`.
+root (`index.html`, timeline/person/tag indexes, and their detail routes);
+Serbian lives under `sr/` with localized URL segments (`sr/hronologije/…`,
+`sr/osobe/…`, `sr/oznake/…`). Tag routes are `/tags/<localized-slug>/` in
+English and `/sr/oznake/<localized-slug>/` in Serbian; a sport sub-category
+nests under its parent tag (`/tags/sports/formula-1/`,
+`/sr/oznake/sport/formula-1/`). Plus a top-level `404.html` catch-all and
+`.nojekyll`.
 
 [⬆ back to top](#table-of-contents)
 
@@ -100,14 +112,24 @@ Two gates run `npm run test:coverage`:
 ## Features
 
 - Home page with 3 random timeline picks and 3 random people picks, refreshed
-  at build time.
+  on each client load with a pre-rendered fallback.
 - Timelines listing page with client-side full-text keyword search,
-  read/unread filter, date filter, and infinite scroll (24-item batch,
+  read/unread, date, canonical tag, and sport sub-category filters (one select per
+  vocabulary level, stacked; choosing a sub-category selects its parent tag, and
+  choosing a tag clears the sub-category),
+  plus infinite scroll (24-item batch,
   auto-loading on scroll via IntersectionObserver, `<noscript>` full-list
   fallback for no-JS, visually-hidden keyboard "load more" control, and an
   end-of-list "all N loaded" indicator).
-- Per-timeline page with created/updated dates, optional TL;DR, Part One, Part
-  Two, optional Notable Figures, and mark-as-read button.
+- Per-timeline page with created/updated dates, localized tag links, optional
+  TL;DR, Part One, Part Two, optional Notable Figures, and mark-as-read button.
+- Searchable Tags index derived from timeline metadata, with localized slugs
+  and a pre-rendered detail page listing every timeline for each used tag. Each
+  tag page carries the same search box and read/date filter rows as the Timelines
+  listing (no tag/sub-category selects — the page is already one tag). Sport
+  sub-categories are indented under Sports in the index (and searchable by their
+  parent's name), dash-prefixed in the listing's tag filter, and cross-linked on
+  the detail pages by matching label+chip rows ("Sub-categories" down, "Tag" up).
 - People index derived from timelines' NOTABLE FIGURES at build time, with a
   name-search / infinite-scroll listing page and a per-person page. Serbian latin names
   fold to ASCII so spelling variants merge (e.g. Milošević/Milosevic).
@@ -118,11 +140,16 @@ Two gates run `npm run test:coverage`:
   they match the sr-Latn chrome (redundant native-script glosses that fold to
   the same Latin word, e.g. `Lunjevica (Lunjevica)`, are collapsed). People
   without saved bio data render without the bio block.
-- Created/Updated dates derived from filesystem `birthtime`/`mtime` at build
-  time (not git history).
+- Created/Updated dates are author-declared UTC-safe `YYYY-MM-DD` metadata in
+  each timeline file.
 - EN/SR UI language toggle; language persisted in `localStorage`.
 - Mark-as-read state persisted in `localStorage` (`ahw:data`), shared
-  across all pages.
+  across all pages. Filters (search, read, date, tag, sub-category) persist in
+  the same blob and come back on your next visit when the URL carries no query of
+  its own — saved separately per view, so the timelines listing, the people
+  index, the tags index, and each individual tag page each remember their own. A "Reset filters"
+  button clears the active filters, the query string, and that view's saved
+  state.
 - Dark mode support via `prefers-color-scheme` plus an explicit theme toggle.
 
 [⬆ back to top](#table-of-contents)
