@@ -1,142 +1,221 @@
 #!/usr/bin/env python3
-"""Generate public/og-image.png — the 1200x630 social-share card.
+"""Generate the 1200x630 Open Graph image for Alternate History Wiki.
 
-The PNG is a COMMITTED artifact. This generator is NOT wired into
-`npm run build` (Python/Pillow is outside the Node CI toolchain); run it
-manually to regenerate.
+Deterministic given the same installed TrueType fonts: no randomness and no
+timestamps, so a fixed input set yields byte-identical output on every run.
+Fonts are resolved from fixed candidate lists; if none is found, the script
+errors instead of falling back to Pillow's low-resolution default.
 
-Dependencies:  pip install pillow
-Usage:         python scripts/gen-og-image.py
+Two copies of the same PNG are written, because the card serves two purposes:
+`public/og-image.png` is the DEPLOYED social card (Vite copies public/ to the
+dist root, and src/lib/seo.ts points og:image at SITE_ORIGIN + 'og-image.png'),
+while `assets/img/og-image.png` is the copy README.md embeds. Both are
+committed artifacts; this generator is NOT wired into `npm run build` because
+Python and Pillow sit outside the Node CI toolchain.
 
-Output is deterministic (no timestamps/randomness), so re-running on an
-unchanged script yields a byte-stable image.
+Run from the repository root:
+    python3 scripts/gen-og-image.py
+Output: public/og-image.png and assets/img/og-image.png
 """
 
-from pathlib import Path
+import os
 
-from PIL import Image, ImageDraw, ImageFont
-
-WIDTH, HEIGHT = 1200, 630
-BG = (15, 23, 42)          # #0f172a — site theme-color / dark navy
-ACCENT = (56, 189, 248)    # cyan-ish accent
-FG = (226, 232, 240)       # near-white
-MUTED = (148, 163, 184)    # slate
-
-TITLE = "Alternate History Wiki"
-TITLE_LINES = ("Alternate", "History Wiki")   # wrapped for the two-line layout
-assert " ".join(TITLE_LINES) == TITLE, "TITLE_LINES must join back to TITLE"
-TAGLINE = "Recorded history, reimagined."
-
-OUT = Path(__file__).resolve().parent.parent / "public" / "og-image.png"
-
-# Project icon — mirrors public/icon.svg: a branching timeline (a trunk
-# rising from the bottom that forks into two branches, "recorded" and
-# "alternate"), drawn in a rounded-rect tile. Coordinates below are in the
-# icon's own 512x512 space and get scaled/offset onto the card.
-ICON_SRC = 512               # icon.svg viewBox is 512x512
-ICON_SIZE = 300              # rendered size on the card (px)
-ICON_X, ICON_Y = 90, 165     # top-left placement on the card
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 
-def load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont:
-    """Best-effort system font; falls back to Pillow's default bitmap font."""
-    candidates = (
-        [
+W, H = 1200, 630
+BG = (15, 23, 42)
+PANEL = (31, 41, 55)
+BORDER = (62, 62, 58)
+ACCENT = (139, 92, 246)
+ACCENT_LIGHT = (196, 181, 253)
+INK = (237, 237, 236)
+MUTED = (156, 163, 175)
+RED = (255, 95, 86)
+YELLOW = (255, 189, 46)
+GREEN = (39, 201, 63)
+
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT_PATHS = (
+    os.path.join(PROJECT_ROOT, "public", "og-image.png"),
+    os.path.join(PROJECT_ROOT, "assets", "img", "og-image.png"),
+)
+
+
+def load_font(size, monospace=False):
+    """Load a bold TrueType font from a fixed candidate list."""
+    if monospace:
+        candidates = [
+            "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationMono-Bold.ttf",
+            "/usr/share/fonts/dejavu/DejaVuSansMono-Bold.ttf",
+        ]
+    else:
+        candidates = [
             "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
             "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+            "/usr/share/fonts/dejavu/DejaVuSans-Bold.ttf",
         ]
-        if bold
-        else [
-            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-            "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
-        ]
-    )
+
     for path in candidates:
-        if Path(path).exists():
+        if os.path.exists(path):
             return ImageFont.truetype(path, size)
-    return ImageFont.load_default()
+
+    kind = "bold monospace" if monospace else "bold sans"
+    raise RuntimeError(
+        "No " + kind + " TrueType font found; looked in:\n  "
+        + "\n  ".join(candidates)
+    )
 
 
-def _bezier(p0, p1, p2, p3, steps=64):
-    """Sample a cubic Bézier into a polyline (list of (x, y) points)."""
-    pts = []
-    for i in range(steps + 1):
-        t = i / steps
+def centered_x(draw, text, font):
+    """Return the x coordinate that horizontally centers text."""
+    bbox = draw.textbbox((0, 0), text, font=font)
+
+    return (W - (bbox[2] - bbox[0])) // 2 - bbox[0]
+
+
+def bezier(p0, p1, p2, p3, steps=64):
+    """Sample a cubic Bezier into a polyline, mirroring the SVG path curves."""
+    points = []
+    for step in range(steps + 1):
+        t = step / steps
         u = 1 - t
-        a, b, c, e = u**3, 3 * u**2 * t, 3 * u * t**2, t**3
-        x = a * p0[0] + b * p1[0] + c * p2[0] + e * p3[0]
-        y = a * p0[1] + b * p1[1] + c * p2[1] + e * p3[1]
-        pts.append((x, y))
-    return pts
+        a, b, c, d = u**3, 3 * u**2 * t, 3 * u * t**2, t**3
+        points.append(
+            (
+                a * p0[0] + b * p1[0] + c * p2[0] + d * p3[0],
+                a * p0[1] + b * p1[1] + c * p2[1] + d * p3[1],
+            )
+        )
+
+    return points
 
 
-def render_icon() -> Image.Image:
-    """Render public/icon.svg's branching-timeline mark as an RGBA tile.
+def render_logo(size):
+    """Render the branching-timeline mark from public/icon.svg as a neon outline.
 
-    Drawn at 8x on a transparent canvas (for smooth curves/round caps),
-    then downscaled to ICON_SIZE with LANCZOS.
+    Coordinates are the icon's own 512x512 viewBox: a trunk rising from the
+    bottom that forks into a left "alternate" branch and a right "recorded"
+    branch. Drawn supersampled for smooth curves, then downscaled and glowed.
     """
-    ss = 8                       # supersampling factor; higher = smoother
-    n = ICON_SRC * ss            # working canvas size
-    tile = Image.new("RGBA", (n, n), (0, 0, 0, 0))
-    d = ImageDraw.Draw(tile)
+    src = 512
+    scale = 4
+    canvas_size = size * scale
+    stroke_width = 34 * canvas_size // src
 
-    def s(v: float) -> float:    # scale icon-space coord to working canvas
-        return v * ss
+    mark = Image.new("RGBA", (canvas_size, canvas_size), (0, 0, 0, 0))
+    mark_draw = ImageDraw.Draw(mark)
 
-    stroke_w = int(round(s(34)))
+    def s(value):
+        return value * canvas_size / src
 
-    def stroke(points, color):
-        # Round-capped polyline: draw each segment thick, then dab a circle at
-        # every vertex so consecutive segments blend without visible corners.
-        r = stroke_w / 2
-        for (x, y) in points:
-            d.ellipse([s(x) - r, s(y) - r, s(x) + r, s(y) + r], fill=color)
-        pts = [(s(x), s(y)) for x, y in points]
-        d.line(pts, fill=color, width=stroke_w)
+    def stroke(points):
+        # Round-capped polyline: dab a circle at every vertex so consecutive
+        # segments blend without visible corners.
+        radius = stroke_width / 2
+        for x, y in points:
+            mark_draw.ellipse(
+                [s(x) - radius, s(y) - radius, s(x) + radius, s(y) + radius],
+                fill=INK + (255,),
+            )
+        mark_draw.line(
+            [(s(x), s(y)) for x, y in points],
+            fill=INK + (255,),
+            width=stroke_width,
+        )
 
-    # trunk timeline rising from bottom: M256 452 V300
-    stroke([(256, 452), (256, 300)], FG)
-    # branch left (alternate): M256 300 C256 220 150 220 150 130
-    stroke(_bezier((256, 300), (256, 220), (150, 220), (150, 130)), FG)
-    # branch right (recorded): M256 300 C256 220 362 220 362 130
-    stroke(_bezier((256, 300), (256, 220), (362, 220), (362, 130)), FG)
+    def dot(cx, cy, radius, color):
+        mark_draw.ellipse(
+            [s(cx - radius), s(cy - radius), s(cx + radius), s(cy + radius)],
+            fill=color + (255,),
+        )
 
-    def dot(cx, cy, r, color):
-        d.ellipse([s(cx - r), s(cy - r), s(cx + r), s(cy + r)], fill=color)
+    stroke([(256, 452), (256, 300)])
+    stroke(bezier((256, 300), (256, 220), (150, 220), (150, 130)))
+    stroke(bezier((256, 300), (256, 220), (362, 220), (362, 130)))
+    dot(256, 452, 30, INK)
+    dot(150, 110, 30, INK)
+    dot(362, 110, 30, ACCENT_LIGHT)
 
-    dot(256, 452, 30, FG)        # trunk base
-    dot(150, 110, 30, FG)        # left endpoint
-    dot(362, 110, 30, ACCENT)    # right endpoint (cyan accent)
+    mark = mark.resize((size, size), Image.Resampling.LANCZOS)
+    glow_alpha = mark.getchannel("A").filter(ImageFilter.GaussianBlur(7))
+    glow = Image.new("RGBA", (size, size), ACCENT_LIGHT + (0,))
+    glow.putalpha(glow_alpha.point(lambda alpha: alpha * 2 // 3))
 
-    return tile.resize((ICON_SIZE, ICON_SIZE), Image.LANCZOS)
+    return Image.alpha_composite(glow, mark)
 
 
-def main() -> None:
-    img = Image.new("RGB", (WIDTH, HEIGHT), BG)
+def main():
+    img = Image.new("RGB", (W, H), BG)
     draw = ImageDraw.Draw(img)
 
-    # Accent frame.
-    draw.rectangle([40, 40, WIDTH - 40, HEIGHT - 40], outline=ACCENT, width=3)
+    # Browser window, kept within the central social-preview safe zone.
+    left, top, right, bottom = 180, 62, 1020, 350
+    draw.rounded_rectangle(
+        [left, top, right, bottom], radius=26, fill=PANEL, outline=BORDER, width=3
+    )
+    draw.line([left, top + 62, right, top + 62], fill=BORDER, width=3)
 
-    # Project icon on the left.
-    icon = render_icon()
-    img.paste(icon, (ICON_X, ICON_Y), icon)
+    dot_y = top + 31
+    for dot_x, color in ((left + 34, RED), (left + 67, YELLOW), (left + 100, GREEN)):
+        draw.ellipse([dot_x - 9, dot_y - 9, dot_x + 9, dot_y + 9], fill=color)
 
-    # Text block to the right of the icon.
-    text_x = ICON_X + ICON_SIZE + 70
+    logo = render_logo(158)
+    img.paste(logo, (left + 92, top + 91), logo)
 
-    title_font = load_font(84, bold=True)
-    tag_font = load_font(40)
+    mono = load_font(28, monospace=True)
+    draw.text(
+        (left + 285, top + 120),
+        "alternate-history-wiki",
+        font=mono,
+        fill=INK,
+    )
 
-    # Title wraps to two lines so it clears the icon and the accent frame.
-    draw.text((text_x, 215), TITLE_LINES[0], font=title_font, fill=FG)
-    draw.text((text_x, 305), TITLE_LINES[1], font=title_font, fill=FG)
-    draw.text((text_x, 420), TAGLINE, font=tag_font, fill=MUTED)
+    small_mono = load_font(24, monospace=True)
+    draw.text(
+        (left + 285, top + 184),
+        "> recorded history, reimagined",
+        font=small_mono,
+        fill=MUTED,
+    )
 
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    img.save(OUT, "PNG")
-    print(f"wrote {OUT} ({WIDTH}x{HEIGHT})")
+    # Font sizes are measured to keep both lines inside the 180..1020 safe zone.
+    title_font = load_font(66)
+    title = "Alternate History Wiki"
+    title_bbox = draw.textbbox((0, 0), title, font=title_font)
+    title_y = 390 - title_bbox[1]
+    draw.text(
+        (centered_x(draw, title, title_font), title_y),
+        title,
+        font=title_font,
+        fill=INK,
+    )
+
+    tagline_font = load_font(36)
+    tagline = "Recorded history, reimagined."
+    tagline_bbox = draw.textbbox((0, 0), tagline, font=tagline_font)
+    tagline_y = 500 - tagline_bbox[1]
+    draw.text(
+        (centered_x(draw, tagline, tagline_font), tagline_y),
+        tagline,
+        font=tagline_font,
+        fill=ACCENT_LIGHT,
+    )
+
+    # A subtle brand underline anchors the composition.
+    underline_width = 310
+    underline_left = (W - underline_width) // 2
+    draw.rounded_rectangle(
+        [underline_left, 570, underline_left + underline_width, 577],
+        radius=4,
+        fill=ACCENT,
+    )
+
+    for out_path in OUT_PATHS:
+        os.makedirs(os.path.dirname(out_path), exist_ok=True)
+        img.save(out_path, "PNG", optimize=True)
+        print("wrote", out_path, img.size)
 
 
 if __name__ == "__main__":

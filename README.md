@@ -1,33 +1,127 @@
 # Alternate History Wiki
 
-Static web app that browses alternate-history timelines in
-`data/timelines/<locale>/*.txt`. Built with React + TypeScript + Vite with
-static-site pre-rendering. All content is baked into static HTML at build
-time — zero runtime dependencies. The UI chrome is localized (English and
-Serbian); article prose is not translated.
+[![Deploy](https://github.com/zlatanstajic/alternate-history-wiki/actions/workflows/pages.yml/badge.svg)](https://github.com/zlatanstajic/alternate-history-wiki/actions/workflows/pages.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE.md)
+[![Coverage: 90%+](https://img.shields.io/badge/Coverage-90%25%2B-brightgreen.svg)](https://github.com/zlatanstajic/alternate-history-wiki/actions)
+[![React 18](https://img.shields.io/badge/React-18-61DAFB.svg)](https://react.dev/)
+[![TypeScript 5](https://img.shields.io/badge/TypeScript-5-3178C6.svg)](https://www.typescriptlang.org/)
+[![Vite 6](https://img.shields.io/badge/Vite-6-646CFF.svg)](https://vite.dev/)
+
+> Recorded history, reimagined.
+
+A React and TypeScript static-site generator for alternate-history timelines. Each timeline is a plain-text file that pairs a recorded-history account with a counterfactual one; the build parses those files, derives the people and tag sections from their metadata, and pre-renders every route to static HTML for GitHub Pages.
+
+<img src="assets/img/og-image.png" alt="Alternate History Wiki social preview" width="100%">
 
 ## Table of Contents
 
-- [Content format](#content-format)
-- [Build](#build)
-- [Testing](#testing)
 - [Features](#features)
-- [Deploy](#deploy)
+- [Tech Stack](#tech-stack)
+- [Install](#install)
+  - [Requirements](#requirements)
+  - [Local Setup](#local-setup)
+- [Usage](#usage)
+- [Content Format](#content-format)
+  - [Metadata Fields](#metadata-fields)
+  - [Section Markers](#section-markers)
+  - [Adding a Timeline](#adding-a-timeline)
+- [Routes](#routes)
+- [Testing](#testing)
+  - [Pre-commit Hook](#pre-commit-hook)
+- [Continuous Integration](#continuous-integration)
+- [Open Graph Image](#open-graph-image)
 - [Contributing](#contributing)
+- [Code of Conduct](#code-of-conduct)
+- [Security](#security)
 - [License](#license)
 
 ---
 
-## Content format
+## Features
 
-Each `data/timelines/<locale>/<slug>.txt`:
+- **Plain-text content:** Add a timeline by committing one `.txt` file; no database, CMS, or code change is involved.
+- **Two-part articles:** Every timeline pairs a recorded-history section with an alternate-history section, plus an optional summary and cast list.
+- **Static pre-rendering:** Every route is rendered to HTML at build time, so content is readable without JavaScript.
+- **Derived people index:** Person pages are built from the notable figures named in timelines, with spelling variants folded together so `Milošević` and `Milosevic` merge.
+- **Wikipedia bios:** Person pages carry a committed Wikipedia extract and hotlinked portrait, fetched by a manual script rather than at build time.
+- **Canonical tags:** Timelines are tagged from a fixed vocabulary of 17 IDs, which drives a tag index, per-tag listings, and one level of sport sub-categories.
+- **Client-side search and filters:** The timeline listing searches full article text and filters by read state, recency, tag, and sub-category; each list view remembers its own filters.
+- **Infinite scroll:** Lists load in batches of 24 as you scroll, with a keyboard control and a no-JavaScript fallback list.
+- **Read tracking:** Mark timelines as read; the state persists in `localStorage` and is shared across every page.
+- **Bilingual interface:** English and Serbian chrome with localized URL segments and hreflang metadata; article prose itself is not translated.
+- **Per-page SEO:** Meta descriptions, canonical URLs, Open Graph and Twitter cards, JSON-LD, and `sitemap.xml` are generated per route.
+- **Dark mode:** Follows `prefers-color-scheme` with an explicit toggle.
+
+[⬆ back to top](#table-of-contents)
+
+---
+
+## Tech Stack
+
+- **Frontend:** React 18 and TypeScript 5
+- **Build:** Vite 6 with a custom virtual module that loads content at build time, plus a `react-dom/server` pre-render step
+- **Content:** Plain-text files under [`data/timelines/`](data/timelines) and committed JSON under [`data/people/`](data/people)
+- **Testing:** Vitest and Testing Library with v8 coverage, gated at 90% lines
+- **Hosting:** GitHub Pages via GitHub Actions
+- **Tooling:** Husky pre-commit hook; Pillow for the Open Graph image
+
+[⬆ back to top](#table-of-contents)
+
+---
+
+## Install
+
+### Requirements
+
+- Node.js 24 with npm; [`.nvmrc`](.nvmrc) pins the version, and CI reads the same file
+- Python 3 with [Pillow](https://pypi.org/project/pillow/), only to regenerate the [Open Graph image](#open-graph-image)
+
+There is no database, no `.env` file, and no external service. The build makes no network calls and works fully offline.
+
+### Local Setup
+
+```bash
+git clone https://github.com/zlatanstajic/alternate-history-wiki.git
+cd alternate-history-wiki
+npm install
+```
+
+`npm install` also installs the Husky [pre-commit hook](#pre-commit-hook) through npm's `prepare` script.
+
+[⬆ back to top](#table-of-contents)
+
+---
+
+## Usage
+
+```bash
+npm run dev        # Vite dev server, http://localhost:5173
+npm run build      # type-check, bundle, and pre-render into dist/
+npm run preview    # serve the built site, http://localhost:4173
+```
+
+`npm run build` runs `tsc`, then `vite build`, then [`scripts/prerender.ts`](scripts/prerender.ts). It prints the per-language route counts and the number of sitemap URLs it emitted; treat that summary as authoritative, since the totals move with the content.
+
+The live site is at <https://zlatanstajic.github.io/alternate-history-wiki/>.
+
+[⬆ back to top](#table-of-contents)
+
+---
+
+## Content Format
+
+Each timeline is one file at `data/timelines/<locale>/<slug>.txt`, where `<locale>` is `en` or `sr` and the filename without `.txt` becomes the URL slug:
 
 ```
 Timeline title
 
 Created: 2026-01-01
-Updated: 2026-01-01
+Updated: 2026-01-15
 Tags: politics, war
+
+TL;DR
+
+<optional one-paragraph summary>
 
 PART ONE: RECORDED HISTORY
 
@@ -36,48 +130,62 @@ PART ONE: RECORDED HISTORY
 PART TWO: ALTERNATE HISTORY
 
 <one or more paragraphs, one per line>
+
+NOTABLE FIGURES
+
+<optional list of names, one per line>
 ```
 
-The filename (minus `.txt`) is the URL slug. `Created`, `Updated`, and `Tags`
-are required metadata fields in both locales. `Tags` contains 2–4 unique IDs
-from the canonical vocabulary in `src/lib/tags.ts`; labels and URL slugs are
-localized by the UI. `sports` is the one tag with sub-categories (`motogp`,
-`formula-1`, `football`, `basketball`, `tennis`): at most two per timeline, they
-must follow `sports` directly on the `Tags:` line, and they count toward the 2–4
-total. Optional sections are `TL;DR` and `NOTABLE FIGURES`.
+The first non-metadata line is the title. Paragraphs are one per line and are split into three-sentence blocks when rendered. A missing marker, a malformed date, or an invalid tag list fails the build rather than degrading.
 
-After adding new NOTABLE FIGURES, run `npm run fetch:bios` to pull their
-Wikipedia bios into `data/people/` and commit the resulting JSON (see
-`data/people/overrides.json` for title overrides / skip entries).
+### Metadata Fields
 
-If a timeline has a Serbian translation, add its `"en-slug": "sr-slug"` entry
-to `data/timelines/pairs.json` (`null` = English-only) and run `npm run gen:seo`.
-That regenerates the EN↔SR hreflang pair maps in `src/lib/seo.ts` from the
-manifest plus the paired files' NOTABLE FIGURES lists — the timeline map is the
-manifest verbatim and the person map is derived automatically, so neither is
-hand-edited. `npm run gen:seo:check` is a drift guard (a Vitest test also fails
-if the maps go stale).
+All three fields are required, must appear before the first section marker, and keep their English key names in both locales.
+
+| Field | Format | Notes |
+|---|---|---|
+| `Created` | `YYYY-MM-DD` | Author-declared publication date; parsed as UTC midnight |
+| `Updated` | `YYYY-MM-DD` | Must follow `Created`; an earlier value only warns |
+| `Tags` | comma-separated IDs | Must follow `Updated`; 2–4 unique IDs from [`src/lib/tags.ts`](src/lib/tags.ts) |
+
+The canonical vocabulary is 12 top-level IDs — `politics`, `war`, `diplomacy`, `technology`, `science`, `culture`, `society`, `economy`, `religion`, `space`, `sports`, `revolution` — plus 5 sport sub-categories: `motogp`, `formula-1`, `football`, `basketball`, `tennis`. A sub-category may appear only alongside `sports` and directly after it, at most two per timeline, and it counts toward the 2–4 total. Labels and URL slugs are localized centrally, so tag IDs are never translated in content files.
+
+### Section Markers
+
+| Section | English marker | Serbian marker |
+|---|---|---|
+| Summary (optional) | `TL;DR` | `TL;DR` |
+| Recorded history | `PART ONE: RECORDED HISTORY` | `PRVI DEO: ZAPISANA ISTORIJA` |
+| Alternate history | `PART TWO: ALTERNATE HISTORY` | `DRUGI DEO: ALTERNATIVNA ISTORIJA` |
+| Notable figures (optional) | `NOTABLE FIGURES` | `ZNAČAJNE LIČNOSTI` |
+
+### Adding a Timeline
+
+1. Write `data/timelines/en/<slug>.txt` in the format above. Tag and people routes are derived automatically.
+2. For a Serbian translation, add `data/timelines/sr/<sr-slug>.txt` with the Serbian markers, add its `"en-slug": "sr-slug"` entry to [`data/timelines/pairs.json`](data/timelines/pairs.json) (`null` for English-only), then run `npm run gen:seo` to regenerate the hreflang pair maps.
+3. If the timeline introduces new notable figures, run `npm run fetch:bios` to pull their Wikipedia bios into `data/people/`, review the new JSON for wrong-subject matches, and commit it. Missing bio data degrades gracefully.
+4. Run `npm run build` and confirm it completes.
 
 [⬆ back to top](#table-of-contents)
 
 ---
 
-## Build
+## Routes
 
-```sh
-npm install              # install once
-npm run build            # build dist/ with pre-rendered static pages
-npm run preview          # serve locally, http://localhost:4173
-```
+English lives at the site root and Serbian under `sr/` with localized segments. Every route is a directory containing `index.html`, and all links are relative, so the site works unchanged under the GitHub Pages project subpath.
 
-Emits `dist/` with extensionless routes per language. English lives at the
-root (`index.html`, timeline/person/tag indexes, and their detail routes);
-Serbian lives under `sr/` with localized URL segments (`sr/hronologije/…`,
-`sr/osobe/…`, `sr/oznake/…`). Tag routes are `/tags/<localized-slug>/` in
-English and `/sr/oznake/<localized-slug>/` in Serbian; a sport sub-category
-nests under its parent tag (`/tags/sports/formula-1/`,
-`/sr/oznake/sport/formula-1/`). Plus a top-level `404.html` catch-all and
-`.nojekyll`.
+| Page | English | Serbian |
+|---|---|---|
+| Home | `/` | `/sr/` |
+| Timeline listing | `/timelines/` | `/sr/hronologije/` |
+| Timeline article | `/timelines/<slug>/` | `/sr/hronologije/<slug>/` |
+| People index | `/people/` | `/sr/osobe/` |
+| Person | `/people/<slug>/` | `/sr/osobe/<slug>/` |
+| Tag index | `/tags/` | `/sr/oznake/` |
+| Tag | `/tags/<slug>/` | `/sr/oznake/<slug>/` |
+| Sport sub-category | `/tags/sports/<slug>/` | `/sr/oznake/sport/<slug>/` |
+
+The build also emits `404.html` as a deep-link fallback, plus `sitemap.xml`, `robots.txt`, and `.nojekyll`.
 
 [⬆ back to top](#table-of-contents)
 
@@ -85,83 +193,65 @@ nests under its parent tag (`/tags/sports/formula-1/`,
 
 ## Testing
 
-Vitest with v8 coverage. A 90% line-coverage gate is enforced.
-
-```sh
+```bash
 npm test                 # run the suite once
 npm run test:watch       # watch mode
-npm run test:coverage    # run with coverage; exits non-zero if lines < 90%
+npm run test:coverage    # run with v8 coverage; fails below 90% lines
 ```
 
-`vitest.config.ts` is standalone (React plugin only; it deliberately omits the
-`timelines-data` virtual-module plugin, which reads disk at load). Tests live
-in a top-level `tests/` folder mirroring the `src/` structure (e.g.
-`tests/lib/parse.test.ts`, `tests/pages/Timelines.test.tsx`). Test files are
-typed against `tsconfig.test.json` (jest-dom + Vitest globals) and excluded
-from the build `tsc` pass.
+Tests live in a top-level [`tests/`](tests) tree mirroring [`src/`](src). Coverage is measured over `src/**` and enforced at 90% lines; a run below the threshold exits non-zero.
 
-Two gates run `npm run test:coverage`:
-- `.husky/pre-commit` — a failing or sub-90 run aborts the commit.
-- `.github/workflows/pages.yml` — runs before `npm run build`; a failing run
-  aborts the deploy.
+Two additional checks guard the content pipeline:
 
-[⬆ back to top](#table-of-contents)
+```bash
+npm run check          # run the parser against every committed timeline file
+npm run gen:seo:check  # fail if the generated hreflang pair maps are stale
+```
 
----
+Type-check both the build and the test tree:
 
-## Features
+```bash
+npx tsc --noEmit
+npx tsc --noEmit -p tsconfig.test.json
+```
 
-- Home page with 3 random timeline picks and 3 random people picks, refreshed
-  on each client load with a pre-rendered fallback.
-- Timelines listing page with client-side full-text keyword search,
-  read/unread, date, canonical tag, and sport sub-category filters (one select per
-  vocabulary level, stacked; choosing a sub-category selects its parent tag, and
-  choosing a tag clears the sub-category),
-  plus infinite scroll (24-item batch,
-  auto-loading on scroll via IntersectionObserver, `<noscript>` full-list
-  fallback for no-JS, visually-hidden keyboard "load more" control, and an
-  end-of-list "all N loaded" indicator).
-- Per-timeline page with created/updated dates, localized tag links, optional
-  TL;DR, Part One, Part Two, optional Notable Figures, and mark-as-read button.
-- Searchable Tags index derived from timeline metadata, with localized slugs
-  and a pre-rendered detail page listing every timeline for each used tag. Each
-  tag page carries the same search box and read/date filter rows as the Timelines
-  listing (no tag/sub-category selects — the page is already one tag). Sport
-  sub-categories are indented under Sports in the index (and searchable by their
-  parent's name), dash-prefixed in the listing's tag filter, and cross-linked on
-  the detail pages by matching label+chip rows ("Sub-categories" down, "Tag" up).
-- People index derived from timelines' NOTABLE FIGURES at build time, with a
-  name-search / infinite-scroll listing page and a per-person page. Serbian latin names
-  fold to ASCII so spelling variants merge (e.g. Milošević/Milosevic).
-- Per-person Wikipedia bio + portrait, stored as committed JSON under
-  `data/people/<lang>/` and fetched manually with `npm run fetch:bios`
-  (idempotent; never runs at build time — builds are fully offline). SR bios
-  from Cyrillic sr.wikipedia are transliterated to Serbian Latin on fetch so
-  they match the sr-Latn chrome (redundant native-script glosses that fold to
-  the same Latin word, e.g. `Lunjevica (Lunjevica)`, are collapsed). People
-  without saved bio data render without the bio block.
-- Created/Updated dates are author-declared UTC-safe `YYYY-MM-DD` metadata in
-  each timeline file.
-- EN/SR UI language toggle; language persisted in `localStorage`.
-- Mark-as-read state persisted in `localStorage` (`ahw:data`), shared
-  across all pages. Filters (search, read, date, tag, sub-category) persist in
-  the same blob and come back on your next visit when the URL carries no query of
-  its own — saved separately per view, so the timelines listing, the people
-  index, the tags index, and each individual tag page each remember their own. A "Reset filters"
-  button clears the active filters, the query string, and that view's saved
-  state.
-- Dark mode support via `prefers-color-scheme` plus an explicit theme toggle.
+### Pre-commit Hook
+
+The repository includes a Husky hook at [`.husky/pre-commit`](.husky/pre-commit) that runs `npm run fetch:bios`, `npm run gen:seo`, `npm run check`, and `npm run test:coverage` before each commit. It is installed by npm's `prepare` script when dependencies are installed. To install or refresh it explicitly, run:
+
+```bash
+npm run prepare
+```
+
+A failing check aborts the commit. Note that `fetch:bios` reaches Wikipedia, so the hook needs network access; it is idempotent and skips people whose JSON already exists. Bypass the hook for a single commit only when necessary with:
+
+```bash
+git commit --no-verify
+```
 
 [⬆ back to top](#table-of-contents)
 
 ---
 
-## Deploy
+## Continuous Integration
 
-Pushing to `main`/`master` runs `.github/workflows/pages.yml`, which installs
-dependencies, builds `dist/`, and deploys to GitHub Pages. Enable Pages once
-under **Settings > Pages > Source: GitHub Actions**. All links are relative, so
-the site works under the project subpath `/<repo>/`.
+Pushes to `master`, pull requests against `master`, and manual `workflow_dispatch` runs trigger [`.github/workflows/pages.yml`](.github/workflows/pages.yml). The `build` job installs dependencies with `npm ci` on the Node.js version in [`.nvmrc`](.nvmrc), type-checks the test tree with `npx tsc --noEmit -p tsconfig.test.json`, runs `npm run test:coverage`, and runs `npm run build`, which type-checks the build tree. On pushes and manual runs, the `deploy` job then publishes `dist/` to GitHub Pages; pull requests run the checks only. A failing check aborts the deploy.
+
+Enable Pages once under **Settings → Pages → Source: GitHub Actions**. Because `vite build` runs with `emptyOutDir: false`, CI's fresh checkout is the authoritative build after content deletions or renames.
+
+[⬆ back to top](#table-of-contents)
+
+---
+
+## Open Graph Image
+
+The social preview is generated, not hand-drawn. Regenerate it after changing the project name or tagline:
+
+```bash
+python3 scripts/gen-og-image.py
+```
+
+The script writes the same 1200×630 card to two committed paths: [`public/og-image.png`](public/og-image.png), which Vite copies to the deployed site root and [`src/lib/seo.ts`](src/lib/seo.ts) references as the default `og:image`, and [`assets/img/og-image.png`](assets/img/og-image.png), which this README embeds. It requires Pillow and a bold DejaVu or Liberation TrueType font. It contains no randomness and no timestamps, so the same inputs produce a byte-identical PNG on every run; if no suitable font is installed it fails loudly rather than falling back to a low-resolution default. It is not part of `npm run build`.
 
 [⬆ back to top](#table-of-contents)
 
@@ -170,6 +260,22 @@ the site works under the project subpath `/<repo>/`.
 ## Contributing
 
 Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to propose a change.
+
+[⬆ back to top](#table-of-contents)
+
+---
+
+## Code of Conduct
+
+Everyone taking part in the project follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+[⬆ back to top](#table-of-contents)
+
+---
+
+## Security
+
+Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md), never in a public issue.
 
 [⬆ back to top](#table-of-contents)
 

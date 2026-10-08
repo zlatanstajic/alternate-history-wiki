@@ -1,103 +1,19 @@
-# Contributing to Alternate History Wiki
+# Contributing
 
-Thanks for considering a contribution! This file explains the recommended way
-to propose changes so they can be reviewed and merged quickly.
+Contributions are welcome. To propose a change:
 
-## What this project is
+1. **Fork and branch.** Open an issue first, then fork the repository and create a branch off `master` named after that issue (e.g. `issues/123-fix-empty-figures-guard`). Only `issues/`-prefixed branches are accepted; a branch without the prefix will be asked to be renamed before review.
+2. **Set up the project.** Follow the local installation instructions in [README.md](README.md). `npm install` is the whole setup — there is no database and no `.env` file — and it also installs the Husky pre-commit hook, which reaches Wikipedia and so needs network access.
+3. **Work within the existing structure.** Adding a timeline needs no code change: commit a correctly formatted `data/timelines/<locale>/<slug>.txt` file as described in the README's [Content Format](README.md#content-format) section. Behavior changes belong in [`src/pages/`](src/pages), [`src/components/`](src/components), [`src/hooks/`](src/hooks), [`src/lib/`](src/lib), or [`src/styles/style.css`](src/styles/style.css); pure logic belongs in `src/lib/` rather than in [`scripts/prerender.ts`](scripts/prerender.ts), which is a thin orchestrator. Reuse the existing shared components, hooks, and helpers before introducing new abstractions, and add new UI strings to both the English and Serbian dictionaries in [`src/i18n/strings.ts`](src/i18n/strings.ts).
+4. **Match conventions.** Follow the style of neighboring files, keep TypeScript strict-mode clean, and prefer explicit types on exported functions. Components rendered during pre-rendering must accept `initialData` / `initialIndex` props and fall back to the injected global on the client. All links stay relative — no root-absolute paths. Tests are Vitest and live in the top-level [`tests/`](tests) tree, mirroring `src/`.
+5. **Regenerate derived artifacts.** If you added a Serbian translation, add its entry to [`data/timelines/pairs.json`](data/timelines/pairs.json) and run `npm run gen:seo`. If you added notable figures, run `npm run fetch:bios`, review the new `data/people/` JSON for wrong-subject matches, and commit it. If you changed the project name or tagline, run `python3 scripts/gen-og-image.py`. Commit the regenerated files; never hand-edit them.
+6. **Validate before submitting.** Add or update tests for every behavioral change, including failure paths and edge cases. Run the smallest affected test first with `npx vitest run tests/path/to/file.test.ts`, then `npm run test:coverage` (the 90% line gate), `npm run check`, `npm run gen:seo:check`, and `npm run build`. Type-check both trees with `npx tsc --noEmit` and `npx tsc --noEmit -p tsconfig.test.json`. The pre-commit hook runs most of this automatically.
+7. **Open a pull request.** Push your branch and open a PR against `master` with a clear description of what changed, why it changed, and how it was tested. Reference the issue in the body (e.g. "Fixes #123") so it closes on merge. CI runs the test-tree type-check, the coverage gate, and the build on every pull request. Keep pull requests small and scoped to one purpose, and open an issue for discussion first on larger or architectural changes.
 
-Static web app that browses alternate-history timelines stored as plain-text
-files in `data/timelines/*.txt`. Built with React + TypeScript + Vite with
-static-site pre-rendering. **Zero runtime dependencies** — all content is
-baked into static HTML at build time.
+Commit messages are concise and prefixed by intent, e.g. `fix: correct parsing guard for empty notable figures` or `feat: add new timeline for <subject>`.
 
-Before contributing, skim [`CLAUDE.md`](CLAUDE.md) — it documents the build
-pipeline, content format, and architecture that matter when editing.
+Agent-facing rules — project invariants, test-harness quirks, and the couplings that are easy to break — live in [AGENTS.md](AGENTS.md). Continuous integration and deployment are described in the README's [Continuous Integration](README.md#continuous-integration) section.
 
-## Quick start
+Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md). Report security vulnerabilities privately as described in [SECURITY.md](SECURITY.md), never in a public issue.
 
-- Open (or find) an issue first — every change needs one, because branches are
-  named after it.
-- Fork repo, create branch named `issues/<number>-<short-slug>` (e.g.
-  `issues/123-fix-empty-figures-guard`). Only `issues/`-prefixed branches are
-  accepted; branches without it will be asked to be renamed before review.
-- Add a new timeline: drop correctly-formatted `data/timelines/<slug>.txt` file —
-  no code changes needed. To edit behavior: change React components in
-  `src/pages/`, `src/components/`, `src/hooks/`, or `src/styles/style.css`.
-- Run build, confirm no errors (see below).
-- Open PR describing change, link related issue.
-
-## Develop / run
-
-```sh
-npm install                      # install once
-npm run dev                      # dev server, http://localhost:5173
-npm run build                    # build dist/ with pre-rendered static pages
-npm run preview                  # preview built site locally
-```
-
-## Testing your change
-
-`npm run build` includes TypeScript checking and will throw on errors. Before
-opening PR, verify:
-
-- `npm run build` completes without error.
-- Expected number of `dist/timelines/<slug>/index.html` files (one per
-  `data/timelines/*.txt` file).
-- `npm run preview` renders home page with random picks, timelines page with
-  search/filters working, article pages with dates and content, mark-as-read
-  persists between pages.
-- No TypeScript errors: `npx tsc --noEmit`.
-- No errors in browser console.
-
-## Conventions that matter when editing
-
-Full list in [`CLAUDE.md`](CLAUDE.md).
-
-- **Content format** — each `data/timelines/<slug>.txt`: title line, blank,
-  `PART ONE: RECORDED HISTORY`, one or more paragraph lines, `PART TWO: ALTERNATE HISTORY`, one or more paragraph lines. Optional sections: `TL;DR` and
-  `NOTABLE FIGURES`. Filename minus `.txt` becomes URL slug.
-- **Git dates** — Created/Updated dates derive from git history (requires
-  full git history). Local shallow clones fall back to filesystem mtime with a
-  warning.
-- **Search index** — raw unescaped text is separate from rendered HTML. Keep
-  them separate; escaping search corpus breaks queries with special chars like
-  `&`.
-- **Relative paths** — all links are relative. Pre-render calculates asset
-  path depth per page (root=`./assets`, `/timelines/`=`../assets`,
-  `/timelines/<slug>/`=`../../assets`).
-- **`dist/` is gitignored, fully regenerated every build** — never hand-edit.
-- **React component constraints** — components used in SSR must accept
-  `initialData` / `initialIndex` props, falling back to `window.__INDEX__` on
-  client. Hooks must be called from component body, not conditionally.
-
-## Issues
-
-- Open an issue before starting work — its number is what your branch is named
-  after (`issues/<number>-<short-slug>`).
-- For bugs: include repro steps, browser/OS, and console output.
-
-## Pull Requests
-
-- Keep PRs small and scoped to a single purpose.
-- Branch must use the `issues/<number>-<short-slug>` naming (see Quick start).
-- Use clear titles and detailed description. Reference the issue number in the
-  body (e.g. "Fixes #123") so it closes on merge.
-- Describe how you tested the change.
-
-## Commit messages
-
-- Concise messages describing change. Example formats:
-  - `fix: correct parsing guard for empty notable figures`
-  - `feat: add new timeline for <subject>`
-
-## License and conduct
-
-- By contributing you agree contributions will be licensed under the
-  repository's MIT License (see [`LICENSE.md`](LICENSE.md)).
-- Be respectful in issues and PRs.
-
-## Contact
-
-If you need to reach the maintainer directly, use <contact@zlatanstajic.com>.
-
-Thanks — we appreciate your help improving the app!
+By contributing you agree that your contributions will be licensed under the repository's MIT License (see [LICENSE.md](LICENSE.md)). To reach the maintainer directly, use <contact@zlatanstajic.com>.
