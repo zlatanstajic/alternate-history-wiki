@@ -56,9 +56,12 @@ function saveStored(s: ListState) {
 
 export function People({ initialPeople }: { initialPeople?: PersonEntry[] } = {}) {
   const { t } = useLang();
-  const [people, setPeople] = useState<PersonEntry[]>(initialPeople || []);
+  // Use the injected data on the first client render to match prerendered HTML.
+  const [people, setPeople] = useState<PersonEntry[]>(() =>
+    initialPeople || (typeof window !== 'undefined' ? window.__PEOPLE__ : undefined) || []
+  );
   const [query, setQuery] = useState('');
-  const searchDebounce = useRef<ReturnType<typeof setTimeout>>();
+  const searchDebounce = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   // Load data + restore state from URL/localStorage on mount, wire popstate.
   useEffect(() => {

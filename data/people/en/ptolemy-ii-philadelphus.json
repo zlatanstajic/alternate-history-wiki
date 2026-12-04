@@ -6,5 +6,9 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Ptolemy_II_MAN_Napoli_Inv5600.jpg/330px-Ptolemy_II_MAN_Napoli_Inv5600.jpg",
   "imageAlt": "Ptolemy II Philadelphus",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:07:08.902Z"
+  "fetchedAt": "2026-07-21T08:07:08.902Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": null
 }

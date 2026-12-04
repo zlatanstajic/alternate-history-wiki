@@ -3,11 +3,16 @@
   "version": "1.0.0",
   "type": "module",
   "description": "Static site for browsing alternate-history timelines",
+  "license": "MIT",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build && npx tsx scripts/prerender.ts",
     "preview": "vite preview",
     "check": "npx tsx scripts/parse.check.ts",
+    "check:site": "tsx scripts/check-site.ts",
     "gen:seo": "npx tsx scripts/gen-seo-pairs.ts",
     "gen:seo:check": "npx tsx scripts/gen-seo-pairs.ts --check",
     "fetch:bios": "npx tsx scripts/fetch-people-bios.ts",
@@ -15,26 +20,32 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "test:a11y": "playwright test accessibility.spec.ts",
     "prepare": "husky"
   },
   "dependencies": {
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^14.6.1",
-    "@types/node": "^20.14.11",
-    "@types/react": "^18.3.3",
-    "@types/react-dom": "^18.3.0",
-    "@vitejs/plugin-react": "^4.3.0",
-    "@vitest/coverage-v8": "^4.1.11",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "entities": "^9.0.0",
     "husky": "^9.1.7",
     "jsdom": "^28.1.0",
-    "tsx": "^4.23.0",
+    "parse5": "^8.1.1",
+    "tsx": "^4.23.15",
     "typescript": "^5.5.4",
-    "vite": "^6.4.3",
-    "vitest": "^4.1.11"
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
   }
 }

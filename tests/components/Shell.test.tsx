@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { LangProvider } from '../../src/i18n/LangContext';
 import { ThemeProvider } from '../../src/theme/ThemeContext';
@@ -100,7 +100,7 @@ describe('ListItem', () => {
         onToggleRead={() => {}}
       />
     );
-    expect(screen.getByRole('button', { name: /Mark as unread/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Mark as unread/ })).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('truncates titles longer than 50 chars, keeps full title as tooltip', () => {
@@ -146,6 +146,27 @@ describe('ListItem', () => {
 });
 
 describe('Header settings popup', () => {
+  it('opens from the keyboard, announces selection, and returns focus on Escape', async () => {
+    const user = userEvent.setup();
+    render(<ThemeProvider><LangProvider lang="en"><Header /></LangProvider></ThemeProvider>);
+    const settings = screen.getByRole('button', { name: 'Settings' });
+    for (let index = 0; index < 5; index++) await user.tab();
+    expect(settings).toHaveFocus();
+    await user.keyboard('{Enter}');
+    expect(settings).toHaveAttribute('aria-controls', 'site-settings');
+    expect(screen.getByRole('button', { name: 'English' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'Auto' })).toHaveAttribute('aria-pressed', 'true');
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'English' })).toHaveFocus();
+    await user.keyboard('{ArrowRight}');
+    expect(settings).toHaveAttribute('aria-expanded', 'true');
+    await user.keyboard('{Escape}');
+    expect(settings).toHaveAttribute('aria-expanded', 'false');
+    expect(settings).not.toHaveAttribute('aria-controls');
+    expect(screen.queryByRole('group', { name: 'Settings' })).not.toBeInTheDocument();
+    expect(settings).toHaveFocus();
+  });
+
   it('opens and closes the settings popup, shows export/import/lang', async () => {
     const user = userEvent.setup();
     wrap(<Header />);
@@ -173,6 +194,8 @@ describe('Header settings popup', () => {
     expect(screen.getByRole('button', { name: 'Dark' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Auto' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Dark' }));
+    expect(screen.getByRole('button', { name: 'Dark' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'Auto' })).toHaveAttribute('aria-pressed', 'false');
     expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
     expect(storage.getTheme()).toBe('dark');
   });
@@ -193,6 +216,27 @@ describe('Header settings popup', () => {
 });
 
 describe('BackFab / ToTopFab', () => {
+  it('disables the hidden back-to-top button and enables it only when visible', () => {
+    const descriptor = Object.getOwnPropertyDescriptor(window, 'scrollY')!;
+    try {
+      Object.defineProperty(window, 'scrollY', { value: 0, configurable: true });
+      const { container } = wrap(<ToTopFab />);
+      const button = container.querySelector('#to-top');
+      expect(button).toBeDisabled();
+      expect(button).toHaveAttribute('aria-hidden', 'true');
+      Object.defineProperty(window, 'scrollY', { value: 500, configurable: true });
+      fireEvent.scroll(window);
+      expect(button).not.toBeDisabled();
+      expect(button).toHaveAttribute('aria-hidden', 'false');
+      Object.defineProperty(window, 'scrollY', { value: 0, configurable: true });
+      fireEvent.scroll(window);
+      expect(button).toBeDisabled();
+      expect(button).toHaveAttribute('aria-hidden', 'true');
+    } finally {
+      Object.defineProperty(window, 'scrollY', descriptor);
+    }
+  });
+
   it('BackFab renders', () => {
     wrap(<BackFab />);
     expect(screen.getByRole('button', { name: 'Go back' })).toBeInTheDocument();

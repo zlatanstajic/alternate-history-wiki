@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Adrian_Newey_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_%28028A8662%29.jpg/330px-Adrian_Newey_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_%28028A8662%29.jpg",
   "imageAlt": "Adrian Newey",
   "sourceLang": "en",
-  "fetchedAt": "2026-08-03T11:17:54.240Z"
+  "fetchedAt": "2026-08-03T11:17:54.240Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Yu Chu Chin",
+    "credit": "Own work",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Adrian_Newey_at_the_Melbourne_Walk_during_the_2026_Australian_Grand_Prix_(028A8662).jpg"
+  }
 }

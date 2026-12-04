@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Robert_F_Kennedy_crop.jpg/330px-Robert_F_Kennedy_crop.jpg",
   "imageAlt": "Robert F. Kenedi",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-21T08:08:39.380Z"
+  "fetchedAt": "2026-07-21T08:08:39.380Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "derivative work: ЭLСОВВОLД talk Image:Robert F. Kennedy appearing before Platform Committee, August 19, 1964.jpg : Warren K. Leffler This is a retouched picture , which means that it has been digitally altered from its original version. Modifications: Cropped and artifacts removed . Modifications made by Elcobbola .",
+    "credit": "Image:Robert F. Kennedy appearing before Platform Committee, August 19, 1964.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Robert_F_Kennedy_crop.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Robert_F_Kennedy_crop.jpg"
+  }
 }

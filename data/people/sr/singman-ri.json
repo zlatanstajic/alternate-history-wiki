@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Rhee_Syng-Man_in_1948.jpg/330px-Rhee_Syng-Man_in_1948.jpg",
   "imageAlt": "Singman Ri",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-16T20:16:33.549Z"
+  "fetchedAt": "2026-07-16T20:16:33.549Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Unknown author Unknown author",
+    "credit": "direct download",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Rhee_Syng-Man_in_1948.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rhee_Syng-Man_in_1948.jpg"
+  }
 }

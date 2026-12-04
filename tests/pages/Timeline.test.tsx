@@ -46,8 +46,9 @@ describe('Timeline page', () => {
       </LangProvider>
     );
     const btn = screen.getByRole('button', { name: 'Mark as read' });
+    expect(btn).toHaveAttribute('aria-pressed', 'false');
     await user.click(btn);
-    expect(screen.getByRole('button', { name: 'Mark as unread' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Mark as unread' })).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('renders without tldr/figures and handles bad date', () => {

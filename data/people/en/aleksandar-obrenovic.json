@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/AlejandroIDeSerbiaEn1900.jpg/330px-AlejandroIDeSerbiaEn1900.jpg",
   "imageAlt": "Alexander I of Serbia",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:13:56.242Z"
+  "fetchedAt": "2026-07-16T20:13:56.242Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Mijatovic, Cedomilj, 1842-1932",
+    "credit": "https://archive.org/details/royaltragedybein00mijarich",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:AlejandroIDeSerbiaEn1900.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:AlejandroIDeSerbiaEn1900.jpg"
+  }
 }

@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Aristarchus_van_Samos%2C_atlas_of_Cellarius_%281646%29.jpg",
   "imageAlt": "Aristarh sa Samosa",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-21T08:07:23.977Z"
+  "fetchedAt": "2026-07-21T08:07:23.977Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Unknown artist (17th century)",
+    "credit": "Atlas of Cellarius",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Aristarchus_van_Samos,_atlas_of_Cellarius_(1646).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aristarchus_van_Samos,_atlas_of_Cellarius_(1646).jpg"
+  }
 }

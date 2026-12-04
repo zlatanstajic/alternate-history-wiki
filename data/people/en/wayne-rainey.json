@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Wayne_Rainey_at_Hockenheim_%281989%29.jpg/330px-Wayne_Rainey_at_Hockenheim_%281989%29.jpg",
   "imageAlt": "Wayne Rainey",
   "sourceLang": "en",
-  "fetchedAt": "2026-08-03T11:18:14.101Z"
+  "fetchedAt": "2026-08-03T11:18:14.101Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "The original uploader was Gary Watson at English Wikipedia .",
+    "credit": "Transferred from en.wikipedia to Commons.",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wayne_Rainey_at_Hockenheim_(1989).jpg"
+  }
 }

@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Galileo_Ferraris_cropped.png/330px-Galileo_Ferraris_cropped.png",
   "imageAlt": "Galileo Ferraris",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:15:41.293Z"
+  "fetchedAt": "2026-07-16T20:15:41.293Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Unknown author Unknown author",
+    "credit": "From the Collections of The Henry Ford, 2005.0.32.109",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Galileo_Ferraris_cropped.png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Galileo_Ferraris_cropped.png"
+  }
 }

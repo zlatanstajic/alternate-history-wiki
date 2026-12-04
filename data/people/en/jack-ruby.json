@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Jack_Ruby_1963_Mugshot_Extracted_%283x4_cropped%29.jpg/330px-Jack_Ruby_1963_Mugshot_Extracted_%283x4_cropped%29.jpg",
   "imageAlt": "Jack Ruby",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:06:51.633Z"
+  "fetchedAt": "2026-07-21T08:06:51.633Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Uncredited police photographer",
+    "credit": "Original: Dallas Police Department photographic records Immediate: [1]",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Jack_Ruby_1963_Mugshot_Extracted_(3x4_cropped).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jack_Ruby_1963_Mugshot_Extracted_(3x4_cropped).jpg"
+  }
 }

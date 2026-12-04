@@ -6,5 +6,9 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/sr/thumb/a/a3/%C5%BDeljko_Ra%C5%BEnatovi%C4%87.jpg/330px-%C5%BDeljko_Ra%C5%BEnatovi%C4%87.jpg",
   "imageAlt": "Željko Ražnatović Arkan",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-16T20:16:57.510Z"
+  "fetchedAt": "2026-07-16T20:16:57.510Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": null
 }

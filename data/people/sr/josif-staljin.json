@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Joseph_Stalin_%28colorized%29.jpg/330px-Joseph_Stalin_%28colorized%29.jpg",
   "imageAlt": "Josif Staljin",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-16T20:15:49.791Z"
+  "fetchedAt": "2026-07-16T20:15:49.791Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "U.S. Signal Corps photo. Uploaded and graphically created by Smiroje .",
+    "credit": "http://hdl.loc.gov/loc.pnp/cph.3a33351",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Joseph_Stalin_(colorized).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joseph_Stalin_(colorized).jpg"
+  }
 }

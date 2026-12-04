@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Portrait_of_Maxentius_%28SK_Dresden_Hm_406%29_03.jpg/330px-Portrait_of_Maxentius_%28SK_Dresden_Hm_406%29_03.jpg",
   "imageAlt": "Maxentius",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:07:03.292Z"
+  "fetchedAt": "2026-07-21T08:07:03.292Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Mark Landon",
+    "credit": "Mark Landon",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_Maxentius_(SK_Dresden_Hm_406)_03.jpg"
+  }
 }

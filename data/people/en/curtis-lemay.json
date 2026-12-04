@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Curtis_LeMay_%28USAF%29_%28cropped%29.jpg/330px-Curtis_LeMay_%28USAF%29_%28cropped%29.jpg",
   "imageAlt": "Curtis LeMay",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:14:05.141Z"
+  "fetchedAt": "2026-07-16T20:14:05.141Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Creator not listed in file metadata",
+    "credit": "",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Curtis_LeMay_(USAF)_(cropped).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Curtis_LeMay_(USAF)_(cropped).jpg"
+  }
 }

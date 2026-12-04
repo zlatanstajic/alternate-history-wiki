@@ -6,5 +6,9 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/sr/a/a0/Dragoslav_Dra%C5%BEa_Markovi%C4%87.jpg",
   "imageAlt": "Dragoslav Marković",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-16T20:24:06.388Z"
+  "fetchedAt": "2026-07-16T20:24:06.388Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": null
 }

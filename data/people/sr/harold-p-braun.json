@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Harold_Pitney_Brown_engineer_1857_1932.png/330px-Harold_Pitney_Brown_engineer_1857_1932.png",
   "imageAlt": "Harold P. Brown",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:24:08.203Z"
+  "fetchedAt": "2026-07-16T20:24:08.203Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Unknown author Unknown author",
+    "credit": "Electric Railway Review, Volume 5 - 1895, pg 742",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Harold_Pitney_Brown_engineer_1857_1932.png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harold_Pitney_Brown_engineer_1857_1932.png"
+  }
 }

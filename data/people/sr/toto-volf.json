@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Toto_Wolff_2022_%2852474843183%29_%28cropped%29.jpg/330px-Toto_Wolff_2022_%2852474843183%29_%28cropped%29.jpg",
   "imageAlt": "Toto Volf",
   "sourceLang": "sr",
-  "fetchedAt": "2026-08-03T11:18:52.724Z"
+  "fetchedAt": "2026-08-03T11:18:52.724Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Web Summit",
+    "credit": "BE6_4252",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Toto_Wolff_2022_(52474843183)_(cropped).jpg"
+  }
 }

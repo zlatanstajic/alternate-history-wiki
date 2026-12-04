@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Ptolemy_I_Soter_Louvre_Ma849_A.jpg/330px-Ptolemy_I_Soter_Louvre_Ma849_A.jpg",
   "imageAlt": "Ptolemy I Soter",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:08:30.683Z"
+  "fetchedAt": "2026-07-21T08:08:30.683Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Marie-Lan Nguyen",
+    "credit": "This file was derived from: Ptolemy I Soter Louvre Ma849.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Ptolemy_I_Soter_Louvre_Ma849_A.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ptolemy_I_Soter_Louvre_Ma849_A.jpg"
+  }
 }

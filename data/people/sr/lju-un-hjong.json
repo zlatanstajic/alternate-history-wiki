@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Yuh_Woon-Hyung.jpg/330px-Yuh_Woon-Hyung.jpg",
   "imageAlt": "Lyuh Woon-hyung",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:16:04.318Z"
+  "fetchedAt": "2026-07-16T20:16:04.318Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Unknown author Unknown author",
+    "credit": "http://www.mongyang.org/",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yuh_Woon-Hyung.jpg"
+  }
 }

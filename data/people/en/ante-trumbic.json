@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Portrait_of_Ante_Trumbi%C4%87.jpg/330px-Portrait_of_Ante_Trumbi%C4%87.jpg",
   "imageAlt": "Ante Trumbić",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:14:01.459Z"
+  "fetchedAt": "2026-07-16T20:14:01.459Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Arthur W. Page",
+    "credit": "(June 1919). \" The March of Events \". The World's Work 38 (2): 118. Garden City, New York: Doubleday, Page and Company.",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_Ante_Trumbi%C4%87.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_Ante_Trumbi%C4%87.jpg"
+  }
 }

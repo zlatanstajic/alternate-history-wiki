@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Izetbegovic.jpg/330px-Izetbegovic.jpg",
   "imageAlt": "Alija Izetbegović",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-16T20:15:05.692Z"
+  "fetchedAt": "2026-07-16T20:15:05.692Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "The original uploader was ChrisO at English Wikipedia .",
+    "credit": "Photograph by Helene C. Stikkel, US Department of Defense, 24 March 1997 Source: http://www.dod.gov/photos/Mar1997/970324-D-2987S-096.html Originally from en.wikipedia ; description page is/was here .",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Izetbegovic.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Izetbegovic.jpg"
+  }
 }

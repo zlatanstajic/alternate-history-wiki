@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Timo_Bernhard_Driver_of_Porsche_Team%27s_Porsche_919_Hybrid.jpg/330px-Timo_Bernhard_Driver_of_Porsche_Team%27s_Porsche_919_Hybrid.jpg",
   "imageAlt": "Timo Bernhard",
   "sourceLang": "en",
-  "fetchedAt": "2026-08-03T11:18:51.960Z"
+  "fetchedAt": "2026-08-03T11:18:51.960Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "David Merrett",
+    "credit": "Flickr : Timo Bernhard Driver of Porsche Team's Porsche 919 Hybrid",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Timo_Bernhard_Driver_of_Porsche_Team%27s_Porsche_919_Hybrid.jpg"
+  }
 }

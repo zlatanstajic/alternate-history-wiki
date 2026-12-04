@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Thomas_Edison2.jpg/330px-Thomas_Edison2.jpg",
   "imageAlt": "Thomas Edison",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:14:51.021Z"
+  "fetchedAt": "2026-07-16T20:14:51.021Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Louis Bachrach, Bachrach Studios , restored by Michel Vuijlsteke",
+    "credit": "This image is available from the United States Library of Congress 's Prints and Photographs division under the digital ID cph.3c05139 . This tag does not indicate the copyright status of the attached work. A normal copyright tag is still required. See Commons:Licensing .",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Edison2.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Edison2.jpg"
+  }
 }

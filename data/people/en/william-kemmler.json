@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bc/William_Kemmler.jpg",
   "imageAlt": "William Kemmler",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:14:55.804Z"
+  "fetchedAt": "2026-07-16T20:14:55.804Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Creator not listed in file metadata",
+    "credit": "",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:William_Kemmler.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:William_Kemmler.jpg"
+  }
 }

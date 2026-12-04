@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Alonso-68_%2824710447098%29.jpg/330px-Alonso-68_%2824710447098%29.jpg",
   "imageAlt": "Fernando Alonso",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-31T09:28:57.253Z"
+  "fetchedAt": "2026-07-31T09:28:57.253Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "United Autosports",
+    "credit": "Alonso-68",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alonso-68_(24710447098).jpg"
+  }
 }

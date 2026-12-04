@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Sophie_Chotek%2C_duchess_of_Hohenberg.jpg/330px-Sophie_Chotek%2C_duchess_of_Hohenberg.jpg",
   "imageAlt": "Sophie, Duchess of Hohenberg",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:07:12.843Z"
+  "fetchedAt": "2026-07-21T08:07:12.843Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Unknown author Unknown author",
+    "credit": "[1]",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Sophie_Chotek,_duchess_of_Hohenberg.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sophie_Chotek,_duchess_of_Hohenberg.jpg"
+  }
 }

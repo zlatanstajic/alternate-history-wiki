@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Dragutin_Dimitrijevi%C4%87-Apis%2C_ca._1900.jpg/330px-Dragutin_Dimitrijevi%C4%87-Apis%2C_ca._1900.jpg",
   "imageAlt": "Dragutin Dimitrijević",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:24:00.545Z"
+  "fetchedAt": "2026-07-16T20:24:00.545Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Unknown author Unknown author",
+    "credit": "http://www.planeta.rs/02/istorija.htm",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Dragutin_Dimitrijevi%C4%87-Apis,_ca._1900.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dragutin_Dimitrijevi%C4%87-Apis,_ca._1900.jpg"
+  }
 }

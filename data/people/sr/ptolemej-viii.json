@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Head_of_Ptolemy_VIII.jpg/330px-Head_of_Ptolemy_VIII.jpg",
   "imageAlt": "Ptolemy VIII Physcon",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:08:33.179Z"
+  "fetchedAt": "2026-07-21T08:08:33.179Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Yale",
+    "credit": "https://artgallery.yale.edu/collections/objects/86246",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Head_of_Ptolemy_VIII.jpg"
+  }
 }

@@ -22,6 +22,14 @@ const teslaBio: PersonBio = {
   imageAlt: 'Portrait of Nikola Tesla',
   sourceLang: 'en',
   fetchedAt: '2026-07-16T00:00:00.000Z',
+  bioLicense: 'CC BY-SA 4.0',
+  bioLicenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  bioModified: false,
+  imageAttribution: {
+    author: 'Example photographer', credit: 'Original portrait', license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Tesla.jpg',
+  },
 };
 
 beforeEach(() => {
@@ -113,6 +121,28 @@ describe('loadPeopleBios', () => {
     const bios = loadPeopleBios('/data/people/en');
     expect(bios.size).toBe(1);
     expect(bios.get('nikola-tesla')?.imageUrl).toBeNull();
+  });
+
+  it.each([undefined, null, { ...teslaBio.imageAttribution, licenseUrl: 'javascript:alert(1)' }])(
+    'keeps biography text but withholds a portrait with missing or unsafe credits (%j)',
+    (imageAttribution) => {
+      existsSync.mockReturnValue(true);
+      readdirSync.mockReturnValue(['nikola-tesla.json']);
+      readFileSync.mockReturnValue(JSON.stringify({ ...teslaBio, imageAttribution }));
+      const loaded = loadPeopleBios('/data/people/en').get('nikola-tesla');
+      expect(loaded?.bio).toBe(teslaBio.bio);
+      expect(loaded?.imageUrl).toBeNull();
+      expect(loaded?.imageAttribution).toBeNull();
+    }
+  );
+
+  it('uses the reviewed text license and preserves the modification notice', () => {
+    existsSync.mockReturnValue(true);
+    readdirSync.mockReturnValue(['nikola-tesla.json']);
+    readFileSync.mockReturnValue(JSON.stringify({ ...teslaBio, bioLicenseUrl: 'javascript:alert(1)', bioModified: true }));
+    const loaded = loadPeopleBios('/data/people/sr').get('nikola-tesla');
+    expect(loaded?.bioLicenseUrl).toBe('https://creativecommons.org/licenses/by-sa/4.0/');
+    expect(loaded?.bioModified).toBe(true);
   });
 });
 

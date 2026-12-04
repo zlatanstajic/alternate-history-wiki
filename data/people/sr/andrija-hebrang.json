@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Andrija_Hebrang.JPG/330px-Andrija_Hebrang.JPG",
   "imageAlt": "Andrija Hebrang",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-16T20:15:07.205Z"
+  "fetchedAt": "2026-07-16T20:15:07.205Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Unknown author Unknown author",
+    "credit": "Scanned from Josip Horvat's book Politička povijest Hrvatske (1989)",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Andrija_Hebrang.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Andrija_Hebrang.JPG"
+  }
 }

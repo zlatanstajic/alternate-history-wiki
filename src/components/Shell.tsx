@@ -83,8 +83,17 @@ export function Header({ depth = 0 }: { depth?: number }) {
         setSettingsOpen(false);
       }
     };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setSettingsOpen(false);
+      gearRef.current?.focus();
+    };
     document.addEventListener('mousedown', handler);
-    return () => document.removeEventListener('mousedown', handler);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handler);
+      document.removeEventListener('keydown', onKeyDown);
+    };
   }, [settingsOpen]);
 
   return (
@@ -100,17 +109,19 @@ export function Header({ depth = 0 }: { depth?: number }) {
           className="gear-btn"
           aria-label={t('settings')}
           aria-expanded={settingsOpen}
+          aria-controls={settingsOpen ? 'site-settings' : undefined}
           onClick={() => setSettingsOpen((o) => !o)}
         >
           ⚙
         </button>
         {settingsOpen && (
-          <div ref={popupRef} className="settings-popup">
+          <div id="site-settings" ref={popupRef} className="settings-popup" role="group" aria-label={t('settings')}>
             <p className="settings-label">{t('langToggle')}</p>
-            <div className="settings-lang">
+            <div className="settings-lang" role="group" aria-label={t('langToggle')}>
               <button
                 type="button"
                 className={`lang-opt${lang === 'en' ? ' active' : ''}`}
+                aria-pressed={lang === 'en'}
                 onClick={() => onToggle('en')}
               >
                 {t('langEnglish')}
@@ -118,18 +129,20 @@ export function Header({ depth = 0 }: { depth?: number }) {
               <button
                 type="button"
                 className={`lang-opt${lang === 'sr' ? ' active' : ''}`}
+                aria-pressed={lang === 'sr'}
                 onClick={() => onToggle('sr')}
               >
                 {t('langSerbian')}
               </button>
             </div>
             <p className="settings-label theme-toggle">{t('themeToggle')}</p>
-            <div className="settings-lang">
+            <div className="settings-lang" role="group" aria-label={t('themeToggle')}>
               {(['light', 'dark', 'auto'] as Theme[]).map((opt) => (
                 <button
                   key={opt}
                   type="button"
                   className={`lang-opt${theme === opt ? ' active' : ''}`}
+                  aria-pressed={theme === opt}
                   onClick={() => setTheme(opt)}
                 >
                   {t(opt === 'light' ? 'themeLight' : opt === 'dark' ? 'themeDark' : 'themeAuto')}
@@ -225,6 +238,7 @@ export function ToTopFab() {
       onClick={handleClick}
       aria-label={t('backToTop')}
       aria-hidden={!visible}
+      disabled={!visible}
     >
       ↑
     </button>
@@ -296,7 +310,7 @@ export function ListFilters({
   const { t } = useLang();
   return (
     <>
-      <div className="filters" role="group" aria-label="Filter by read state">
+      <div className="filters" role="group" aria-label={t('filterReadStateAria')}>
         {READ_FILTERS.map((f) => (
           <button
             key={f}
@@ -311,7 +325,7 @@ export function ListFilters({
         ))}
       </div>
 
-      <div className="filters" role="group" aria-label="Filter by date">
+      <div className="filters" role="group" aria-label={t('filterDateAria')}>
         {DATE_FILTERS.map((f) => (
           <button
             key={f}
@@ -416,6 +430,7 @@ export function ListItem({
         type="button"
         className={`read-toggle ${isRead ? 'is-read' : ''}`}
         aria-label={`${toggleLabel} (${title})`}
+        aria-pressed={isRead}
         onClick={() => onToggleRead(!isRead)}
       >
         {isRead ? '✕' : '✓'}

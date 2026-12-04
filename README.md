@@ -43,7 +43,7 @@ A React and TypeScript static-site generator for alternate-history timelines. Ea
 - **Two-part articles:** Every timeline pairs a recorded-history section with an alternate-history section, plus an optional summary and cast list.
 - **Static pre-rendering:** Every route is rendered to HTML at build time, so content is readable without JavaScript.
 - **Derived people index:** Person pages are built from the notable figures named in timelines, with spelling variants folded together so `Milošević` and `Milosevic` merge.
-- **Wikipedia bios:** Person pages carry a committed Wikipedia extract and hotlinked portrait, fetched by a manual script rather than at build time.
+- **Wikipedia bios:** Person pages carry a committed Wikipedia extract and credited hotlinked portrait, fetched by a manual script rather than at build time. Portraits without established reuse terms are withheld.
 - **Canonical tags:** Timelines are tagged from a fixed vocabulary of 17 IDs, which drives a tag index, per-tag listings, and one level of sport sub-categories.
 - **Client-side search and filters:** The timeline listing searches full article text and filters by read state, recency, tag, and sub-category; each list view remembers its own filters.
 - **Infinite scroll:** Lists load in batches of 24 as you scroll, with a keyboard control and a no-JavaScript fallback list.
@@ -208,6 +208,34 @@ npm run check          # run the parser against every committed timeline file
 npm run gen:seo:check  # fail if the generated hreflang pair maps are stale
 ```
 
+After building, validate the emitted site offline:
+
+```bash
+npm run build
+npm run check:site
+```
+
+The site check validates internal links and fragments, asset paths, canonical and hreflang targets, HTML language, required Pages artifacts, and sitemap coverage under the deployment subpath. External URLs are not fetched. It also rejects stale HTML routes left in a local `dist/` after content deletions; CI runs from a fresh checkout. The 404 fallback keeps its existing home canonical, `noindex`, and sitemap exclusion.
+
+Run the production-build browser smoke tests with Chromium:
+
+```bash
+npx playwright install chromium --only-shell
+npm run build
+npm run check:site
+npm run test:e2e
+```
+
+Playwright starts and stops its own preview server at `http://127.0.0.1:4175/alternate-history-wiki/`; the port must be free. The tests cover English and Serbian navigation and hydration, nested tag and person pages, saved search/category/read state, theme persistence, and article/tag content with JavaScript disabled. External portrait requests are replaced with local responses, and other external requests fail the test. Console errors, uncaught exceptions and failed local HTTP responses also fail the suite. The browser suite is separate from Vitest and the line-coverage gate. Failure screenshots and traces are saved under the ignored `test-results/` directory.
+
+The same browser gate includes axe checks tagged WCAG 2 A/AA, 2.1 A/AA, and 2.2 AA on seven representative routes in each locale, in both light and dark themes. Expanded settings and marked-read cards are checked too. Keyboard scenarios cover settings, theme/language selection, Escape with focus return, search/category filters, read toggles, and the visible-on-focus pagination fallback with automatic scrolling disabled. Run just these checks against a current build with:
+
+```bash
+npm run test:a11y
+```
+
+Accessibility reports with violations or checks needing human review are attached to the Playwright results. Automated scans and these keyboard scenarios cover selected pages and states; they do not establish full WCAG conformance or replace manual screen-reader testing.
+
 Type-check both the build and the test tree:
 
 ```bash
@@ -235,9 +263,11 @@ git commit --no-verify
 
 ## Continuous Integration
 
-Pushes to `master`, pull requests against `master`, and manual `workflow_dispatch` runs trigger [`.github/workflows/pages.yml`](.github/workflows/pages.yml). The `build` job installs dependencies with `npm ci` on the Node.js version in [`.nvmrc`](.nvmrc), type-checks the test tree with `npx tsc --noEmit -p tsconfig.test.json`, runs `npm run test:coverage`, and runs `npm run build`, which type-checks the build tree. On pushes and manual runs, the `deploy` job then publishes `dist/` to GitHub Pages; pull requests run the checks only. A failing check aborts the deploy.
+Pushes to `master`, pull requests against `master`, and manual `workflow_dispatch` runs trigger [`.github/workflows/pages.yml`](.github/workflows/pages.yml). The `build` job installs dependencies with `npm ci` on the Node.js version in [`.nvmrc`](.nvmrc), type-checks the test tree with `npx tsc --noEmit -p tsconfig.test.json`, runs `npm run test:coverage`, and runs `npm run build`, which type-checks the build tree. It then runs `npm run check:site`, installs Chromium with its system dependencies, and runs `npm run test:e2e` against the generated output. Browser failure artifacts are retained for seven days. On pushes and manual runs, the `deploy` job then publishes `dist/` to GitHub Pages; pull requests run the checks only. A failing check aborts the deploy.
 
 Enable Pages once under **Settings → Pages → Source: GitHub Actions**. Because `vite build` runs with `emptyOutDir: false`, CI's fresh checkout is the authoritative build after content deletions or renames.
+
+[Dependabot configuration](.github/dependabot.yml) proposes npm and GitHub Actions version updates weekly on Mondays. Vitest and `@vitest/*` packages are grouped for both version and security updates to keep the runner and coverage provider aligned. Updates go through the normal pull-request checks and maintainer review. Security update PRs also depend on the repository's GitHub security-update settings.
 
 [⬆ back to top](#table-of-contents)
 
@@ -283,6 +313,6 @@ Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md), nev
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE.md) file for details.
+The project's original software and documentation are licensed under the [MIT License](LICENSE.md). Imported Wikipedia biographies are attributed to Wikipedia contributors under CC BY-SA 4.0; portraits retain their individual terms. These imports are excluded from the MIT grant. See [third-party content and attribution](THIRD_PARTY.md) for the stored credits, modification notices, and refresh procedure.
 
 [⬆ back to top](#table-of-contents)

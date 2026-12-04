@@ -18,10 +18,20 @@ const bio = {
   wikipediaUrl: 'https://en.wikipedia.org/wiki/Nikola_Tesla',
   imageUrl: 'https://upload.wikimedia.org/tesla.jpg',
   imageAlt: 'Tesla portrait',
+  bioLicense: 'CC BY-SA 4.0',
+  bioLicenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  bioModified: false,
+  imageAttribution: {
+    author: 'Example photographer', credit: 'Original portrait', license: 'CC BY-SA 3.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Tesla.jpg',
+  },
 };
 
 function renderPerson(
-  initialData?: typeof data & { bio?: typeof bio | (Omit<typeof bio, 'imageUrl' | 'imageAlt'> & { imageUrl: null; imageAlt: null }) },
+  initialData?: typeof data & { bio?: Omit<typeof bio, 'imageUrl' | 'imageAlt' | 'imageAttribution'> & {
+    imageUrl: string | null; imageAlt: string | null; imageAttribution: typeof bio.imageAttribution | null;
+  } },
   lang: 'en' | 'sr' = 'en'
 ) {
   return render(
@@ -89,6 +99,26 @@ describe('Person page', () => {
     expect(source).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Nikola_Tesla');
     expect(source).toHaveAttribute('target', '_blank');
     expect(source).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(screen.getByRole('link', { name: 'CC BY-SA 4.0' })).toHaveAttribute('href', bio.bioLicenseUrl);
+    expect(screen.getByRole('link', { name: 'Portrait source' })).toHaveAttribute('href', bio.imageAttribution.sourceUrl);
+    expect(screen.getByRole('link', { name: 'CC BY-SA 3.0' })).toHaveAttribute('href', bio.imageAttribution.licenseUrl);
+    expect(screen.getByText(/Example photographer/)).toBeInTheDocument();
+    expect(screen.queryByText(/Transliterated/)).not.toBeInTheDocument();
+  });
+
+  it('withholds an uncredited portrait while retaining the biography', () => {
+    renderPerson({ ...data, bio: { ...bio, imageAttribution: null } });
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+    expect(screen.getByText(bio.bio)).toBeInTheDocument();
+  });
+
+  it('renders modification notices in both locales', () => {
+    const view = renderPerson({ ...data, bio: { ...bio, bioModified: true } });
+    expect(screen.getByText(/Transliterated to Serbian Latin/)).toBeInTheDocument();
+    view.unmount();
+    renderPerson({ ...data, bio: { ...bio, bioModified: true } }, 'sr');
+    expect(screen.getByText(/Preslovljeno na srpsku latinicu/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Izvor portreta' })).toBeInTheDocument();
   });
 
   it('omits the image when imageUrl is null and falls back alt to the name', () => {

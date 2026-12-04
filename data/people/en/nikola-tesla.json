@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Tesla_circa_1890.jpeg/330px-Tesla_circa_1890.jpeg",
   "imageAlt": "Nikola Tesla",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:14:37.912Z"
+  "fetchedAt": "2026-07-16T20:14:37.912Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Napoleon Sarony",
+    "credit": "postcard Tesla Museum, document no. MNT, VI/V 10, via RadioGraphics",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Tesla_circa_1890.jpeg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tesla_circa_1890.jpeg"
+  }
 }

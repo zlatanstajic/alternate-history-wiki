@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Garibaldi_%281866%29.jpg/330px-Garibaldi_%281866%29.jpg",
   "imageAlt": "Giuseppe Garibaldi",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:06:48.720Z"
+  "fetchedAt": "2026-07-21T08:06:48.720Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Fratelli Alinari",
+    "credit": "„Vasabladet“, 9 October 2011. Archivi Alinari, Firenze",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Garibaldi_(1866).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Garibaldi_(1866).jpg"
+  }
 }

@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Vladimir_Chelomey.jpg/330px-Vladimir_Chelomey.jpg",
   "imageAlt": "Vladimir Chelomey",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:16:51.459Z"
+  "fetchedAt": "2026-07-16T20:16:51.459Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Главархив Москвы",
+    "credit": "Mos.ru",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vladimir_Chelomey.jpg"
+  }
 }

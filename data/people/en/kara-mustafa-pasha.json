@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Portret_van_Kara_Mustafa_Pasha%2C_RP-P-1894-A-18289.jpg/330px-Portret_van_Kara_Mustafa_Pasha%2C_RP-P-1894-A-18289.jpg",
   "imageAlt": "Kara Mustafa Pasha",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:06:55.354Z"
+  "fetchedAt": "2026-07-21T08:06:55.354Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Rijksmuseum",
+    "credit": "http://hdl.handle.net/10934/RM0001.COLLECT.117606",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portret_van_Kara_Mustafa_Pasha,_RP-P-1894-A-18289.jpg"
+  }
 }

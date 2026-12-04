@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Boris_Yeltsin_%283x4_cropped%29.jpg/330px-Boris_Yeltsin_%283x4_cropped%29.jpg",
   "imageAlt": "Boris Yeltsin",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:06:36.871Z"
+  "fetchedAt": "2026-07-21T08:06:36.871Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Presidential Press and Information Office",
+    "credit": "Kremlin.ru",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boris_Yeltsin_(3x4_cropped).jpg"
+  }
 }

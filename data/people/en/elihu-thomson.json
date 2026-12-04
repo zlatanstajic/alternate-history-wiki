@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Elihu_thomson_ca1880.png",
   "imageAlt": "Elihu Thomson",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:14:11.386Z"
+  "fetchedAt": "2026-07-16T20:14:11.386Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Unknown author Unknown author",
+    "credit": "http://www.geocities.com/bioelectrochemistry/thomson.html",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Elihu_thomson_ca1880.png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Elihu_thomson_ca1880.png"
+  }
 }

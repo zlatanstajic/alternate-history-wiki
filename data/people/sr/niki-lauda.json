@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Niki_Lauda%2C_Bestanddeelnr_928-0040.jpg/330px-Niki_Lauda%2C_Bestanddeelnr_928-0040.jpg",
   "imageAlt": "Niki Lauda",
   "sourceLang": "sr",
-  "fetchedAt": "2026-08-03T11:18:45.466Z"
+  "fetchedAt": "2026-08-03T11:18:45.466Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Bert Verhoeff for Anefo",
+    "credit": "http://proxy.handle.net/10648/ac6bbb10-d0b4-102d-bcf8-003048976d84",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Niki_Lauda,_Bestanddeelnr_928-0040.jpg"
+  }
 }

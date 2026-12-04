@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B9_%D0%9A%D0%B0%D0%BC%D0%B0%D0%BD%D0%B8%D0%BD.png/330px-%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B9_%D0%9A%D0%B0%D0%BC%D0%B0%D0%BD%D0%B8%D0%BD.png",
   "imageAlt": "Nikolai Kamanin",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:16:22.251Z"
+  "fetchedAt": "2026-07-16T20:16:22.251Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Валентин Черединцев / ТАСС",
+    "credit": "Mil.ru",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B9_%D0%9A%D0%B0%D0%BC%D0%B0%D0%BD%D0%B8%D0%BD.png"
+  }
 }

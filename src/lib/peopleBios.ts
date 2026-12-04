@@ -1,6 +1,8 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { PersonIndexEntry } from './loadTimelines';
+import { BIO_LICENSE, BIO_LICENSE_URL, validImageAttribution } from './wikimedia';
+import type { ImageAttribution } from './wikimedia';
 
 /** Wikipedia-sourced bio for one person, persisted as committed JSON. */
 export interface PersonBio {
@@ -12,6 +14,10 @@ export interface PersonBio {
   imageAlt: string | null;
   sourceLang: 'en' | 'sr';
   fetchedAt: string;
+  bioLicense: string;
+  bioLicenseUrl: string;
+  bioModified: boolean;
+  imageAttribution: ImageAttribution | null;
 }
 
 /**
@@ -46,7 +52,17 @@ export function loadPeopleBios(dir: string): Map<string, PersonBio> {
         console.warn(`  ! Skipping bio file ${file}: imageUrl is not null or an https URL`);
         continue;
       }
-      bios.set(raw.slug, raw);
+      // Legacy files keep their text; uncredited images must not reach either
+      // the page or JSON-LD. Refresh credits with fetch:bios -- --refresh-attribution.
+      const imageAttribution = validImageAttribution(raw.imageAttribution) ? raw.imageAttribution : null;
+      bios.set(raw.slug, {
+        ...raw,
+        bioLicense: BIO_LICENSE,
+        bioLicenseUrl: BIO_LICENSE_URL,
+        bioModified: raw.bioModified === true,
+        imageAttribution,
+        imageUrl: imageAttribution ? raw.imageUrl : null,
+      });
     } catch (e) {
       console.warn(`  ! Skipping malformed bio file ${file}: ${(e as Error).message}`);
     }

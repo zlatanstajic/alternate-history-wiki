@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Car_Du%C5%A1an%2C_Manastir_Lesnovo%2C_XIV_vek%2C_Makedonija.jpg/330px-Car_Du%C5%A1an%2C_Manastir_Lesnovo%2C_XIV_vek%2C_Makedonija.jpg",
   "imageAlt": "Stefan Dušan",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-16T20:16:37.748Z"
+  "fetchedAt": "2026-07-16T20:16:37.748Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Unknown author Unknown author",
+    "credit": "From this page , this image . image .",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Car_Du%C5%A1an,_Manastir_Lesnovo,_XIV_vek,_Makedonija.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Car_Du%C5%A1an,_Manastir_Lesnovo,_XIV_vek,_Makedonija.jpg"
+  }
 }

@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Aristoteles_Louvre.jpg/330px-Aristoteles_Louvre.jpg",
   "imageAlt": "Aristotel",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-21T08:07:24.539Z"
+  "fetchedAt": "2026-07-21T08:07:24.539Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Eric Gaba ( User:Sting )",
+    "credit": "Sting",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aristoteles_Louvre.jpg"
+  }
 }

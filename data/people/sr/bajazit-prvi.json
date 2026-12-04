@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Baiazeth._P._IIII.jpg/330px-Baiazeth._P._IIII.jpg",
   "imageAlt": "Bajazit I",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-16T20:24:05.487Z"
+  "fetchedAt": "2026-07-16T20:24:05.487Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Unknown author Unknown author",
+    "credit": "Taken from Wikipedia archive",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Baiazeth._P._IIII.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Baiazeth._P._IIII.jpg"
+  }
 }

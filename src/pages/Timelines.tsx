@@ -127,14 +127,17 @@ function saveStored(s: FilterState) {
 
 export function Timelines({ initialIndex }: { initialIndex?: SearchEntry[] } = {}) {
   const { t, lang } = useLang();
-  const [index, setIndex] = useState<SearchEntry[]>(initialIndex || []);
+  // Use the injected data on the first client render to match prerendered HTML.
+  const [index, setIndex] = useState<SearchEntry[]>(() =>
+    initialIndex || (typeof window !== 'undefined' ? window.__INDEX__ : undefined) || []
+  );
   const [query, setQuery] = useState('');
   const [readFilter, setReadFilter] = useState<ReadFilter>('all');
   const [dateFilter, setDateFilter] = useState<DateFilter>('all');
   const [tagFilter, setTagFilter] = useState<TagFilter>('all');
   const [subFilter, setSubFilter] = useState<SubFilter>('all');
   const [mounted, setMounted] = useState(false);
-  const searchDebounce = useRef<ReturnType<typeof setTimeout>>();
+  const searchDebounce = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   // Load data + restore state from URL/localStorage on mount, wire popstate.
   useEffect(() => {

@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Mahmud_II.jpg/330px-Mahmud_II.jpg",
   "imageAlt": "Mahmud II",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:24:01.183Z"
+  "fetchedAt": "2026-07-16T20:24:01.183Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Henry Guillaume Schlesinger",
+    "credit": "http://collections.chateauversailles.fr/#8799edcc-6b3f-4c42-a494-3d254b841503",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Mahmud_II.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mahmud_II.jpg"
+  }
 }

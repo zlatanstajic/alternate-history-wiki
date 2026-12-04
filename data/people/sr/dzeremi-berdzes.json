@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Valencian_Community_GP_2010-11-06_Jeremy_Burgess.jpg/330px-Valencian_Community_GP_2010-11-06_Jeremy_Burgess.jpg",
   "imageAlt": "Jeremy Burgess",
   "sourceLang": "en",
-  "fetchedAt": "2026-08-03T11:18:24.460Z"
+  "fetchedAt": "2026-08-03T11:18:24.460Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Tigershoot",
+    "credit": "Own work",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Valencian_Community_GP_2010-11-06_Jeremy_Burgess.jpg"
+  }
 }

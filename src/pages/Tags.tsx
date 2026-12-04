@@ -47,9 +47,12 @@ function persist(query: string) {
 
 export function Tags({ initialTags }: { initialTags?: TagEntry[] } = {}) {
   const { t, lang, intlLocale } = useLang();
-  const [tags, setTags] = useState(initialTags || []);
+  // Use the injected data on the first client render to match prerendered HTML.
+  const [tags, setTags] = useState(() =>
+    initialTags || (typeof window !== 'undefined' ? window.__TAGS__ : undefined) || []
+  );
   const [query, setQuery] = useState('');
-  const searchDebounce = useRef<ReturnType<typeof setTimeout>>();
+  const searchDebounce = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => {
     setTags(initialTags || window.__TAGS__ || []);

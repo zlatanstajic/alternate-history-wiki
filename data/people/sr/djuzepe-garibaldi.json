@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Garibaldi2.jpg/330px-Garibaldi2.jpg",
   "imageAlt": "Đuzepe Garibaldi",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-21T08:07:30.884Z"
+  "fetchedAt": "2026-07-21T08:07:30.884Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Duyckinick, Evert A. Portrait Gallery of Eminent Men and Women in Europe and America . New York : Johnson, Fry & Co., 1869.",
+    "credit": "Library of Congress",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Garibaldi2.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Garibaldi2.jpg"
+  }
 }

@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/General_Lazar_Petrovi%C4%87.jpg",
   "imageAlt": "Lazar Petrović",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:14:25.405Z"
+  "fetchedAt": "2026-07-16T20:14:25.405Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Ames, Flora (Hayter)",
+    "credit": "https://archive.org/details/belgradewhitecit00amesrich",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:General_Lazar_Petrovi%C4%87.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:General_Lazar_Petrovi%C4%87.jpg"
+  }
 }

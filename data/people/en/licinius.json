@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Bust_of_Licinius%2C_Kunsthistorisches_Museum.jpg/330px-Bust_of_Licinius%2C_Kunsthistorisches_Museum.jpg",
   "imageAlt": "Licinius",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:06:59.477Z"
+  "fetchedAt": "2026-07-21T08:06:59.477Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "unknown, found in Ephesos",
+    "credit": "Kunsthistorisches Museum ( English )",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bust_of_Licinius,_Kunsthistorisches_Museum.jpg"
+  }
 }

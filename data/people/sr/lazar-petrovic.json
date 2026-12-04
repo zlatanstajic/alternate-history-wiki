@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/General_Lazar_Petrovi%C4%87_01.jpg/330px-General_Lazar_Petrovi%C4%87_01.jpg",
   "imageAlt": "Lazar Petrović",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-16T20:16:03.476Z"
+  "fetchedAt": "2026-07-16T20:16:03.476Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Milan Jovanović (1863-1944)",
+    "credit": "https://www.facebook.com/fragmentiproslosti/",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:General_Lazar_Petrovi%C4%87_01.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:General_Lazar_Petrovi%C4%87_01.jpg"
+  }
 }

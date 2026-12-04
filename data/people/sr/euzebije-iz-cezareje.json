@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/70/Eusebius_of_Caesarea_Rabbula_Gospels_Icon.jpg",
   "imageAlt": "Eusebius",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:07:41.918Z"
+  "fetchedAt": "2026-07-21T08:07:41.918Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Unknown, the art is from the 6th Century AD",
+    "credit": "https://web.archive.org/web/20070928074559/http://adventskalender.bistum-speyer.de/Bildkommentare/Bild19.html",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Eusebius_of_Caesarea_Rabbula_Gospels_Icon.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eusebius_of_Caesarea_Rabbula_Gospels_Icon.jpg"
+  }
 }

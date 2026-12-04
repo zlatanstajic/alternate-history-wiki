@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Alija_Izetbegovic_%28cropped%29.jpg/330px-Alija_Izetbegovic_%28cropped%29.jpg",
   "imageAlt": "Alija Izetbegović",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:13:59.001Z"
+  "fetchedAt": "2026-07-16T20:13:59.001Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Helene C. Stikkel",
+    "credit": "US Department of Defense, 970324-D-2987S-096.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Alija_Izetbegovic_(cropped).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alija_Izetbegovic_(cropped).jpg"
+  }
 }

@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/C%C3%A9sar_%2813667960455%29.jpg/330px-C%C3%A9sar_%2813667960455%29.jpg",
   "imageAlt": "Julije Cezar",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-21T08:08:01.668Z"
+  "fetchedAt": "2026-07-21T08:08:01.668Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Gautier Poupeau from Paris, France",
+    "credit": "César",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:C%C3%A9sar_(13667960455).jpg"
+  }
 }

@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Barry_Goldwater_photo1962.jpg/330px-Barry_Goldwater_photo1962.jpg",
   "imageAlt": "Bari Goldvoter",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-21T08:07:27.826Z"
+  "fetchedAt": "2026-07-21T08:07:27.826Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Trikosko, Marion S., photographer",
+    "credit": "https://www.loc.gov/pictures/item/2009632121/",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Barry_Goldwater_photo1962.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Barry_Goldwater_photo1962.jpg"
+  }
 }

@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Theobald_von_Bethmann_Hollweg%28cropped%29.jpg/330px-Theobald_von_Bethmann_Hollweg%28cropped%29.jpg",
   "imageAlt": "Theobald von Bethmann Hollweg",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:07:13.969Z"
+  "fetchedAt": "2026-07-21T08:07:13.969Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Unknown author Unknown author (Image originally uploaded to Wikimedia commons by Lucius Castus ; cropped and reuploaded by Emiya1980 )",
+    "credit": "Staatsbibliothek zu Berlin - Preußischer Kulturbesitz",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Theobald_von_Bethmann_Hollweg(cropped).jpg"
+  }
 }

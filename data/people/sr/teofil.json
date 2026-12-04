@@ -6,5 +6,9 @@
   "imageUrl": null,
   "imageAlt": null,
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:08:45.109Z"
+  "fetchedAt": "2026-07-21T08:08:45.109Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": null
 }

@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/JohnPierpontMorgan.png/330px-JohnPierpontMorgan.png",
   "imageAlt": "Dž. P. Morgan",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-21T08:07:32.708Z"
+  "fetchedAt": "2026-07-21T08:07:32.708Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Pach Brothers",
+    "credit": "JohnPierpontMorgan.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:JohnPierpontMorgan.png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:JohnPierpontMorgan.png"
+  }
 }

@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Visit_of_Ante_Markovi%C4%87%2C_Yugoslav_Prime_Minister%2C_to_the_CEC_%28cropped%29.jpg/330px-Visit_of_Ante_Markovi%C4%87%2C_Yugoslav_Prime_Minister%2C_to_the_CEC_%28cropped%29.jpg",
   "imageAlt": "Ante Marković",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:14:00.691Z"
+  "fetchedAt": "2026-07-16T20:14:00.691Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "European Commission",
+    "credit": "© European Union, 2026",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Visit_of_Ante_Markovi%C4%87,_Yugoslav_Prime_Minister,_to_the_CEC_(cropped).jpg"
+  }
 }

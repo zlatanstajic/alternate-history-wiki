@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/%C4%90or%C4%91e_Kara%C4%91or%C4%91evi%C4%87_%283x4%29.jpg/330px-%C4%90or%C4%91e_Kara%C4%91or%C4%91evi%C4%87_%283x4%29.jpg",
   "imageAlt": "Đorđe Karađorđević",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-17T08:37:23.822Z"
+  "fetchedAt": "2026-07-17T08:37:23.822Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Unknown author Unknown author",
+    "credit": "https://collections.eastman.org/objects/114347/serbie-prince-georges-cliche-ivanovitch?ctx=83362cec-f908-4f75-8fec-3fcfc7176550&idx=30",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:%C4%90or%C4%91e_Kara%C4%91or%C4%91evi%C4%87_(3x4).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%C4%90or%C4%91e_Kara%C4%91or%C4%91evi%C4%87_(3x4).jpg"
+  }
 }

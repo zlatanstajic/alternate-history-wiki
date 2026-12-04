@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/98/Nedeljko_Cabrinovic.jpg",
   "imageAlt": "Nedeljko Čabrinović",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:07:05.178Z"
+  "fetchedAt": "2026-07-21T08:07:05.178Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Unknown author Unknown author",
+    "credit": "Archive photo, Sarajevo. Scanned from the 1954 edition of \"Sarajevski Atentat\" by Vojislav Bogićević.",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Nedeljko_Cabrinovic.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nedeljko_Cabrinovic.jpg"
+  }
 }

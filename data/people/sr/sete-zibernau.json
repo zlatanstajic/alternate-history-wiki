@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Sete_Gibernau_%282009%29.jpg/330px-Sete_Gibernau_%282009%29.jpg",
   "imageAlt": "Sete Gibernau",
   "sourceLang": "en",
-  "fetchedAt": "2026-08-03T11:18:50.833Z"
+  "fetchedAt": "2026-08-03T11:18:50.833Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Box Repsol",
+    "credit": "https://www.flickr.com/photos/box_repsol/36195223122/in/album-72157684486627484/",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sete_Gibernau_(2009).jpg"
+  }
 }

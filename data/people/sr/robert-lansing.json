@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Robert_Lansing_cph.3b47713.jpg/330px-Robert_Lansing_cph.3b47713.jpg",
   "imageAlt": "Robert Lansing",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-21T08:08:40.123Z"
+  "fetchedAt": "2026-07-21T08:08:40.123Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Harris & Ewing",
+    "credit": "This image is available from the United States Library of Congress 's Prints and Photographs division under the digital ID cph.3b47713 . This tag does not indicate the copyright status of the attached work. A normal copyright tag is still required. See Commons:Licensing .",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Robert_Lansing_cph.3b47713.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Robert_Lansing_cph.3b47713.jpg"
+  }
 }
