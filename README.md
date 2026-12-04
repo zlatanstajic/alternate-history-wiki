@@ -217,6 +217,17 @@ npm run check:site
 
 The site check validates internal links and fragments, asset paths, canonical and hreflang targets, HTML language, required Pages artifacts, and sitemap coverage under the deployment subpath. External URLs are not fetched. It also rejects stale HTML routes left in a local `dist/` after content deletions; CI runs from a fresh checkout. The 404 fallback keeps its existing home canonical, `noindex`, and sitemap exclusion.
 
+Run the production-build browser smoke tests with Chromium:
+
+```bash
+npx playwright install chromium --only-shell
+npm run build
+npm run check:site
+npm run test:e2e
+```
+
+Playwright starts and stops its own preview server at `http://127.0.0.1:4175/alternate-history-wiki/`; the port must be free. The tests cover English and Serbian navigation and hydration, nested tag and person pages, saved search/category/read state, theme persistence, and article/tag content with JavaScript disabled. External portrait requests are replaced with local responses, and other external requests fail the test. Console errors, uncaught exceptions and failed local HTTP responses also fail the suite. The browser suite is separate from Vitest and the line-coverage gate. Failure screenshots and traces are saved under the ignored `test-results/` directory.
+
 Type-check both the build and the test tree:
 
 ```bash
@@ -244,7 +255,7 @@ git commit --no-verify
 
 ## Continuous Integration
 
-Pushes to `master`, pull requests against `master`, and manual `workflow_dispatch` runs trigger [`.github/workflows/pages.yml`](.github/workflows/pages.yml). The `build` job installs dependencies with `npm ci` on the Node.js version in [`.nvmrc`](.nvmrc), type-checks the test tree with `npx tsc --noEmit -p tsconfig.test.json`, runs `npm run test:coverage`, and runs `npm run build`, which type-checks the build tree. It then runs `npm run check:site` against the generated output. On pushes and manual runs, the `deploy` job then publishes `dist/` to GitHub Pages; pull requests run the checks only. A failing check aborts the deploy.
+Pushes to `master`, pull requests against `master`, and manual `workflow_dispatch` runs trigger [`.github/workflows/pages.yml`](.github/workflows/pages.yml). The `build` job installs dependencies with `npm ci` on the Node.js version in [`.nvmrc`](.nvmrc), type-checks the test tree with `npx tsc --noEmit -p tsconfig.test.json`, runs `npm run test:coverage`, and runs `npm run build`, which type-checks the build tree. It then runs `npm run check:site`, installs Chromium with its system dependencies, and runs `npm run test:e2e` against the generated output. Browser failure artifacts are retained for seven days. On pushes and manual runs, the `deploy` job then publishes `dist/` to GitHub Pages; pull requests run the checks only. A failing check aborts the deploy.
 
 Enable Pages once under **Settings → Pages → Source: GitHub Actions**. Because `vite build` runs with `emptyOutDir: false`, CI's fresh checkout is the authoritative build after content deletions or renames.
 
