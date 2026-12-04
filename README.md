@@ -208,6 +208,15 @@ npm run check          # run the parser against every committed timeline file
 npm run gen:seo:check  # fail if the generated hreflang pair maps are stale
 ```
 
+After building, validate the emitted site offline:
+
+```bash
+npm run build
+npm run check:site
+```
+
+The site check validates internal links and fragments, asset paths, canonical and hreflang targets, HTML language, required Pages artifacts, and sitemap coverage under the deployment subpath. External URLs are not fetched. It also rejects stale HTML routes left in a local `dist/` after content deletions; CI runs from a fresh checkout. The 404 fallback keeps its existing home canonical, `noindex`, and sitemap exclusion.
+
 Type-check both the build and the test tree:
 
 ```bash
@@ -235,7 +244,7 @@ git commit --no-verify
 
 ## Continuous Integration
 
-Pushes to `master`, pull requests against `master`, and manual `workflow_dispatch` runs trigger [`.github/workflows/pages.yml`](.github/workflows/pages.yml). The `build` job installs dependencies with `npm ci` on the Node.js version in [`.nvmrc`](.nvmrc), type-checks the test tree with `npx tsc --noEmit -p tsconfig.test.json`, runs `npm run test:coverage`, and runs `npm run build`, which type-checks the build tree. On pushes and manual runs, the `deploy` job then publishes `dist/` to GitHub Pages; pull requests run the checks only. A failing check aborts the deploy.
+Pushes to `master`, pull requests against `master`, and manual `workflow_dispatch` runs trigger [`.github/workflows/pages.yml`](.github/workflows/pages.yml). The `build` job installs dependencies with `npm ci` on the Node.js version in [`.nvmrc`](.nvmrc), type-checks the test tree with `npx tsc --noEmit -p tsconfig.test.json`, runs `npm run test:coverage`, and runs `npm run build`, which type-checks the build tree. It then runs `npm run check:site` against the generated output. On pushes and manual runs, the `deploy` job then publishes `dist/` to GitHub Pages; pull requests run the checks only. A failing check aborts the deploy.
 
 Enable Pages once under **Settings → Pages → Source: GitHub Actions**. Because `vite build` runs with `emptyOutDir: false`, CI's fresh checkout is the authoritative build after content deletions or renames.
 

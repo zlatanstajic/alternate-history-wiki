@@ -27,6 +27,7 @@ jobs:
       - run: npx tsc --noEmit -p tsconfig.test.json
       - run: npm run test:coverage
       - run: npm run build
+      - run: npm run check:site
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:

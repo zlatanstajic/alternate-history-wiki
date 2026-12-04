@@ -18,6 +18,7 @@ npm run preview          # serve the built dist/, :4173
 npm test                 # Vitest, once
 npm run test:coverage    # Vitest + v8 coverage; exits non-zero below 90% lines
 npm run check            # run the parser against every committed timeline file
+npm run check:site       # validate generated links, assets, metadata and sitemap after build
 npm run gen:seo          # regenerate the EN↔SR pair maps in src/lib/seo.ts
 npm run gen:seo:check    # drift guard for those maps (no writes)
 npm run fetch:bios       # MANUAL, network: pull Wikipedia bios into data/people/
@@ -110,6 +111,7 @@ Laravel Boost does not apply here — this is a Node project with no `composer.j
 - Vite is configured with `base: './'`, so the site works unchanged under the GitHub Pages project subpath. There are no root-absolute (`/`-rooted) links anywhere; adding one breaks the deployed site while looking fine in `npm run dev`.
 - `prerender.ts` computes asset depth per page: root → `./assets`, `/timelines/` → `../assets`, `/timelines/<slug>/` → `../../assets`, and a nested sub-category page like `/tags/sports/formula-1/` → `../../../assets`. A new route depth needs its offset threaded through, not guessed.
 - `vite build` runs with `emptyOutDir: false`, so a local `dist/` retains files from deleted or renamed content. CI's fresh checkout is the authoritative build; do not read route counts off a stale local `dist/`.
+- `npm run check:site` validates the emitted files offline after build and blocks CI artifact upload on broken links, assets, localized metadata, or sitemap drift. Stale HTML in local `dist/` fails the check. The 404 fallback deliberately has the home canonical, is `noindex`, and is excluded from the sitemap.
 - `npm run dev` is a client-routed SPA; `npm run build` emits static HTML with no client router, plus a `404.html` catch-all for deep links. Behavior can legitimately differ between the two.
 
 ## People bios are committed data, fetched manually
