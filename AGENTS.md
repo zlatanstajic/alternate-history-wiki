@@ -1,6 +1,6 @@
 # Alternate History Wiki Project Rules
 
-Guidance for any coding agent working in this repository. This file is canonical: change it first, then mirror the rule text into [`CLAUDE.md`](CLAUDE.md), which is the condensed copy Claude Code loads.
+Guidance for any coding agent working in this repository. This file is the single source of shared project rules. [`CLAUDE.md`](CLAUDE.md) imports it and contains only Claude Code-specific guidance; change general rules here without duplicating them there.
 
 ## Overview
 
