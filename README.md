@@ -228,6 +228,14 @@ npm run test:e2e
 
 Playwright starts and stops its own preview server at `http://127.0.0.1:4175/alternate-history-wiki/`; the port must be free. The tests cover English and Serbian navigation and hydration, nested tag and person pages, saved search/category/read state, theme persistence, and article/tag content with JavaScript disabled. External portrait requests are replaced with local responses, and other external requests fail the test. Console errors, uncaught exceptions and failed local HTTP responses also fail the suite. The browser suite is separate from Vitest and the line-coverage gate. Failure screenshots and traces are saved under the ignored `test-results/` directory.
 
+The same browser gate includes axe checks tagged WCAG 2 A/AA, 2.1 A/AA, and 2.2 AA on seven representative routes in each locale, in both light and dark themes. Expanded settings and marked-read cards are checked too. Keyboard scenarios cover settings, theme/language selection, Escape with focus return, search/category filters, read toggles, and the visible-on-focus pagination fallback with automatic scrolling disabled. Run just these checks against a current build with:
+
+```bash
+npm run test:a11y
+```
+
+Accessibility reports with violations or checks needing human review are attached to the Playwright results. Automated scans and these keyboard scenarios cover selected pages and states; they do not establish full WCAG conformance or replace manual screen-reader testing.
+
 Type-check both the build and the test tree:
 
 ```bash

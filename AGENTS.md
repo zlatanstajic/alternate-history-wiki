@@ -18,6 +18,7 @@ npm run preview          # serve the built dist/, :4173
 npm test                 # Vitest, once
 npm run test:coverage    # Vitest + v8 coverage; exits non-zero below 90% lines
 npm run test:e2e         # Chromium smoke tests; install browser and build first
+npm run test:a11y        # production accessibility scans and keyboard scenarios only
 npm run check            # run the parser against every committed timeline file
 npm run check:site       # validate generated links, assets, metadata and sitemap after build
 npm run gen:seo          # regenerate the EN↔SR pair maps in src/lib/seo.ts
@@ -129,6 +130,7 @@ Laravel Boost does not apply here — this is a Node project with no `composer.j
 - Read a file before editing it, and grep for callers before changing a signature.
 - Test files live in a top-level [`tests/`](tests) tree that mirrors `src/`, never beside the source. Lib and date tests opt into Node with `// @vitest-environment node`; page and component tests render under `LangProvider`.
 - Browser smoke tests live in `tests/e2e/*.spec.ts`, separately from Vitest's `*.test.ts(x)` files. `playwright.config.ts` serves built `dist/` under the project subpath on isolated port 4175, with fresh browser contexts and external requests intercepted. Run after build and `check:site`; do not point these tests at a deployed site or enable reuse of an existing server. The test-tree type check includes the Playwright configuration and browser tests.
+- The browser gate includes axe accessibility scans in both themes/locales and keyboard scenarios. Keep hidden back-to-top controls disabled, reveal the keyboard-only load-more control on focus, preserve text contrast for read items, and retain settings Escape/focus-return behavior and announced selection states. Accessibility reports needing manual review are saved with Playwright artifacts; passing automation is not a conformance certification.
 - Page components used by SSR accept `initialData` / `initialIndex` props and fall back to the injected `window.__*` global on the client. Hooks are called unconditionally from the component body, above any early return.
 - New SEO or route logic belongs in `src/lib/seo.ts` (pure, coverage-gated), with `prerender.ts` only injecting the returned strings. `SITE_ORIGIN` is the single source of truth for absolute URLs.
 - Adding a timeline needs no code change. Adding a Serbian translation needs a `data/timelines/pairs.json` entry plus `npm run gen:seo`.
