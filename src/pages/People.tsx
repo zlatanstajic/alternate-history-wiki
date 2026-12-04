@@ -61,7 +61,7 @@ export function People({ initialPeople }: { initialPeople?: PersonEntry[] } = {}
     initialPeople || (typeof window !== 'undefined' ? window.__PEOPLE__ : undefined) || []
   );
   const [query, setQuery] = useState('');
-  const searchDebounce = useRef<ReturnType<typeof setTimeout>>();
+  const searchDebounce = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   // Load data + restore state from URL/localStorage on mount, wire popstate.
   useEffect(() => {

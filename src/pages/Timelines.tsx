@@ -137,7 +137,7 @@ export function Timelines({ initialIndex }: { initialIndex?: SearchEntry[] } = {
   const [tagFilter, setTagFilter] = useState<TagFilter>('all');
   const [subFilter, setSubFilter] = useState<SubFilter>('all');
   const [mounted, setMounted] = useState(false);
-  const searchDebounce = useRef<ReturnType<typeof setTimeout>>();
+  const searchDebounce = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   // Load data + restore state from URL/localStorage on mount, wire popstate.
   useEffect(() => {

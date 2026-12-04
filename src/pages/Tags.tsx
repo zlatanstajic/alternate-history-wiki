@@ -52,7 +52,7 @@ export function Tags({ initialTags }: { initialTags?: TagEntry[] } = {}) {
     initialTags || (typeof window !== 'undefined' ? window.__TAGS__ : undefined) || []
   );
   const [query, setQuery] = useState('');
-  const searchDebounce = useRef<ReturnType<typeof setTimeout>>();
+  const searchDebounce = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => {
     setTags(initialTags || window.__TAGS__ || []);
