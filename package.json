@@ -3,6 +3,10 @@
   "version": "1.0.0",
   "type": "module",
   "description": "Static site for browsing alternate-history timelines",
+  "license": "MIT",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build && npx tsx scripts/prerender.ts",
