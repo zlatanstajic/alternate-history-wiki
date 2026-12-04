@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Michael_Schumacher%2C_September_2005.jpg/330px-Michael_Schumacher%2C_September_2005.jpg",
   "imageAlt": "Michael Schumacher",
   "sourceLang": "en",
-  "fetchedAt": "2026-08-03T11:18:08.373Z"
+  "fetchedAt": "2026-08-03T11:18:08.373Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Original: Aécio Neves – Wellington Pedro/Imprensa MG / Derivative work: F1fans , FMSky",
+    "credit": "Aécio Neves – Wellington Pedro/Imprensa MG",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Michael_Schumacher,_September_2005.jpg"
+  }
 }

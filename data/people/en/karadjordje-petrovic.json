@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Kara%C4%91or%C4%91e_Petrovi%C4%87%2C_by_Vladimir_Borovikovsky%2C_1816.jpg/330px-Kara%C4%91or%C4%91e_Petrovi%C4%87%2C_by_Vladimir_Borovikovsky%2C_1816.jpg",
   "imageAlt": "Karađorđe",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:14:22.902Z"
+  "fetchedAt": "2026-07-16T20:14:22.902Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Vladimir Borovikovsky",
+    "credit": "Unknown source Unknown source",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Kara%C4%91or%C4%91e_Petrovi%C4%87,_by_Vladimir_Borovikovsky,_1816.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kara%C4%91or%C4%91e_Petrovi%C4%87,_by_Vladimir_Borovikovsky,_1816.jpg"
+  }
 }

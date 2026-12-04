@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Ayrton_Senna_Pesawat_RC_Cropped.jpg",
   "imageAlt": "Ayrton Senna",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-31T09:28:54.853Z"
+  "fetchedAt": "2026-07-31T09:28:54.853Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "File:Ayrton Senna 2.jpg : Instituto Ayrton Senna derivative work: F1fans",
+    "credit": "This file was derived from: Ayrton Senna 2.jpg :",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ayrton_Senna_Pesawat_RC_Cropped.jpg"
+  }
 }

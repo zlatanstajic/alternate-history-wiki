@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Franjo_Tudjman_1995.jpg/330px-Franjo_Tudjman_1995.jpg",
   "imageAlt": "Franjo Tuđman",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-16T20:15:40.330Z"
+  "fetchedAt": "2026-07-16T20:15:40.330Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Mark Reinstein",
+    "credit": "https://www.tportal.hr/vijesti/clanak/prije-20-godina-umro-je-franjo-tudman-ovako-se-danas-obiljezava-obljetnica-20191210",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Franjo_Tudjman_1995.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Franjo_Tudjman_1995.jpg"
+  }
 }

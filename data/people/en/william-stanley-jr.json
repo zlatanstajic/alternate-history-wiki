@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/96/William-Stanley_jr.jpg",
   "imageAlt": "William Stanley Jr.",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:14:56.212Z"
+  "fetchedAt": "2026-07-16T20:14:56.212Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Unknown author Unknown author",
+    "credit": "http://edisontechcenter.org/WilliamStanley.html",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:William-Stanley_jr.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:William-Stanley_jr.jpg"
+  }
 }

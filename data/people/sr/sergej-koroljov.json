@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/04/Sergey_Korolyov_140-190_for_collage.jpg",
   "imageAlt": "Sergej Koroljov",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-16T20:16:32.670Z"
+  "fetchedAt": "2026-07-16T20:16:32.670Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "derivative work: Papa November ( talk ) Sergey_Korolyov.jpg : Anonymous",
+    "credit": "Sergey_Korolyov.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Sergey_Korolyov_140-190_for_collage.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sergey_Korolyov_140-190_for_collage.jpg"
+  }
 }

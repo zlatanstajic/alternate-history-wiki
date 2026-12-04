@@ -10,7 +10,7 @@ indent_style = space
 indent_size = 4
 trim_trailing_whitespace = true
 
-[*.{sh,js,css,html,xml,json,yml,yaml,md}]
+[*.{sh,js,ts,tsx,css,html,xml,json,yml,yaml,md}]
 indent_size = 2
 
 [*.md]

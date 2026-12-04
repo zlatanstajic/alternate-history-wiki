@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Giuseppe_Mazzini.jpg/330px-Giuseppe_Mazzini.jpg",
   "imageAlt": "Đuzepe Macini",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-21T08:07:32.330Z"
+  "fetchedAt": "2026-07-21T08:07:32.330Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Unknown author Unknown author",
+    "credit": "PD image hosted on Life.com: http://www.life.com/image/50691446",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Giuseppe_Mazzini.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Giuseppe_Mazzini.jpg"
+  }
 }

@@ -6,5 +6,9 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Milan_Ku%C4%8Dan_EP_%28cropped%29.jpg/330px-Milan_Ku%C4%8Dan_EP_%28cropped%29.jpg",
   "imageAlt": "Milan Kučan",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-16T20:16:11.554Z"
+  "fetchedAt": "2026-07-16T20:16:11.554Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": null
 }

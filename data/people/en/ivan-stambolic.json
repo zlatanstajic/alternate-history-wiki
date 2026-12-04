@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Ivan_Stamboli%C4%87_%28cropped%29.jpg/330px-Ivan_Stamboli%C4%87_%28cropped%29.jpg",
   "imageAlt": "Ivan Stambolić",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:14:19.803Z"
+  "fetchedAt": "2026-07-16T20:14:19.803Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Stevan Kragujević",
+    "credit": "Transferred from sr.wikipedia to Commons.",
+    "license": "CC BY-SA 3.0 rs",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/rs/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ivan_Stamboli%C4%87_(1986).jpg"
+  }
 }

@@ -13,14 +13,17 @@
  * SR flow: tries sr.wikipedia.org first; on a miss, falls back to the paired EN
  * person's article on en.wikipedia.org (reverse personPairs lookup) and marks
  * `sourceLang: 'en'`.
+ * Use --refresh-attribution to backfill existing files without changing prose.
  */
 
 import { loadTimelines, buildPeopleIndex } from '../src/lib/loadTimelines';
 import { personPairs } from '../src/lib/seo';
 import { cyrillicToLatin, collapseRedundantParenthetical } from '../src/lib/serbianLatin';
 import type { PersonBio } from '../src/lib/peopleBios';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { BIO_LICENSE, BIO_LICENSE_URL, imageAttribution, portraitSource } from '../src/lib/wikimedia';
+import type { ImageAttribution, WikiImageInfo } from '../src/lib/wikimedia';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { join } from 'node:path';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -37,6 +40,64 @@ const overrides: Overrides = existsSync(overridesPath)
   : {};
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+const portraitCredits = new Map<string, ImageAttribution | null>();
+
+/** Resolve file-specific terms, caching shared portraits across both locales. */
+export async function fetchPortraitCredit(imageUrl: string | null): Promise<ImageAttribution | null> {
+  if (!imageUrl) return null;
+  const source = portraitSource(imageUrl);
+  if (!source) return null;
+  const key = `${source.api}:${source.title}`;
+  if (portraitCredits.has(key)) return portraitCredits.get(key)!;
+  const url = new URL(source.api);
+  url.search = new URLSearchParams({
+    action: 'query', format: 'json', prop: 'imageinfo',
+    iiprop: 'extmetadata|url', titles: source.title,
+  }).toString();
+  const res = await fetch(url, {
+    headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(30_000),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status} fetching portrait credit`);
+  const body = await res.json() as {
+    error?: { info?: string };
+    query?: { pages?: Record<string, { imageinfo?: WikiImageInfo[] }> };
+  };
+  if (body.error || !body.query?.pages) throw new Error(body.error?.info ?? 'Malformed image metadata response');
+  const page = Object.values(body.query.pages)[0];
+  const credit = imageAttribution(page?.imageinfo?.[0]);
+  portraitCredits.set(key, credit);
+  await sleep(DELAY_MS);
+  return credit;
+}
+
+async function refreshAttribution(): Promise<void> {
+  let changed = 0;
+  let withheld = 0;
+  for (const lang of ['en', 'sr'] as const) {
+    const dir = join(DATA_DIR, lang);
+    for (const file of readdirSync(dir).filter((name) => name.endsWith('.json')).sort()) {
+      const path = join(dir, file);
+      const current = readFileSync(path, 'utf8');
+      const bio = JSON.parse(current) as PersonBio;
+      bio.bioLicense = BIO_LICENSE;
+      bio.bioLicenseUrl = BIO_LICENSE_URL;
+      bio.bioModified = lang === 'sr';
+      bio.imageAttribution = await fetchPortraitCredit(bio.imageUrl);
+      if (bio.imageUrl && !bio.imageAttribution) {
+        withheld++;
+        console.log(`    ~ ${lang}/${file}: portrait withheld (reuse terms not established)`);
+      }
+      const next = JSON.stringify(bio, null, 2) + '\n';
+      if (next !== current) {
+        writeFileSync(path, next);
+        changed++;
+      }
+    }
+    console.log(`${lang.toUpperCase()}: attribution refreshed`);
+  }
+  console.log(`Attribution: ${changed} files updated; ${withheld} portraits withheld.`);
+}
 
 interface WikiSummary {
   type?: string;
@@ -67,6 +128,10 @@ async function fetchSummary(wikiLang: 'en' | 'sr', title: string): Promise<WikiS
 const srToEn = new Map(Object.entries(personPairs).map(([enSlug, srSlug]) => [srSlug, enSlug]));
 
 async function main() {
+  if (process.argv.includes('--refresh-attribution')) {
+    await refreshAttribution();
+    return;
+  }
   let fetched = 0;
   let skippedExisting = 0;
   let skippedOverride = 0;
@@ -145,7 +210,14 @@ async function main() {
           imageAlt: imageAlt ? toLatin(imageAlt) : null,
           sourceLang,
           fetchedAt: new Date().toISOString(),
+          bioLicense: BIO_LICENSE,
+          bioLicenseUrl: BIO_LICENSE_URL,
+          bioModified: lang === 'sr',
+          imageAttribution: await fetchPortraitCredit(summary.thumbnail?.source ?? null),
         };
+        if (bio.imageUrl && !bio.imageAttribution) {
+          console.log(`    ~ ${person.slug}: portrait withheld (reuse terms not established)`);
+        }
         writeFileSync(outFile, JSON.stringify(bio, null, 2) + '\n');
         console.log(`    + ${person.slug} (${sourceLang}.wikipedia: ${summary.title})`);
         fetched++;
@@ -162,7 +234,9 @@ async function main() {
   if (failed.length) console.log(`Failed: ${failed.join(', ')}`);
 }
 
-main().catch((e) => {
-  console.error(e);
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });
+}

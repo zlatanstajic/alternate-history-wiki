@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Dragi%C5%A1a_Cvetkovi%C4%87_%281%29.jpg",
   "imageAlt": "Dragiša Cvetković",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-17T08:37:24.567Z"
+  "fetchedAt": "2026-07-17T08:37:24.567Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Unknown author Unknown author",
+    "credit": "This image is available from the Digital Library of Slovenia under the reference number A7KY2MUL This tag does not indicate the copyright status of the attached work. A normal copyright tag is still required. See Commons:Licensing for more information.",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Dragi%C5%A1a_Cvetkovi%C4%87_(1).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dragi%C5%A1a_Cvetkovi%C4%87_(1).jpg"
+  }
 }

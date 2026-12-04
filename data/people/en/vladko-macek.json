@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Vladko_Ma%C4%8Dek.jpg/330px-Vladko_Ma%C4%8Dek.jpg",
   "imageAlt": "Vladko Maček",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-17T08:37:18.703Z"
+  "fetchedAt": "2026-07-17T08:37:18.703Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Unknown author Unknown author",
+    "credit": "https://digitalna.nb.rs/wb/NBS/novine/vreme/1939/08/27#page/0/mode/1up",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Vladko_Ma%C4%8Dek.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vladko_Ma%C4%8Dek.jpg"
+  }
 }

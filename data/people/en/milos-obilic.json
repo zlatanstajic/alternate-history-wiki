@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Milo%C5%A1_Obili%C4%87%2C_by_Aleksandar_Dobri%C4%87%2C_1861.jpg/330px-Milo%C5%A1_Obili%C4%87%2C_by_Aleksandar_Dobri%C4%87%2C_1861.jpg",
   "imageAlt": "Miloš Obilić",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:14:31.663Z"
+  "fetchedAt": "2026-07-16T20:14:31.663Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Aleksandar Dobrić (Alexander Dobrich)",
+    "credit": "Belgrade National Museum",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Milo%C5%A1_Obili%C4%87,_by_Aleksandar_Dobri%C4%87,_1861.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Milo%C5%A1_Obili%C4%87,_by_Aleksandar_Dobri%C4%87,_1861.jpg"
+  }
 }

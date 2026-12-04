@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Gilbert_du_Motier_Marquis_de_Lafayette.PNG/330px-Gilbert_du_Motier_Marquis_de_Lafayette.PNG",
   "imageAlt": "Marquis de Lafayette",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:14:27.865Z"
+  "fetchedAt": "2026-07-16T20:14:27.865Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Joseph-Désiré Court",
+    "credit": "https://histoire-image.org/de/etudes/general-fayette",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Gilbert_du_Motier_Marquis_de_Lafayette.PNG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gilbert_du_Motier_Marquis_de_Lafayette.PNG"
+  }
 }

@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Aleksey_Leonov_ASTP_-_cropped.jpg/330px-Aleksey_Leonov_ASTP_-_cropped.jpg",
   "imageAlt": "Aleksej Leonov",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-16T20:15:03.506Z"
+  "fetchedAt": "2026-07-16T20:15:03.506Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "NASA",
+    "credit": "http://spaceflight.nasa.gov/gallery/images/apollo-soyuz/apollo-soyuz/html/s74-20824.html",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Aleksey_Leonov_ASTP_-_cropped.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aleksey_Leonov_ASTP_-_cropped.jpg"
+  }
 }

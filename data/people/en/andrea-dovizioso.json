@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Andrea_Dovizioso_talks_to_media.jpg/330px-Andrea_Dovizioso_talks_to_media.jpg",
   "imageAlt": "Andrea Dovizioso",
   "sourceLang": "en",
-  "fetchedAt": "2026-08-03T11:17:56.167Z"
+  "fetchedAt": "2026-08-03T11:17:56.167Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Simon Patterson",
+    "credit": "Own work",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Andrea_Dovizioso_talks_to_media.jpg"
+  }
 }

@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/RIAN_archive_52076_Leonid_Kravchuk%2C_Stanislav_Shushkevich_and_Boris_Yeltsin_%28cropped%291.jpg/330px-RIAN_archive_52076_Leonid_Kravchuk%2C_Stanislav_Shushkevich_and_Boris_Yeltsin_%28cropped%291.jpg",
   "imageAlt": "Stanislav Šuškevič",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-21T08:08:43.421Z"
+  "fetchedAt": "2026-07-21T08:08:43.421Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Yuriy Ivanov / Юрий Иванов",
+    "credit": "RIA Novosti archive, image #52076 / Yuriy Ivanov / CC-BY-SA 3.0",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:RIAN_archive_52076_Leonid_Kravchuk,_Stanislav_Shushkevich_and_Boris_Yeltsin_(cropped)1.jpg"
+  }
 }

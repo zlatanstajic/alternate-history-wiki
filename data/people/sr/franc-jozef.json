@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Emperor_Francis_Joseph.jpg/330px-Emperor_Francis_Joseph.jpg",
   "imageAlt": "Franc Jozef",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-16T20:15:39.652Z"
+  "fetchedAt": "2026-07-16T20:15:39.652Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Bain News Service, publisher",
+    "credit": "Library of Congress Catalog: https://lccn.loc.gov/2014684706 Image download: https://cdn.loc.gov/service/pnp/ggbain/04700/04712v.jpg Original url: https://www.loc.gov/pictures/item/2014684706/",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Emperor_Francis_Joseph.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Emperor_Francis_Joseph.jpg"
+  }
 }

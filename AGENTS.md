@@ -1,6 +1,6 @@
 # Alternate History Wiki Project Rules
 
-Guidance for any coding agent working in this repository. This file is canonical: change it first, then mirror the rule text into [`CLAUDE.md`](CLAUDE.md), which is the condensed copy Claude Code loads.
+Guidance for any coding agent working in this repository. This file is the single source of shared project rules. [`CLAUDE.md`](CLAUDE.md) imports it and contains only Claude Code-specific guidance; change general rules here without duplicating them there.
 
 ## Overview
 
@@ -17,7 +17,10 @@ npm run build            # tsc → vite build → scripts/prerender.ts
 npm run preview          # serve the built dist/, :4173
 npm test                 # Vitest, once
 npm run test:coverage    # Vitest + v8 coverage; exits non-zero below 90% lines
+npm run test:e2e         # Chromium smoke tests; install browser and build first
+npm run test:a11y        # production accessibility scans and keyboard scenarios only
 npm run check            # run the parser against every committed timeline file
+npm run check:site       # validate generated links, assets, metadata and sitemap after build
 npm run gen:seo          # regenerate the EN↔SR pair maps in src/lib/seo.ts
 npm run gen:seo:check    # drift guard for those maps (no writes)
 npm run fetch:bios       # MANUAL, network: pull Wikipedia bios into data/people/
@@ -80,6 +83,7 @@ Laravel Boost does not apply here — this is a Node project with no `composer.j
 ## SSR/hydration parity rules that look like bugs
 
 - **`Tag` reads `window.__TAG__` during render**, not in an effect, so hydration of the pre-rendered page matches the server markup instead of flashing not-found. It also calls `useInfiniteScroll` *before* its not-found early return, so hook order stays stable across both branches. Both look wrong at a glance; leave them.
+- The Timelines, People, and Tags indexes seed their initial state from prerender props or the injected `window.__INDEX__`, `window.__PEOPLE__`, and `window.__TAGS__` data. Deferring that data to an effect makes the first client render empty and breaks hydration. Stored filters still restore only after mount.
 - **Windowing is always on.** `visibleCount` starts at the 24-item batch on the server *and* on the first client render — identical initial counts on both sides are what keeps hydration clean. Items past the first batch are reachable without JavaScript via a `<noscript>` remainder list and via a `.visually-hidden` focusable "load more" button.
 - **The theme-init inline script is duplicated byte-identically** in [`index.html`](index.html) and in the shell template inside [`scripts/prerender.ts`](scripts/prerender.ts). Both carry a comment saying so. It must run before first paint to avoid a flash, which is why it cannot be imported. Edit both copies together.
 - **`localStorage` is read only on mount or in effects, never during render or in prerender.** `lang` is write-through only: it is stored for export but never read back at render time, because language stays path-derived in `LangContext`. English is the SSR default, so Serbian users get a brief English flash on first paint — an accepted tradeoff, not a bug to chase.
@@ -110,11 +114,13 @@ Laravel Boost does not apply here — this is a Node project with no `composer.j
 - Vite is configured with `base: './'`, so the site works unchanged under the GitHub Pages project subpath. There are no root-absolute (`/`-rooted) links anywhere; adding one breaks the deployed site while looking fine in `npm run dev`.
 - `prerender.ts` computes asset depth per page: root → `./assets`, `/timelines/` → `../assets`, `/timelines/<slug>/` → `../../assets`, and a nested sub-category page like `/tags/sports/formula-1/` → `../../../assets`. A new route depth needs its offset threaded through, not guessed.
 - `vite build` runs with `emptyOutDir: false`, so a local `dist/` retains files from deleted or renamed content. CI's fresh checkout is the authoritative build; do not read route counts off a stale local `dist/`.
+- `npm run check:site` validates the emitted files offline after build and blocks CI artifact upload on broken links, assets, localized metadata, or sitemap drift. Stale HTML in local `dist/` fails the check. The 404 fallback deliberately has the home canonical, is `noindex`, and is excluded from the sitemap.
 - `npm run dev` is a client-routed SPA; `npm run build` emits static HTML with no client router, plus a `404.html` catch-all for deep links. Behavior can legitimately differ between the two.
 
 ## People bios are committed data, fetched manually
 
 - `npm run build` reads only committed JSON under `data/people/<lang>/<person-slug>.json` and makes no network calls. `npm run fetch:bios` is the manual, idempotent fetcher (existing files are skipped).
+- `npm run fetch:bios -- --refresh-attribution` regenerates existing files' attribution without changing prose or `fetchedAt`. Biography text retains CC BY-SA 4.0; Serbian transliteration is marked as a modification. Portraits require valid creator, source, and license credits; the loader withholds uncredited images from page data and JSON-LD. See `THIRD_PARTY.md`; never assign a biography's text license to its portrait.
 - `loadPeopleBios` validates defensively and **never throws**: a malformed file warns and is skipped. `slug` must equal the filename stem so a drifted file cannot silently mis-attach to the wrong person, and `wikipediaUrl` / `imageUrl` must be `https://`. A person with no bio file degrades gracefully — the page renders without the bio block and without JSON-LD `image`/`sameAs`.
 - Portraits are hotlinked Wikimedia thumbnail URLs; no image binaries are committed, and a rotted URL renders as alt text. SR extracts arrive from sr.wikipedia in Cyrillic and are transliterated to Serbian Latin at fetch time via `cyrillicToLatin`, then passed through `collapseRedundantParenthetical` so an EN-fallback bio does not emit a duplicate gloss like `Lunjevica (Lunjevica)`. Review new fetches for wrong-subject matches (same-name articles) and fix them through `data/people/overrides.json`, where `null` skips a figure.
 - **Known dev-only gap:** the `vite.config.ts` virtual module attaches only `data/people/en` bios, so under `npm run dev` Serbian person pages show no bio. Prerender attaches per-locale bios correctly, so the built output is right. This is an accepted dev-parity gap; do not "fix" it by making the virtual module locale-aware unless the dev experience is the actual goal.
@@ -123,6 +129,8 @@ Laravel Boost does not apply here — this is a Node project with no `composer.j
 
 - Read a file before editing it, and grep for callers before changing a signature.
 - Test files live in a top-level [`tests/`](tests) tree that mirrors `src/`, never beside the source. Lib and date tests opt into Node with `// @vitest-environment node`; page and component tests render under `LangProvider`.
+- Browser smoke tests live in `tests/e2e/*.spec.ts`, separately from Vitest's `*.test.ts(x)` files. `playwright.config.ts` serves built `dist/` under the project subpath on isolated port 4175, with fresh browser contexts and external requests intercepted. Run after build and `check:site`; do not point these tests at a deployed site or enable reuse of an existing server. The test-tree type check includes the Playwright configuration and browser tests.
+- The browser gate includes axe accessibility scans in both themes/locales and keyboard scenarios. Keep hidden back-to-top controls disabled, reveal the keyboard-only load-more control on focus, preserve text contrast for read items, and retain settings Escape/focus-return behavior and announced selection states. Accessibility reports needing manual review are saved with Playwright artifacts; passing automation is not a conformance certification.
 - Page components used by SSR accept `initialData` / `initialIndex` props and fall back to the injected `window.__*` global on the client. Hooks are called unconditionally from the component body, above any early return.
 - New SEO or route logic belongs in `src/lib/seo.ts` (pure, coverage-gated), with `prerender.ts` only injecting the returned strings. `SITE_ORIGIN` is the single source of truth for absolute URLs.
 - Adding a timeline needs no code change. Adding a Serbian translation needs a `data/timelines/pairs.json` entry plus `npm run gen:seo`.

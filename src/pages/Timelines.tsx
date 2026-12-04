@@ -127,7 +127,10 @@ function saveStored(s: FilterState) {
 
 export function Timelines({ initialIndex }: { initialIndex?: SearchEntry[] } = {}) {
   const { t, lang } = useLang();
-  const [index, setIndex] = useState<SearchEntry[]>(initialIndex || []);
+  // Use the injected data on the first client render to match prerendered HTML.
+  const [index, setIndex] = useState<SearchEntry[]>(() =>
+    initialIndex || (typeof window !== 'undefined' ? window.__INDEX__ : undefined) || []
+  );
   const [query, setQuery] = useState('');
   const [readFilter, setReadFilter] = useState<ReadFilter>('all');
   const [dateFilter, setDateFilter] = useState<DateFilter>('all');

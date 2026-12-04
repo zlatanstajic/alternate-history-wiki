@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Kim_Il-sung_in_1950.jpg/330px-Kim_Il-sung_in_1950.jpg",
   "imageAlt": "Kim Il Sung",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:14:23.778Z"
+  "fetchedAt": "2026-07-16T20:14:23.778Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Unknown author Unknown author",
+    "credit": "one or more third parties have made copyright claims against Wikimedia Commons in relation to the work from which this is sourced or a purely mechanical reproduction thereof . This may be due to recognition of the \" sweat of the brow \" doctrine, allowing works to be eligible for protection through skill and labour, and not purely by originality as is the case in the United States (where this website is hosted). These claims may or may not be valid in all jurisdictions. As such, use of this image in the jurisdiction of the claimant or other countries may be regarded as copyright infringement . Please see Commons:When to use the PD-Art tag for more information.",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Kim_Il-sung_in_1950.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kim_Il-sung_in_1950.jpg"
+  }
 }

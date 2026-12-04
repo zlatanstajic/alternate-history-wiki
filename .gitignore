@@ -2,4 +2,6 @@ dist/
 node_modules/
 .vscode/
 coverage/
+test-results/
+playwright-report/
 brag-*

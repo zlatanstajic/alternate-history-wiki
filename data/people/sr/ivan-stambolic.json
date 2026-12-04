@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Stevan_Kragujevic%2C_Ivan_Stambolic%2C_maj_1986.JPG/330px-Stevan_Kragujevic%2C_Ivan_Stambolic%2C_maj_1986.JPG",
   "imageAlt": "Ivan Stambolić",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-16T20:15:48.356Z"
+  "fetchedAt": "2026-07-16T20:15:48.356Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Stevan Kragujević",
+    "credit": "Transferred from sr.wikipedia to Commons.",
+    "license": "CC BY-SA 3.0 rs",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/rs/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stevan_Kragujevic,_Ivan_Stambolic,_maj_1986.JPG"
+  }
 }

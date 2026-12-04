@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Vuk_Dra%C5%A1kovi%C4%87_%28cropped%29.jpg/330px-Vuk_Dra%C5%A1kovi%C4%87_%28cropped%29.jpg",
   "imageAlt": "Vuk Drašković",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-16T20:16:55.855Z"
+  "fetchedAt": "2026-07-16T20:16:55.855Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "IAEA Imagebank",
+    "credit": "Mohamed ElBaradei & Vuk Drasovic (01911327)",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vuk_Dra%C5%A1kovi%C4%87_(cropped).jpg"
+  }
 }

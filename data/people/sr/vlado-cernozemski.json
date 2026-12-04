@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Cernozemski_ustaska_uniforma.jpg/330px-Cernozemski_ustaska_uniforma.jpg",
   "imageAlt": "Vlado Černozemski",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-17T08:37:32.103Z"
+  "fetchedAt": "2026-07-17T08:37:32.103Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Unknown author Unknown author",
+    "credit": "Private collection institution QS:P195,somevalue,P3831,Q768717",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Cernozemski_ustaska_uniforma.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cernozemski_ustaska_uniforma.jpg"
+  }
 }

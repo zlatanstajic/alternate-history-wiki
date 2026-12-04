@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Despedida_Jorge_Lorenzo_2019_%28cropped%29.jpg/330px-Despedida_Jorge_Lorenzo_2019_%28cropped%29.jpg",
   "imageAlt": "Jorge Lorenzo",
   "sourceLang": "en",
-  "fetchedAt": "2026-08-03T11:18:03.390Z"
+  "fetchedAt": "2026-08-03T11:18:03.390Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Box Repsol",
+    "credit": "https://www.flickr.com/photos/box_repsol/49065601421/",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Despedida_Jorge_Lorenzo_2019_(cropped).jpg"
+  }
 }

@@ -6,5 +6,9 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/8f/Dragoljub_Ojdani%C4%87.jpg",
   "imageAlt": "Dragoljub Ojdanić",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:14:09.344Z"
+  "fetchedAt": "2026-07-16T20:14:09.344Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": null
 }

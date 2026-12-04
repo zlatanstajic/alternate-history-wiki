@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Gilbert_du_Motier_Marquis_de_Lafayette.jpg/330px-Gilbert_du_Motier_Marquis_de_Lafayette.jpg",
   "imageAlt": "Markiz de Lafajet",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-16T20:16:09.472Z"
+  "fetchedAt": "2026-07-16T20:16:09.472Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Joseph-Désiré Court",
+    "credit": "Réunion des musées nationaux",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Gilbert_du_Motier_Marquis_de_Lafayette.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gilbert_du_Motier_Marquis_de_Lafayette.jpg"
+  }
 }

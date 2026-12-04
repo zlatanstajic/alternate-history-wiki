@@ -6,5 +6,9 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/63/Oleg_Grigoryevich_Makarov.jpg",
   "imageAlt": "Oleg Makarov (cosmonaut)",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:24:02.809Z"
+  "fetchedAt": "2026-07-16T20:24:02.809Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": null
 }

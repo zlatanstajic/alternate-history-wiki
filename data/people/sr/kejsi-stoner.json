@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Casey_Stoner_-_2011_MotoGP_World_Champion.jpg/330px-Casey_Stoner_-_2011_MotoGP_World_Champion.jpg",
   "imageAlt": "Casey Stoner",
   "sourceLang": "en",
-  "fetchedAt": "2026-08-03T11:18:32.669Z"
+  "fetchedAt": "2026-08-03T11:18:32.669Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "And_I_was_there!.jpg : Andrew Napier derivative work: F1fans ( talk )",
+    "credit": "And_I_was_there!.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Casey_Stoner_-_2011_MotoGP_World_Champion.jpg"
+  }
 }

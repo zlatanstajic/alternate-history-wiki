@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/George_Westinghouse.jpg/330px-George_Westinghouse.jpg",
   "imageAlt": "Džordž Vestinghaus",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-16T20:15:35.881Z"
+  "fetchedAt": "2026-07-16T20:15:35.881Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Joseph G. Gessford",
+    "credit": "Library of Congress Prints and Photographs Division [1] , call number \"BIOG FILE - Westinghouse, George, 1846-1914 <item> [P&P]\"",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:George_Westinghouse.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:George_Westinghouse.jpg"
+  }
 }

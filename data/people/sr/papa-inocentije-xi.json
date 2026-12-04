@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Jacob_Ferdinand_Voet_Portrait_of_Innocenzo_XI_Odescalchi.jpeg/330px-Jacob_Ferdinand_Voet_Portrait_of_Innocenzo_XI_Odescalchi.jpeg",
   "imageAlt": "Pope Innocent XI",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:08:26.527Z"
+  "fetchedAt": "2026-07-21T08:08:26.527Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Jacob Ferdinand Voet",
+    "credit": "www.ponteonline.com",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Jacob_Ferdinand_Voet_Portrait_of_Innocenzo_XI_Odescalchi.jpeg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jacob_Ferdinand_Voet_Portrait_of_Innocenzo_XI_Odescalchi.jpeg"
+  }
 }

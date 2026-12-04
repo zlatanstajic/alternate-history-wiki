@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Leonid_Kravchuk_%281%29.jpg",
   "imageAlt": "Leonid Kravchuk",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:06:58.066Z"
+  "fetchedAt": "2026-07-21T08:06:58.066Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Yuriy Ivanov / Юрий Иванов",
+    "credit": "RIA Novosti archive, image #52076 / Yuriy Ivanov / CC-BY-SA 3.0",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leonid_Kravchuk_(1).jpg"
+  }
 }

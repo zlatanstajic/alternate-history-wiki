@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Yuri_Andropov.jpg/330px-Yuri_Andropov.jpg",
   "imageAlt": "Jurij Andropov",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-16T20:15:52.900Z"
+  "fetchedAt": "2026-07-16T20:15:52.900Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "TASS",
+    "credit": "Original publications (USSR) : Pravda , № 317 (23478), on 13 November 1982 Trud on 13 November 1982 Selskaya Zhizn on 17 June 1983 Literaturnaya Gazeta on 17 June 1983 Soviet Life on August 1983 (see full magazine (pg 3) Izvestiya on 11 February 1984 Pravda , № 42 (23933), on 11 February 1984 Goskatalog photo It also used in USSR as official portrait at various events. Original publications (USA) : Picture issued by AP Wirephoto on 10 November 1982 ; w:Star Tribune on 10 November 1982 [1] w:The Californian on 12 November 1982 [2] w:The Huntsville Times on 12 November 1982 [3] w:Star Tribune on 21 November 1982 [4] w:Star Tribune on 8 May 1983 [5] Soviet Life on August 1983 (see full magazine (pg 3) w:The Palm Beach Post on 22 December 1973 [6] w:The Sentinel on 10 February 1984 [7] Zavtra.ru : Физики или Лирики? Кто правил Россией в 20 веке? ( immediate source )",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Yuri_Andropov.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yuri_Andropov.jpg"
+  }
 }

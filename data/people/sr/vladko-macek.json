@@ -6,5 +6,9 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/sr/thumb/3/31/Ma%C4%8Dek_vlatko.jpg/330px-Ma%C4%8Dek_vlatko.jpg",
   "imageAlt": "Vlatko Maček",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-17T08:37:29.658Z"
+  "fetchedAt": "2026-07-17T08:37:29.658Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": null
 }

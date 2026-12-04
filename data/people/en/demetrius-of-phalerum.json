@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Bust_of_Demetrius_Phalereus_at_Kunsthistorisches_Museum.jpg/330px-Bust_of_Demetrius_Phalereus_at_Kunsthistorisches_Museum.jpg",
   "imageAlt": "Demetrius of Phalerum",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:06:42.031Z"
+  "fetchedAt": "2026-07-21T08:06:42.031Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Yair Haklai",
+    "credit": "Own work",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bust_of_Demetrius_Phalereus_at_Kunsthistorisches_Museum.jpg"
+  }
 }

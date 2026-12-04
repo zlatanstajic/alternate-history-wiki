@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Mussolini_mezzobusto.jpg/330px-Mussolini_mezzobusto.jpg",
   "imageAlt": "Benito Mussolini",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-17T08:37:12.614Z"
+  "fetchedAt": "2026-07-17T08:37:12.614Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Creator not listed in file metadata",
+    "credit": "",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Mussolini_mezzobusto.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mussolini_mezzobusto.jpg"
+  }
 }

@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Gavrilo_Princip%2C_outside_court.jpg/330px-Gavrilo_Princip%2C_outside_court.jpg",
   "imageAlt": "Gavrilo Princip",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-16T20:15:42.064Z"
+  "fetchedAt": "2026-07-16T20:15:42.064Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Unknown photographer",
+    "credit": "Blue eyes of Gavrilo Princip for the independance of Poland. Was it worth? . Archived from the original on 2016-01-23 . Retrieved on 2016-01-23 .",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Gavrilo_Princip,_outside_court.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gavrilo_Princip,_outside_court.jpg"
+  }
 }

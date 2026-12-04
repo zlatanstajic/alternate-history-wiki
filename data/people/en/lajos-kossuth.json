@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Portrait_of_Lajos_Kossuth%2C_1852.jpg/330px-Portrait_of_Lajos_Kossuth%2C_1852.jpg",
   "imageAlt": "Lajos Kossuth",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:06:57.406Z"
+  "fetchedAt": "2026-07-21T08:06:57.406Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Southworth & Hawes",
+    "credit": "Unknown source Unknown source",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_Lajos_Kossuth,_1852.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_Lajos_Kossuth,_1852.jpg"
+  }
 }

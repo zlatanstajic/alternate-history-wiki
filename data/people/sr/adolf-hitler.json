@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Hitler_portrait_crop_%28colorized%29.jpg/330px-Hitler_portrait_crop_%28colorized%29.jpg",
   "imageAlt": "Adolf Hitler",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-17T08:37:20.311Z"
+  "fetchedAt": "2026-07-17T08:37:20.311Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Unknown author Unknown author",
+    "credit": "Bundesarchiv, Bild 183-H1216-0500-002 / CC-BY-SA",
+    "license": "CC BY-SA 3.0 de",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hitler_portrait_crop_(colorized).jpg"
+  }
 }

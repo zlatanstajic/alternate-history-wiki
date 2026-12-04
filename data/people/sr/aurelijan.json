@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Radiate_of_Aurelian_%28YORYM_2001_9658%29_obverse.jpg/330px-Radiate_of_Aurelian_%28YORYM_2001_9658%29_obverse.jpg",
   "imageAlt": "Aurelijan",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-21T08:07:26.389Z"
+  "fetchedAt": "2026-07-21T08:07:26.389Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Photographed by: York Museums Trust Staff",
+    "credit": "This file has been provided by York Museums Trust as part of a GLAMwiki partnership. This tag does not indicate the copyright status of the attached work. A normal copyright tag is still required. See Commons:Licensing .",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Radiate_of_Aurelian_(YORYM_2001_9658)_obverse.jpg"
+  }
 }

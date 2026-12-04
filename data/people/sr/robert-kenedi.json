@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Robert_F._Kennedy.jpg/330px-Robert_F._Kennedy.jpg",
   "imageAlt": "Robert F. Kennedy",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:16:31.404Z"
+  "fetchedAt": "2026-07-16T20:16:31.404Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Harry Warnecke",
+    "credit": "https://www.newspapers.com/image/406599840/?match=1&terms=%22harry%20warnecke%22%20%22robert%20kennedy%22 , https://www.nydailynews.com/wp-content/uploads/migration/2023/06/04/4UFULHIMDJECLCA63CT42II7UY.jpg , https://www.nydailynews.com/2022/11/20/remembering-the-life-and-career-of-robert-f-kennedy/",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Robert_F._Kennedy.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Robert_F._Kennedy.jpg"
+  }
 }

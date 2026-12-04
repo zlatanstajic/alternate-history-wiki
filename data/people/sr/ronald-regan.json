@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Official_Portrait_of_President_Reagan_1981.jpg/330px-Official_Portrait_of_President_Reagan_1981.jpg",
   "imageAlt": "Ronald Regan",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-16T20:16:32.082Z"
+  "fetchedAt": "2026-07-16T20:16:32.082Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Michael Evans",
+    "credit": "https://www.dodmedia.osd.mil/DVIC_View/Still_Details.cfm?SDAN=DASC9003096&JPGPath=/Assets/Still/1990/Army/DA-SC-90-03096.JPG [ dead link ]",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Official_Portrait_of_President_Reagan_1981.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Official_Portrait_of_President_Reagan_1981.jpg"
+  }
 }

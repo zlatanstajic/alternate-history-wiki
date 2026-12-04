@@ -6,5 +6,9 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/48/Arkan_1995.jpg",
   "imageAlt": "Arkan",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:14:58.079Z"
+  "fetchedAt": "2026-07-16T20:14:58.079Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": null
 }

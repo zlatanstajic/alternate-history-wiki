@@ -6,5 +6,9 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Follis-Maxentius-s3776.jpg/330px-Follis-Maxentius-s3776.jpg",
   "imageAlt": "Maksencije",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-21T08:08:21.289Z"
+  "fetchedAt": "2026-07-21T08:08:21.289Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": null
 }

@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/GEN_Bonesteel%2C_Charles_H_III.jpg/330px-GEN_Bonesteel%2C_Charles_H_III.jpg",
   "imageAlt": "Charles H. Bonesteel III",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:14:04.224Z"
+  "fetchedAt": "2026-07-16T20:14:04.224Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "US Army",
+    "credit": "http://usarmy.vo.llnwd.net/e2/-images/2010/09/26/86653/size0-army.mil-86653-2010-09-24-150957.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:GEN_Bonesteel,_Charles_H_III.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:GEN_Bonesteel,_Charles_H_III.jpg"
+  }
 }

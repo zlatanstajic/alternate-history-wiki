@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Horner_at_F1_Live_in_London_02.jpg/330px-Horner_at_F1_Live_in_London_02.jpg",
   "imageAlt": "Christian Horner",
   "sourceLang": "en",
-  "fetchedAt": "2026-08-03T11:18:36.584Z"
+  "fetchedAt": "2026-08-03T11:18:36.584Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Ben Sutherland",
+    "credit": "https://www.flickr.com/photos/bensutherland/35853387396/",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Horner_at_F1_Live_in_London_02.jpg"
+  }
 }

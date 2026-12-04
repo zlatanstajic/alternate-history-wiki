@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/AleksandarObrenovi%C4%87.jpg/330px-AleksandarObrenovi%C4%87.jpg",
   "imageAlt": "Aleksandar Obrenović",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-16T20:15:00.668Z"
+  "fetchedAt": "2026-07-16T20:15:00.668Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Original uploader was Саша.Стефановић at sr.wikipedia",
+    "credit": "Transfered from sr.wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:AleksandarObrenovi%C4%87.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:AleksandarObrenovi%C4%87.jpg"
+  }
 }

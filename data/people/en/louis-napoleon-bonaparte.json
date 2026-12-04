@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Alexandre_Cabanel_002.jpg/330px-Alexandre_Cabanel_002.jpg",
   "imageAlt": "Napoleon III",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:07:02.163Z"
+  "fetchedAt": "2026-07-21T08:07:02.163Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Alexandre Cabanel",
+    "credit": "compiegne-peintures.fr",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Alexandre_Cabanel_002.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alexandre_Cabanel_002.jpg"
+  }
 }

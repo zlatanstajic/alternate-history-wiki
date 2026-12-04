@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/K%C3%A1rolyi_Mih%C3%A1ly_k%C3%B6zt%C3%A1rsas%C3%A1gi_eln%C3%B6k.png/330px-K%C3%A1rolyi_Mih%C3%A1ly_k%C3%B6zt%C3%A1rsas%C3%A1gi_eln%C3%B6k.png",
   "imageAlt": "Mihály Károlyi",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:07:47.910Z"
+  "fetchedAt": "2026-07-21T08:07:47.910Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Révész és Bíró",
+    "credit": "https://gyujtemenyek.mnm.hu/media-provider-webapp/rest/file/preview/default/MNMMUSEUM1384617?mediaId=506297&size=masterview&tenant_id=mnm&defaultImage=true",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:K%C3%A1rolyi_Mih%C3%A1ly_k%C3%B6zt%C3%A1rsas%C3%A1gi_eln%C3%B6k.png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:K%C3%A1rolyi_Mih%C3%A1ly_k%C3%B6zt%C3%A1rsas%C3%A1gi_eln%C3%B6k.png"
+  }
 }

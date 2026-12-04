@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Earl_Warren.jpg/330px-Earl_Warren.jpg",
   "imageAlt": "Earl Warren",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:06:43.111Z"
+  "fetchedAt": "2026-07-21T08:06:43.111Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Harris & Ewing photography firm",
+    "credit": "Scan of original print courtesy of the en:Harvard Law School Library Legal Portrait Project, [2] whose librarian was gracious enough to confirm this image's copyright status in e-mail to User:Postdlf .",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Earl_Warren.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Earl_Warren.jpg"
+  }
 }

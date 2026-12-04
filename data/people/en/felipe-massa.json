@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Felipe_Massa.jpg/330px-Felipe_Massa.jpg",
   "imageAlt": "Felipe Massa",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-31T09:28:56.552Z"
+  "fetchedAt": "2026-07-31T09:28:56.552Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "TV Brasil Central AO VIVO",
+    "credit": "YouTube : https://www.youtube.com/watch?v=_7VxY_5rQdQ – View/save archived versions on archive.org",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Felipe_Massa.jpg"
+  }
 }

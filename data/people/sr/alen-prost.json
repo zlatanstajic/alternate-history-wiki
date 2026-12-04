@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Alain_Prost_2009_MEDEF_cropped.jpg/330px-Alain_Prost_2009_MEDEF_cropped.jpg",
   "imageAlt": "Alen Prost",
   "sourceLang": "sr",
-  "fetchedAt": "2026-08-03T11:18:18.152Z"
+  "fetchedAt": "2026-08-03T11:18:18.152Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Alain_Prost_2009_MEDEF.jpg : MEDEF derivative work: AlexJ ( talk )",
+    "credit": "Alain_Prost_2009_MEDEF.jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alain_Prost_2009_MEDEF_cropped.jpg"
+  }
 }

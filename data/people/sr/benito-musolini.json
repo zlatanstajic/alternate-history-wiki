@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Benito_Mussolini_colored.jpg/330px-Benito_Mussolini_colored.jpg",
   "imageAlt": "Benito Musolini",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-17T08:37:22.694Z"
+  "fetchedAt": "2026-07-17T08:37:22.694Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Roger-Viollet",
+    "credit": "Unknown source Unknown source",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Benito_Mussolini_colored.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benito_Mussolini_colored.jpg"
+  }
 }

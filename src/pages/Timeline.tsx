@@ -87,6 +87,7 @@ export function Timeline({ initialData }: { initialData?: TimelineData } = {}) {
 
         <button
           className={`read-toggle ${isRead ? 'is-read' : ''}`}
+          aria-pressed={isRead}
           onClick={() => toggleRead(!isRead)}
         >
           {isRead ? t('markAsUnread') : t('markAsRead')}

@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Bust_of_Theodosius_I.jpg/330px-Bust_of_Theodosius_I.jpg",
   "imageAlt": "Theodosius I",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:07:14.256Z"
+  "fetchedAt": "2026-07-21T08:07:14.256Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "www.livius.org",
+    "credit": "https://www.livius.org/pictures/turkey/aphrodisias/aphrodisias-museum-pieces/theodosius-i-or-ii/",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bust_of_Theodosius_I.jpg"
+  }
 }

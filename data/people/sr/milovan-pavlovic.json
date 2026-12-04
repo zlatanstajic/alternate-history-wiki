@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/General_Milovan_Pavlovi%C4%87.jpg",
   "imageAlt": "Milovan Pavlović",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-16T20:16:16.399Z"
+  "fetchedAt": "2026-07-16T20:16:16.399Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Ames, Flora (Hayter)",
+    "credit": "https://archive.org/details/belgradewhitecit00amesrich",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:General_Milovan_Pavlovi%C4%87.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:General_Milovan_Pavlovi%C4%87.jpg"
+  }
 }

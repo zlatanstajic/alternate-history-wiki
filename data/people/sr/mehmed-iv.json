@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Sultan_Mehmed_IV_%282%29.jpg/330px-Sultan_Mehmed_IV_%282%29.jpg",
   "imageAlt": "Mehmed IV",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:08:23.088Z"
+  "fetchedAt": "2026-07-21T08:08:23.088Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Unidentified painter",
+    "credit": "Google Arts & Culture — sultan-mehmed-iv/KgEpLUskTaUsYg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Sultan_Mehmed_IV_(2).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sultan_Mehmed_IV_(2).jpg"
+  }
 }

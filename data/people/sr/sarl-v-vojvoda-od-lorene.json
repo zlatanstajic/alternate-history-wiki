@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Anonimo_tedesco%2C_Carlo_V_duca_di_Lorena%2C_XVII_sec.jpg/330px-Anonimo_tedesco%2C_Carlo_V_duca_di_Lorena%2C_XVII_sec.jpg",
   "imageAlt": "Charles V, Duke of Lorraine",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:08:41.225Z"
+  "fetchedAt": "2026-07-21T08:08:41.225Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Fabrizio Garrisi",
+    "credit": "Own work",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anonimo_tedesco,_Carlo_V_duca_di_Lorena,_XVII_sec.jpg"
+  }
 }

@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Murat_H%C3%BCdavendigar.jpg/330px-Murat_H%C3%BCdavendigar.jpg",
   "imageAlt": "Murat I",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-16T20:24:10.175Z"
+  "fetchedAt": "2026-07-16T20:24:10.175Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Belli değil",
+    "credit": "http://www.muverrih.net/wp-content/uploads/2008/02/I_Murad.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Murat_H%C3%BCdavendigar.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Murat_H%C3%BCdavendigar.jpg"
+  }
 }

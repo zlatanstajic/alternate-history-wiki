@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Robert_Lansing%2C_U.S._Secretary_of_State.jpg/330px-Robert_Lansing%2C_U.S._Secretary_of_State.jpg",
   "imageAlt": "Robert Lansing",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:07:12.468Z"
+  "fetchedAt": "2026-07-21T08:07:12.468Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "U.S. Department of State from United States",
+    "credit": "Robert Lansing, U.S. Secretary of State",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Robert_Lansing,_U.S._Secretary_of_State.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Robert_Lansing,_U.S._Secretary_of_State.jpg"
+  }
 }

@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Milo%C5%A1_Obili%C4%87%2C_Vladislav_Titelbah%2C_ca._1900.jpg",
   "imageAlt": "Miloš Obilić",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-16T20:16:14.819Z"
+  "fetchedAt": "2026-07-16T20:16:14.819Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Vladislav Titelbah",
+    "credit": "Витешки ред Змаја (Societas Draconistrarum) . winterfell-srbija. Archived from the original on 2016-03-04 . Retrieved on 2015-12-16 .",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Milo%C5%A1_Obili%C4%87,_Vladislav_Titelbah,_ca._1900.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Milo%C5%A1_Obili%C4%87,_Vladislav_Titelbah,_ca._1900.jpg"
+  }
 }

@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Zaragoza_-_Antigua_Facultad_de_Medicina_-_Medall%C3%B3n_-_Her%C3%B3filo.jpg/330px-Zaragoza_-_Antigua_Facultad_de_Medicina_-_Medall%C3%B3n_-_Her%C3%B3filo.jpg",
   "imageAlt": "Herophilos",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:06:50.207Z"
+  "fetchedAt": "2026-07-21T08:06:50.207Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Ecelan",
+    "credit": "Own work",
+    "license": "CC BY-SA 3.0 es",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/es/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zaragoza_-_Antigua_Facultad_de_Medicina_-_Medall%C3%B3n_-_Her%C3%B3filo.jpg"
+  }
 }

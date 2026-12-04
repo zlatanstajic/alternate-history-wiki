@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Maurizio_Arrivabene_-_Scuderia_Ferrari_-_2016_Monaco_F1_GP_%28edited%29.jpg/330px-Maurizio_Arrivabene_-_Scuderia_Ferrari_-_2016_Monaco_F1_GP_%28edited%29.jpg",
   "imageAlt": "Maurizio Arrivabene",
   "sourceLang": "en",
-  "fetchedAt": "2026-08-03T11:18:06.978Z"
+  "fetchedAt": "2026-08-03T11:18:06.978Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Original: Matthew Lamb / Derivative work: Danyele",
+    "credit": "Matthew Lamb",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maurizio_Arrivabene_-_Scuderia_Ferrari_-_2016_Monaco_F1_GP_(edited).jpg"
+  }
 }
