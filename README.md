@@ -248,6 +248,8 @@ Pushes to `master`, pull requests against `master`, and manual `workflow_dispatc
 
 Enable Pages once under **Settings → Pages → Source: GitHub Actions**. Because `vite build` runs with `emptyOutDir: false`, CI's fresh checkout is the authoritative build after content deletions or renames.
 
+[Dependabot configuration](.github/dependabot.yml) proposes npm and GitHub Actions version updates weekly on Mondays. Vitest and `@vitest/*` packages are grouped for both version and security updates to keep the runner and coverage provider aligned. Updates go through the normal pull-request checks and maintainer review. Security update PRs also depend on the repository's GitHub security-update settings.
+
 [⬆ back to top](#table-of-contents)
 
 ---

@@ -1,0 +1,25 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      vitest:
+        patterns:
+          - vitest
+          - '@vitest/*'
+        applies-to: version-updates
+      vitest-security:
+        patterns:
+          - vitest
+          - '@vitest/*'
+        applies-to: security-updates
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
