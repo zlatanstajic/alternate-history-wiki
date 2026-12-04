@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Lyndon_B._Johnson%2C_photo_portrait%2C_color_%283x4_cropped%29%282%29.jpg/330px-Lyndon_B._Johnson%2C_photo_portrait%2C_color_%283x4_cropped%29%282%29.jpg",
   "imageAlt": "Lyndon B. Johnson",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:08:17.504Z"
+  "fetchedAt": "2026-07-21T08:08:17.504Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Arnold Newman",
+    "credit": "http://photolab.lbjlib.utexas.edu/detail.asp?id=18170",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Lyndon_B._Johnson,_photo_portrait,_color_(3x4_cropped)(2).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lyndon_B._Johnson,_photo_portrait,_color_(3x4_cropped)(2).jpg"
+  }
 }

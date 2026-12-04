@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Helmut_Marko_Austrian_GP_2016_%28cropped2%29.jpg/330px-Helmut_Marko_Austrian_GP_2016_%28cropped2%29.jpg",
   "imageAlt": "Helmut Marko",
   "sourceLang": "en",
-  "fetchedAt": "2026-08-03T11:18:28.657Z"
+  "fetchedAt": "2026-08-03T11:18:28.657Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Heimo Ruschitz",
+    "credit": "https://www.flickr.com/photos/137778371@N07/28271908405/in/album-72157670892893426/",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Helmut_Marko_Austrian_GP_2016_(cropped2).jpg"
+  }
 }

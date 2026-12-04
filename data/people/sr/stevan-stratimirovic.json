@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Portret_Stefana_Stratimirovi%C4%87a_%281757_-_1836%29.jpg/330px-Portret_Stefana_Stratimirovi%C4%87a_%281757_-_1836%29.jpg",
   "imageAlt": "Mitropolit karlovački Stefan (Stratimirović)",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-16T20:24:12.396Z"
+  "fetchedAt": "2026-07-16T20:24:12.396Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Mickey Mystique",
+    "credit": "Own work",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portret_Stefana_Stratimirovi%C4%87a_(1757_-_1836).jpg"
+  }
 }

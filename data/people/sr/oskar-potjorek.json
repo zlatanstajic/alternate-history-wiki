@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Potiorek_oskar_fzm_1853_1933_photo2.jpg/330px-Potiorek_oskar_fzm_1853_1933_photo2.jpg",
   "imageAlt": "Oskar Potiorek",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:16:26.618Z"
+  "fetchedAt": "2026-07-16T20:16:26.618Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Carl Pietzner",
+    "credit": "[1] , [2] , [3] , [4] and others.",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Potiorek_oskar_fzm_1853_1933_photo2.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Potiorek_oskar_fzm_1853_1933_photo2.jpg"
+  }
 }

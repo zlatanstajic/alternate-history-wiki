@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Prince_Lazar_%28Ravanica_Monastery%29.jpg",
   "imageAlt": "Lazar Hrebeljanović",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-16T20:24:08.548Z"
+  "fetchedAt": "2026-07-16T20:24:08.548Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Unknown author Unknown author",
+    "credit": "http://radiosvetigora.wordpress.com/2010/06/28/лазарева-победа/#more-3810",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Prince_Lazar_(Ravanica_Monastery).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prince_Lazar_(Ravanica_Monastery).jpg"
+  }
 }

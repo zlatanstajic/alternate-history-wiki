@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Wiki.%C4%90erdap_I_Viminacium_176.jpg/330px-Wiki.%C4%90erdap_I_Viminacium_176.jpg",
   "imageAlt": "Licinije",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-21T08:08:16.533Z"
+  "fetchedAt": "2026-07-21T08:08:16.533Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Ванилица",
+    "credit": "Own work",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wiki.%C4%90erdap_I_Viminacium_176.jpg"
+  }
 }

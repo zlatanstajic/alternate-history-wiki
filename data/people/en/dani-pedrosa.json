@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Dani_Pedrosa_2018.jpg/330px-Dani_Pedrosa_2018.jpg",
   "imageAlt": "Dani Pedrosa",
   "sourceLang": "en",
-  "fetchedAt": "2026-08-03T11:17:58.647Z"
+  "fetchedAt": "2026-08-03T11:17:58.647Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Box Repsol",
+    "credit": "https://www.flickr.com/photos/box_repsol/45171090014/in/album-72157700391244482/",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_2018.jpg"
+  }
 }

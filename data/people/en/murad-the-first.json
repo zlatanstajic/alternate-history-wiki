@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Fol._254a._The_murder_of_Sultan_Murad_I%2C_Iskender-name_by_Ahmedi%2C_late_15th_century_%28National_Library_of_Russia%2C_C133%29.jpg/330px-Fol._254a._The_murder_of_Sultan_Murad_I%2C_Iskender-name_by_Ahmedi%2C_late_15th_century_%28National_Library_of_Russia%2C_C133%29.jpg",
   "imageAlt": "Murad I",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:24:02.484Z"
+  "fetchedAt": "2026-07-16T20:24:02.484Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "End of 15th century",
+    "credit": "Petrosyan I. An Illustrated Turkish Manuscript of “Iskender-nāme” by Ahmedī // Manuscripta Orientalia. Vol. 1, No 2, October 1995. Pp. 47-61 [1]",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Fol._254a._The_murder_of_Sultan_Murad_I,_Iskender-name_by_Ahmedi,_late_15th_century_(National_Library_of_Russia,_C133).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fol._254a._The_murder_of_Sultan_Murad_I,_Iskender-name_by_Ahmedi,_late_15th_century_(National_Library_of_Russia,_C133).jpg"
+  }
 }

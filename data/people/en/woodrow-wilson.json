@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/President_Woodrow_Wilson_Harris_%26_Ewing_%283x4_cropped_b%29.jpg/330px-President_Woodrow_Wilson_Harris_%26_Ewing_%283x4_cropped_b%29.jpg",
   "imageAlt": "Woodrow Wilson",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:14:57.161Z"
+  "fetchedAt": "2026-07-16T20:14:57.161Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Harris & Ewing, photographer",
+    "credit": "Library of Congress Catalog: https://lccn.loc.gov/2016857913 Image download: https://cdn.loc.gov/service/pnp/hec/16800/16849v.jpg Original url: https://www.loc.gov/pictures/item/2016857913/",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:President_Woodrow_Wilson_Harris_%26_Ewing_(3x4_cropped_b).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:President_Woodrow_Wilson_Harris_%26_Ewing_(3x4_cropped_b).jpg"
+  }
 }

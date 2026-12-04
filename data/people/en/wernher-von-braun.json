@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Wernher_von_Braun_crop.jpg/330px-Wernher_von_Braun_crop.jpg",
   "imageAlt": "Wernher von Braun",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:14:54.961Z"
+  "fetchedAt": "2026-07-16T20:14:54.961Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "NASA/MSFC",
+    "credit": "https://www.nasa.gov/topics/history/features/vonbraun.html [1]",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Wernher_von_Braun_crop.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wernher_von_Braun_crop.jpg"
+  }
 }

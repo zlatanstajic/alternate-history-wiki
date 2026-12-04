@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Head_of_Hipparchus_%28cropped%29.jpg/330px-Head_of_Hipparchus_%28cropped%29.jpg",
   "imageAlt": "Hipparchus",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:07:53.739Z"
+  "fetchedAt": "2026-07-21T08:07:53.739Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "William Henry Smyth",
+    "credit": "George F. Chambers, A Handbook of Descriptive and Practical Astronomy, Vol. 3 (4th ed.) https://archive.org/details/handbookofdescri0003geor/page/n10/mode/1up",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Head_of_Hipparchus_(cropped).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Head_of_Hipparchus_(cropped).jpg"
+  }
 }

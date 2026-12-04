@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Muhamed_Mehmedba%C5%A1i%C4%87%2C_after_1918.jpg/330px-Muhamed_Mehmedba%C5%A1i%C4%87%2C_after_1918.jpg",
   "imageAlt": "Muhamed Mehmedbašić",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:07:04.805Z"
+  "fetchedAt": "2026-07-21T08:07:04.805Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Unknown author Unknown author",
+    "credit": "Archive photo, Sarajevo. Scanned from the 1954 edition of \"Sarajevski Atentat\" by Vojislav Bogićević.",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Muhamed_Mehmedba%C5%A1i%C4%87,_after_1918.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Muhamed_Mehmedba%C5%A1i%C4%87,_after_1918.jpg"
+  }
 }

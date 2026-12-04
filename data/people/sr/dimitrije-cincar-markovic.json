@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/General_Dimitrije_Cincar_Markovi%C4%87.jpg/330px-General_Dimitrije_Cincar_Markovi%C4%87.jpg",
   "imageAlt": "Dimitrije Cincar-Marković",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-16T20:15:17.085Z"
+  "fetchedAt": "2026-07-16T20:15:17.085Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Ames, Flora (Hayter)",
+    "credit": "https://archive.org/details/belgradewhitecit00amesrich",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:General_Dimitrije_Cincar_Markovi%C4%87.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:General_Dimitrije_Cincar_Markovi%C4%87.jpg"
+  }
 }

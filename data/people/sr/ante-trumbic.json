@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Ante_Trumbi%C4%87_%282%29.jpg/330px-Ante_Trumbi%C4%87_%282%29.jpg",
   "imageAlt": "Ante Trumbić",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-16T20:15:09.138Z"
+  "fetchedAt": "2026-07-16T20:15:09.138Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Unknown author Unknown author",
+    "credit": "Scanned from Josip Horvat's book \"Politička povijest Hrvatske\" (1989)",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Ante_Trumbi%C4%87_(2).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ante_Trumbi%C4%87_(2).jpg"
+  }
 }

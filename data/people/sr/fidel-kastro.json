@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Fidel_Castro_1950s.jpg/330px-Fidel_Castro_1950s.jpg",
   "imageAlt": "Fidel Kastro",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-16T20:15:37.604Z"
+  "fetchedAt": "2026-07-16T20:15:37.604Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Unknown (Mondadori Publishers)",
+    "credit": "[1]",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Fidel_Castro_1950s.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fidel_Castro_1950s.jpg"
+  }
 }

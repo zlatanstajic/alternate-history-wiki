@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Mikola_II_%28cropped%29-2.jpg/330px-Mikola_II_%28cropped%29-2.jpg",
   "imageAlt": "Nicholas II",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:07:15.007Z"
+  "fetchedAt": "2026-07-21T08:07:15.007Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Unknown author (originally uploaded to Wikimedia Commons on 22 August 2012 by Peruanec )",
+    "credit": "http://img-fotki.yandex.ru/get/4008/more7007.1e/0_48b97_c808d201_orig This is a retouched picture , which means that it has been digitally altered from its original version. Modifications: retouch . The original can be viewed here: Mikola II.jpg : . Modifications made by Emiya1980 .",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Nicholas_II,_Russian_Emperor_(cropped_2).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nicholas_II,_Russian_Emperor_(cropped_2).jpg"
+  }
 }

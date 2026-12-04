@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Vasili_Arkhipov_%28cropped%29.jpg/330px-Vasili_Arkhipov_%28cropped%29.jpg",
   "imageAlt": "Vasily Arkhipov",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:14:51.763Z"
+  "fetchedAt": "2026-07-16T20:14:51.763Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Image courtesy by Olga Arkhipova",
+    "credit": "https://www.learning-mind.com/vasili-arkhipov",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vasili_Arkhipov_(cropped).jpg"
+  }
 }

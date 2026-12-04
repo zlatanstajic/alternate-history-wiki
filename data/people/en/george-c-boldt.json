@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/George_Charles_Boldt%2C_Sr._%281851-1916%29_portrait.jpg/330px-George_Charles_Boldt%2C_Sr._%281851-1916%29_portrait.jpg",
   "imageAlt": "George Boldt",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:06:48.348Z"
+  "fetchedAt": "2026-07-21T08:06:48.348Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Bain",
+    "credit": "Library of Congress",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:George_Charles_Boldt,_Sr._(1851-1916)_portrait.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:George_Charles_Boldt,_Sr._(1851-1916)_portrait.jpg"
+  }
 }

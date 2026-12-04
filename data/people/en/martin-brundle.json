@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Martin_Brundle_2021_%2851591210921%29_%28cropped%29.jpg/330px-Martin_Brundle_2021_%2851591210921%29_%28cropped%29.jpg",
   "imageAlt": "Martin Brundle",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-31T09:29:00.334Z"
+  "fetchedAt": "2026-07-31T09:29:00.334Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "United Autosports",
+    "credit": "wm-2021-estoril-classics-team-2",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Martin_Brundle_2021_(51591210921)_(cropped).jpg"
+  }
 }

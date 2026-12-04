@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Web_Summit_2018_-_Forum_-_Day_1%2C_November_6_SAM_9601_%2845023831104%29.jpg/330px-Web_Summit_2018_-_Forum_-_Day_1%2C_November_6_SAM_9601_%2845023831104%29.jpg",
   "imageAlt": "Niko Rozberg",
   "sourceLang": "sr",
-  "fetchedAt": "2026-08-03T11:18:46.362Z"
+  "fetchedAt": "2026-08-03T11:18:46.362Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Web Summit",
+    "credit": "SAM_9601",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Web_Summit_2018_-_Forum_-_Day_1,_November_6_SAM_9601_(45023831104).jpg"
+  }
 }

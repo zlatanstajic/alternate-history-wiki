@@ -16,4 +16,4 @@ Agent-facing rules — project invariants, test-harness quirks, and the coupling
 
 Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md). Report security vulnerabilities privately as described in [SECURITY.md](SECURITY.md), never in a public issue.
 
-By contributing you agree that your contributions will be licensed under the repository's MIT License (see [LICENSE.md](LICENSE.md)). To reach the maintainer directly, use <contact@zlatanstajic.com>.
+Original code and documentation contributions use the repository's [MIT License](LICENSE.md). Imported biographies and portraits retain their source licenses and attribution requirements; review [THIRD_PARTY.md](THIRD_PARTY.md) before adding or modifying them. To reach the maintainer directly, use <contact@zlatanstajic.com>.

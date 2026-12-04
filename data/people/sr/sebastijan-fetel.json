@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/2019_Formula_One_tests_Barcelona%2C_Vettel_%2847200008782%29.jpg/330px-2019_Formula_One_tests_Barcelona%2C_Vettel_%2847200008782%29.jpg",
   "imageAlt": "Sebastijan Fetel",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-31T09:29:18.590Z"
+  "fetchedAt": "2026-07-31T09:29:18.590Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Marc Alvarado",
+    "credit": "https://www.flickr.com/photos/170206857@N06/47200008782/",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2019_Formula_One_tests_Barcelona,_Vettel_(47200008782).jpg"
+  }
 }

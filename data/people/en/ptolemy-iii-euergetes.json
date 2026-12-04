@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/%28Venice%29_Ancient_Roman_busts_in_the_Museo_archeologico_nazionale_-_Ptolemy_III_Euergetes.jpg/330px-%28Venice%29_Ancient_Roman_busts_in_the_Museo_archeologico_nazionale_-_Ptolemy_III_Euergetes.jpg",
   "imageAlt": "Ptolemy III Euergetes",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:07:09.277Z"
+  "fetchedAt": "2026-07-21T08:07:09.277Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Didier Descouens",
+    "credit": "Own work",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:(Venice)_Ancient_Roman_busts_in_the_Museo_archeologico_nazionale_-_Ptolemy_III_Euergetes.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:(Venice)_Ancient_Roman_busts_in_the_Museo_archeologico_nazionale_-_Ptolemy_III_Euergetes.jpg"
+  }
 }

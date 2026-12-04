@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Otto_von_Bismarck_1885_%28cropped%29.jpg/330px-Otto_von_Bismarck_1885_%28cropped%29.jpg",
   "imageAlt": "Otto von Bismarck",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:07:06.087Z"
+  "fetchedAt": "2026-07-21T08:07:06.087Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Unknown author Unknown author",
+    "credit": "Bridgeman Art Library : Object 2990143",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Otto_von_Bismarck_1885_(cropped).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Otto_von_Bismarck_1885_(cropped).jpg"
+  }
 }

@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Fernando_Alonso_racing_at_the_2024_F1_in_Schools_World_Finals_%28cropped%29.jpg/330px-Fernando_Alonso_racing_at_the_2024_F1_in_Schools_World_Finals_%28cropped%29.jpg",
   "imageAlt": "Fernando Alonso",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-31T09:29:06.407Z"
+  "fetchedAt": "2026-07-31T09:29:06.407Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Off The Track Media",
+    "credit": "https://www.flickr.com/photos/202073089@N04/54258188502/",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fernando_Alonso_racing_at_the_2024_F1_in_Schools_World_Finals_(cropped).jpg"
+  }
 }

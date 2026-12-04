@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/William_Walker_%28diplomat%29.jpg",
   "imageAlt": "William G. Walker",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:24:04.776Z"
+  "fetchedAt": "2026-07-16T20:24:04.776Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "U.S. Dept. of State",
+    "credit": "U.S. Dept. of State",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:William_Walker_(diplomat).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:William_Walker_(diplomat).jpg"
+  }
 }

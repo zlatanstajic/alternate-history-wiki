@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/J.P._Morgan_%28cropped%29.jpg/330px-J.P._Morgan_%28cropped%29.jpg",
   "imageAlt": "J. P. Morgan",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:06:51.346Z"
+  "fetchedAt": "2026-07-21T08:06:51.346Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Unknown author Unknown author",
+    "credit": "Library of Congress",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:J.P._Morgan_(cropped).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:J.P._Morgan_(cropped).jpg"
+  }
 }

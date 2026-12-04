@@ -6,5 +6,9 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Bismarck_Portrait%28arms_folded%29%29.jpg/330px-Bismarck_Portrait%28arms_folded%29%29.jpg",
   "imageAlt": "Oto fon Bizmark",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-21T08:08:25.741Z"
+  "fetchedAt": "2026-07-21T08:08:25.741Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": null
 }

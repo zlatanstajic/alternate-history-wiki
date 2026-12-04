@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Kossuth_Lajos_Prinzhofer.jpg/330px-Kossuth_Lajos_Prinzhofer.jpg",
   "imageAlt": "Lajoš Košut",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-21T08:08:12.965Z"
+  "fetchedAt": "2026-07-21T08:08:12.965Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "August Prinzhofer",
+    "credit": "scanned by user:Csanády",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Kossuth_Lajos_Prinzhofer.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kossuth_Lajos_Prinzhofer.jpg"
+  }
 }

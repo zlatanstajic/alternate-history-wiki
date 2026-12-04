@@ -3,12 +3,17 @@ import { Header, Footer, BackFab, ToTopFab } from '../components/Shell';
 import { useLang } from '../i18n/LangContext';
 import { routeSeg } from '../i18n/strings';
 import { getReadStateSync } from '../hooks/useRead';
+import type { ImageAttribution } from '../lib/wikimedia';
 
 interface PersonBioData {
   bio: string;
   wikipediaUrl: string;
   imageUrl: string | null;
   imageAlt: string | null;
+  bioLicense: string;
+  bioLicenseUrl: string;
+  bioModified: boolean;
+  imageAttribution: ImageAttribution | null;
 }
 
 interface PersonData {
@@ -50,7 +55,7 @@ export function Person({ initialData }: { initialData?: PersonData } = {}) {
         <h1>{person.name}</h1>
         {person.bio && (
           <section className="person-bio">
-            {person.bio.imageUrl && (
+            {person.bio.imageUrl && person.bio.imageAttribution && (
               <figure className="person-bio-figure">
                 <img
                   loading="lazy"
@@ -59,6 +64,16 @@ export function Person({ initialData }: { initialData?: PersonData } = {}) {
                   src={person.bio.imageUrl}
                   alt={person.bio.imageAlt ?? person.name}
                 />
+                <figcaption className="person-bio-source">
+                  <a href={person.bio.imageAttribution.sourceUrl} target="_blank" rel="noopener noreferrer">
+                    {t('portraitSource')}
+                  </a>{' — '}{person.bio.imageAttribution.author}.{' '}
+                  <a href={person.bio.imageAttribution.licenseUrl} target="_blank" rel="noopener noreferrer">
+                    {person.bio.imageAttribution.license}
+                  </a>
+                  {person.bio.imageAttribution.credit && <>. {person.bio.imageAttribution.credit}</>}
+                  {'. '}{t('portraitChanges')}
+                </figcaption>
               </figure>
             )}
             <p>{person.bio.bio}</p>
@@ -66,6 +81,12 @@ export function Person({ initialData }: { initialData?: PersonData } = {}) {
               <a href={person.bio.wikipediaUrl} target="_blank" rel="noopener noreferrer">
                 {t('bioSource')}
               </a>
+              {' — '}{t('bioAuthors')}.{' '}
+              <a href={person.bio.bioLicenseUrl} target="_blank" rel="noopener noreferrer">
+                {person.bio.bioLicense}
+              </a>
+              {'. '}{t('bioExcerpt')}
+              {person.bio.bioModified && <> {t('bioChanges')}</>}
             </p>
           </section>
         )}

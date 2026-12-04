@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Barabas-batthyany.jpg/330px-Barabas-batthyany.jpg",
   "imageAlt": "Lajos Batthyány",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:08:12.119Z"
+  "fetchedAt": "2026-07-21T08:08:12.119Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Miklós Barabás",
+    "credit": "Historical Exhibition of the Hungarian National Museum Guide • 3 18th and 19th centuries, ISBN 963-208-743-7 , p. 50. ( Magyar Digitális Múzeumi Könyvtár )",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Barabas-batthyany.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Barabas-batthyany.jpg"
+  }
 }

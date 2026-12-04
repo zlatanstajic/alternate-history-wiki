@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Stanislaw_Jewgrafowitsch_Petrow%2C_Dresden_2013.jpg/330px-Stanislaw_Jewgrafowitsch_Petrow%2C_Dresden_2013.jpg",
   "imageAlt": "Stanislav Petrov",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-16T20:16:36.172Z"
+  "fetchedAt": "2026-07-16T20:16:36.172Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Petrow_semperoper2.JPG : Z thomas derivative work: Hic et nunc",
+    "credit": "This file was derived from: Petrow semperoper2.JPG :",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stanislaw_Jewgrafowitsch_Petrow,_Dresden_2013.jpg"
+  }
 }

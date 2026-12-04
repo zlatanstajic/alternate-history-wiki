@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Brendon_Hartley_at_the_2025_Adelaide_Grand_Final_-_01.jpg/330px-Brendon_Hartley_at_the_2025_Adelaide_Grand_Final_-_01.jpg",
   "imageAlt": "Brendon Hartley",
   "sourceLang": "en",
-  "fetchedAt": "2026-08-03T11:17:56.807Z"
+  "fetchedAt": "2026-08-03T11:17:56.807Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Yu Chu Chin",
+    "credit": "Own work",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brendon_Hartley_at_the_2025_Adelaide_Grand_Final_-_01.jpg"
+  }
 }

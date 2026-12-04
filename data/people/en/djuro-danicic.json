@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/55/Djura_danicic.jpg",
   "imageAlt": "Đuro Daničić",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:14:07.499Z"
+  "fetchedAt": "2026-07-16T20:14:07.499Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Stevan Todorović",
+    "credit": "Transferred from en.wikipedia to Commons. Transferred to Commons by User:Sfan00_IMG using CommonsHelper .",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Djura_danicic.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Djura_danicic.jpg"
+  }
 }

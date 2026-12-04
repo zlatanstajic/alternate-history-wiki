@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Grover_Cleveland_-_NARA_-_518139.jpg/330px-Grover_Cleveland_-_NARA_-_518139.jpg",
   "imageAlt": "Grover Klivlend",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-16T20:15:44.055Z"
+  "fetchedAt": "2026-07-16T20:15:44.055Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Unknown author Unknown author or not provided",
+    "credit": "U.S. National Archives and Records Administration",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Grover_Cleveland_-_NARA_-_518139.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grover_Cleveland_-_NARA_-_518139.jpg"
+  }
 }

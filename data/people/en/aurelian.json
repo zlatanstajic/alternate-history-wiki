@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Aureus_of_Aurelian_%28Milan%29_%28obverse%29.jpg/330px-Aureus_of_Aurelian_%28Milan%29_%28obverse%29.jpg",
   "imageAlt": "Aurelian",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:06:36.120Z"
+  "fetchedAt": "2026-07-21T08:06:36.120Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "CNG",
+    "credit": "Classical Numismatic Group, Inc. http://www.cngcoins.com",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aureus_of_Aurelian_(Milan)_(obverse).jpg"
+  }
 }

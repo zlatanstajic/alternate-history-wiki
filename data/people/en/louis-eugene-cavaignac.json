@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/G%C3%A9n%C3%A9ral_Cavaignac_-_photo_Pierre_Petit.jpg/330px-G%C3%A9n%C3%A9ral_Cavaignac_-_photo_Pierre_Petit.jpg",
   "imageAlt": "Louis-Eugène Cavaignac",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:07:01.790Z"
+  "fetchedAt": "2026-07-21T08:07:01.790Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Pierre Petit",
+    "credit": "[1]",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:G%C3%A9n%C3%A9ral_Cavaignac_-_photo_Pierre_Petit.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:G%C3%A9n%C3%A9ral_Cavaignac_-_photo_Pierre_Petit.jpg"
+  }
 }

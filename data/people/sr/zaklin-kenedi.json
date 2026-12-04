@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Jackie_Kennedy_Color_Portrait_%283x4_cropped%29.jpg/330px-Jackie_Kennedy_Color_Portrait_%283x4_cropped%29.jpg",
   "imageAlt": "Jacqueline Kennedy Onassis",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:08:47.102Z"
+  "fetchedAt": "2026-07-21T08:08:47.102Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Mark Shaw",
+    "credit": "https://www.reelartpress.com/catalog/edition/44/the-kennedys :",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Jackie_Kennedy_Color_Portrait_(3x4_cropped).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jackie_Kennedy_Color_Portrait_(3x4_cropped).jpg"
+  }
 }

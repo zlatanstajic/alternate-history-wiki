@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/1956_Press_Photo_Communist_Party_Secretary_Nikita_S._Khrushchev_in_Moscow_%28cropped%29.jpg/330px-1956_Press_Photo_Communist_Party_Secretary_Nikita_S._Khrushchev_in_Moscow_%28cropped%29.jpg",
   "imageAlt": "Nikita Khrushchev",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:14:35.995Z"
+  "fetchedAt": "2026-07-16T20:14:35.995Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "TASS",
+    "credit": "1954 version: 1954 Press Photo Soviet Premier Nikita Khrushchev 1955: 1955 Press Photo Communist party's central committee Secretary Nikita Khrushchev 1956 version: 1956 Press Photo Communist Party Secretary Nikita S. Khrushchev in Moscow Soviet Premier NIKITA KHRUSHCHEV 1956 Press Photo USSR Politics Cold War ( HQ )",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:1956_Press_Photo_Communist_Party_Secretary_Nikita_S._Khrushchev_in_Moscow_(cropped).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:1956_Press_Photo_Communist_Party_Secretary_Nikita_S._Khrushchev_in_Moscow_(cropped).jpg"
+  }
 }

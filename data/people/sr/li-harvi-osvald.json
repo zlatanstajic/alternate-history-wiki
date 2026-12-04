@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Lewis_Exh1-20-533_cropped_color-balanced.jpg",
   "imageAlt": "Li Harvi Osvald",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-21T08:08:15.776Z"
+  "fetchedAt": "2026-07-21T08:08:15.776Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Lewis_Exh1-20-533.jpg : US Government (Dallas Police) derivative work: David Kernow (talk)",
+    "credit": "Lewis_Exh1-20-533.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Lewis_Exh1-20-533_cropped_color-balanced.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lewis_Exh1-20-533_cropped_color-balanced.jpg"
+  }
 }

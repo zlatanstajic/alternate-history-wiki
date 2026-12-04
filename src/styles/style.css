@@ -637,6 +637,7 @@ select, input, textarea, button {
 .person-bio-source {
   font-size: 0.85rem;
   color: var(--muted);
+  overflow-wrap: anywhere;
 }
 @media (max-width: 520px) {
   .person-bio-figure {

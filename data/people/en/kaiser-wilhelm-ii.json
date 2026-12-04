@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Kaiser_Wilhelm_II_of_Germany_-_1902_%283x4_cropped%29.jpg/330px-Kaiser_Wilhelm_II_of_Germany_-_1902_%283x4_cropped%29.jpg",
   "imageAlt": "Wilhelm II",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:06:54.980Z"
+  "fetchedAt": "2026-07-21T08:06:54.980Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Studio of Thomas Heinrich Voigt",
+    "credit": "http://media.iwm.org.uk/iwm/mediaLib//20/media-20612/large.jpg This photograph HU 68367 comes from the collections of the Imperial War Museums .",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Kaiser_Wilhelm_II_of_Germany_-_1902_(3x4_cropped).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kaiser_Wilhelm_II_of_Germany_-_1902_(3x4_cropped).jpg"
+  }
 }

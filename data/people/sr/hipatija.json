@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Hypatia_Sanzio.png/330px-Hypatia_Sanzio.png",
   "imageAlt": "Hipatija",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-21T08:07:57.875Z"
+  "fetchedAt": "2026-07-21T08:07:57.875Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Raphael",
+    "credit": "http://www.alessandracolla.net",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Hypatia_Sanzio.png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hypatia_Sanzio.png"
+  }
 }

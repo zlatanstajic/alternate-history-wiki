@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Bundesarchiv_Bild_183-2010-0420-502%2C_Stefan_Radic%2C_cropped.jpg/330px-Bundesarchiv_Bild_183-2010-0420-502%2C_Stefan_Radic%2C_cropped.jpg",
   "imageAlt": "Stjepan Radić",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-16T20:16:39.653Z"
+  "fetchedAt": "2026-07-16T20:16:39.653Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "o.Ang.",
+    "credit": "Bundesarchiv, Bild 183-2010-0420-502 / o.Ang. / CC-BY-SA 3.0",
+    "license": "CC BY-SA 3.0 de",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-2010-0420-502,_Stefan_Radic,_cropped.jpg"
+  }
 }

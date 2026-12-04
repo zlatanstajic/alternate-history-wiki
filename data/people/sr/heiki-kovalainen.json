@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Effect_20190609_091716.jpg/330px-Effect_20190609_091716.jpg",
   "imageAlt": "Heikki Kovalainen",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-31T09:32:32.973Z"
+  "fetchedAt": "2026-07-31T09:32:32.973Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "SF-R",
+    "credit": "Own work",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Effect_20190609_091716.jpg"
+  }
 }

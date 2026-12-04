@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Fidel_Castro%2C_Prime_Minister_of_Cuba._Castro_at_the_United_Nations%2C_New_York._%28cropped%29.jpg/330px-Fidel_Castro%2C_Prime_Minister_of_Cuba._Castro_at_the_United_Nations%2C_New_York._%28cropped%29.jpg",
   "imageAlt": "Fidel Castro",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:14:11.903Z"
+  "fetchedAt": "2026-07-16T20:14:11.903Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Bernard Gotfryd",
+    "credit": "This image is available from the United States Library of Congress 's Prints and Photographs division under the digital ID gtfy.00954 . This tag does not indicate the copyright status of the attached work. A normal copyright tag is still required. See Commons:Licensing .",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Fidel_Castro,_Prime_Minister_of_Cuba._Castro_at_the_United_Nations,_New_York._(cropped).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fidel_Castro,_Prime_Minister_of_Cuba._Castro_at_the_United_Nations,_New_York._(cropped).jpg"
+  }
 }

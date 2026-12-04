@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Franz_Conrad_von_H%C3%B6tzendorf_%28Hermann_Torggler%2C_1915%29.jpg/330px-Franz_Conrad_von_H%C3%B6tzendorf_%28Hermann_Torggler%2C_1915%29.jpg",
   "imageAlt": "Franz Conrad von Hötzendorf",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-21T08:06:38.569Z"
+  "fetchedAt": "2026-07-21T08:06:38.569Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Hermann Torggler",
+    "credit": "own photograph, digitally edited.",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Franz_Conrad_von_H%C3%B6tzendorf_(Hermann_Torggler,_1915).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Franz_Conrad_von_H%C3%B6tzendorf_(Hermann_Torggler,_1915).jpg"
+  }
 }

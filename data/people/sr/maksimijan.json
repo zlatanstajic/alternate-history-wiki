@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/MSR_-_T%C3%AAte_de_l%27empreur_Maximien_Hercule_-_Inv_34_b_%28cropped%29.jpg/330px-MSR_-_T%C3%AAte_de_l%27empreur_Maximien_Hercule_-_Inv_34_b_%28cropped%29.jpg",
   "imageAlt": "Maksimijan",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-21T08:08:22.246Z"
+  "fetchedAt": "2026-07-21T08:08:22.246Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "PierreSelim",
+    "credit": "Own work",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MSR_-_T%C3%AAte_de_l%27empreur_Maximien_Hercule_-_Inv_34_b_(cropped).jpg"
+  }
 }

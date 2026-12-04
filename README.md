@@ -43,7 +43,7 @@ A React and TypeScript static-site generator for alternate-history timelines. Ea
 - **Two-part articles:** Every timeline pairs a recorded-history section with an alternate-history section, plus an optional summary and cast list.
 - **Static pre-rendering:** Every route is rendered to HTML at build time, so content is readable without JavaScript.
 - **Derived people index:** Person pages are built from the notable figures named in timelines, with spelling variants folded together so `Milošević` and `Milosevic` merge.
-- **Wikipedia bios:** Person pages carry a committed Wikipedia extract and hotlinked portrait, fetched by a manual script rather than at build time.
+- **Wikipedia bios:** Person pages carry a committed Wikipedia extract and credited hotlinked portrait, fetched by a manual script rather than at build time. Portraits without established reuse terms are withheld.
 - **Canonical tags:** Timelines are tagged from a fixed vocabulary of 17 IDs, which drives a tag index, per-tag listings, and one level of sport sub-categories.
 - **Client-side search and filters:** The timeline listing searches full article text and filters by read state, recency, tag, and sub-category; each list view remembers its own filters.
 - **Infinite scroll:** Lists load in batches of 24 as you scroll, with a keyboard control and a no-JavaScript fallback list.
@@ -283,6 +283,6 @@ Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md), nev
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE.md) file for details.
+The project's original software and documentation are licensed under the [MIT License](LICENSE.md). Imported Wikipedia biographies are attributed to Wikipedia contributors under CC BY-SA 4.0; portraits retain their individual terms. These imports are excluded from the MIT grant. See [third-party content and attribution](THIRD_PARTY.md) for the stored credits, modification notices, and refresh procedure.
 
 [⬆ back to top](#table-of-contents)

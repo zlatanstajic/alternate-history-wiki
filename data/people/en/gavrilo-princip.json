@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Gavrilo_Princip%2C_cell%2C_headshot%2C_bw_%28cropped%29.jpg/330px-Gavrilo_Princip%2C_cell%2C_headshot%2C_bw_%28cropped%29.jpg",
   "imageAlt": "Gavrilo Princip",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:14:14.075Z"
+  "fetchedAt": "2026-07-16T20:14:14.075Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Unknown author Unknown author",
+    "credit": "ap998281903921 . media.npr.org. (for date [1 ])",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Gavrilo_Princip,_cell,_headshot,_bw_(cropped).jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gavrilo_Princip,_cell,_headshot,_bw_(cropped).jpg"
+  }
 }

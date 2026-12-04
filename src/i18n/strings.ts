@@ -87,6 +87,11 @@ export const en = {
   personMetaDescription: 'Notable figure across {count} alternate-history timeline(s) on this wiki.',
   personMentionedIn: 'This person is mentioned in the following timelines',
   bioSource: 'Source: Wikipedia',
+  bioAuthors: 'Wikipedia contributors',
+  bioExcerpt: 'Excerpt from the linked article; its history lists the contributors.',
+  bioChanges: 'Transliterated to Serbian Latin; redundant parentheticals may have been removed.',
+  portraitSource: 'Portrait source',
+  portraitChanges: 'Thumbnail; cropped to fit the display.',
 } as const;
 
 export type TKey = keyof typeof en;
@@ -177,6 +182,11 @@ export const sr: Record<TKey, string> = {
     'Značajna ličnost u {count} hronologija alternativne istorije na ovom vikiju.',
   personMentionedIn: 'Ova osoba se pominje u sledećim hronologijama',
   bioSource: 'Izvor: Vikipedija',
+  bioAuthors: 'Saradnici Vikipedije',
+  bioExcerpt: 'Odlomak iz povezanog članka; istorija članka navodi saradnike.',
+  bioChanges: 'Preslovljeno na srpsku latinicu; suvišni izrazi u zagradama mogli su biti uklonjeni.',
+  portraitSource: 'Izvor portreta',
+  portraitChanges: 'Umanjena slika; isečena radi prikaza.',
 };
 
 export const dictionaries: Record<Lang, Record<TKey, string>> = { en, sr };

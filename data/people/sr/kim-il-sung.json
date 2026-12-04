@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Kim_Il_Sung_Portrait-2.jpg/330px-Kim_Il_Sung_Portrait-2.jpg",
   "imageAlt": "Kim Il Sung",
   "sourceLang": "sr",
-  "fetchedAt": "2026-07-16T20:15:59.220Z"
+  "fetchedAt": "2026-07-16T20:15:59.220Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": true,
+  "imageAttribution": {
+    "author": "Unknown artist Unknown artist",
+    "credit": "Kim Il-sung Portrait.jpg",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kim_Il_Sung_Portrait-2.jpg"
+  }
 }

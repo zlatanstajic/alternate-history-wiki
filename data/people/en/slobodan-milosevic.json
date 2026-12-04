@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Stevan_Kragujevi%C4%87%2C_Slobodan_Milo%C5%A1evi%C4%87%2C_portret_%28cropped%29.jpg/330px-Stevan_Kragujevi%C4%87%2C_Slobodan_Milo%C5%A1evi%C4%87%2C_portret_%28cropped%29.jpg",
   "imageAlt": "Slobodan Milošević",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:14:46.925Z"
+  "fetchedAt": "2026-07-16T20:14:46.925Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Stevan Kragujević",
+    "credit": "This image has been extracted from another file",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stevan_Kragujevi%C4%87,_Slobodan_Milo%C5%A1evi%C4%87,_portret_(cropped).jpg"
+  }
 }

@@ -6,5 +6,15 @@
   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Milo%C5%A1_Obrenovi%C4%87_1848.jpg/330px-Milo%C5%A1_Obrenovi%C4%87_1848.jpg",
   "imageAlt": "Miloš Obrenović",
   "sourceLang": "en",
-  "fetchedAt": "2026-07-16T20:14:33.302Z"
+  "fetchedAt": "2026-07-16T20:14:33.302Z",
+  "bioLicense": "CC BY-SA 4.0",
+  "bioLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "bioModified": false,
+  "imageAttribution": {
+    "author": "Unidentified painter",
+    "credit": "http://www.srpskidespot.org.yu/Slike/knezMilosObrenovic.htm",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Milo%C5%A1_Obrenovi%C4%87_1848.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Milo%C5%A1_Obrenovi%C4%87_1848.jpg"
+  }
 }
