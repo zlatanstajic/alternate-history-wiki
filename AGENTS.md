@@ -4,7 +4,7 @@ Guidance for any coding agent working in this repository. This file is the singl
 
 ## Overview
 
-A React 18 / TypeScript / Vite static-site generator. Content is plain text: each `data/timelines/<locale>/<slug>.txt` file holds a title, three required metadata fields, and localized section markers. The build parses those files, derives the People and Tags sections from their metadata, and pre-renders every route to static HTML through `react-dom/server`. There is no server, no database, no `.env` file, and no runtime content fetching — the deployed site is static HTML with a hydrating React bundle over it.
+A React 19 / TypeScript / Vite static-site generator. Content is plain text: each `data/timelines/<locale>/<slug>.txt` file holds a title, three required metadata fields, and localized section markers. The build parses those files, derives the People and Tags sections from their metadata, and pre-renders every route to static HTML through `react-dom/server`. There is no server, no database, no `.env` file, and no runtime content fetching — the deployed site is static HTML with a hydrating React bundle over it.
 
 Locales are `en` (site root) and `sr` (under `/sr/`, Serbian Latin). Only UI chrome is translated; article prose is authored separately per locale.
 

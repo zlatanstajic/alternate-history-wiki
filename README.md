@@ -3,9 +3,9 @@
 [![Deploy](https://github.com/zlatanstajic/alternate-history-wiki/actions/workflows/pages.yml/badge.svg)](https://github.com/zlatanstajic/alternate-history-wiki/actions/workflows/pages.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE.md)
 [![Coverage: 90%+](https://img.shields.io/badge/Coverage-90%25%2B-brightgreen.svg)](https://github.com/zlatanstajic/alternate-history-wiki/actions)
-[![React 18](https://img.shields.io/badge/React-18-61DAFB.svg)](https://react.dev/)
-[![TypeScript 5](https://img.shields.io/badge/TypeScript-5-3178C6.svg)](https://www.typescriptlang.org/)
-[![Vite 6](https://img.shields.io/badge/Vite-6-646CFF.svg)](https://vite.dev/)
+[![React 19](https://img.shields.io/badge/React-19-61DAFB.svg)](https://react.dev/)
+[![TypeScript 7](https://img.shields.io/badge/TypeScript-7-3178C6.svg)](https://www.typescriptlang.org/)
+[![Vite 8](https://img.shields.io/badge/Vite-8-646CFF.svg)](https://vite.dev/)
 
 > Recorded history, reimagined.
 
@@ -58,8 +58,8 @@ A React and TypeScript static-site generator for alternate-history timelines. Ea
 
 ## Tech Stack
 
-- **Frontend:** React 18 and TypeScript 5
-- **Build:** Vite 6 with a custom virtual module that loads content at build time, plus a `react-dom/server` pre-render step
+- **Frontend:** React 19 and TypeScript 7
+- **Build:** Vite 8 with a custom virtual module that loads content at build time, plus a `react-dom/server` pre-render step
 - **Content:** Plain-text files under [`data/timelines/`](data/timelines) and committed JSON under [`data/people/`](data/people)
 - **Testing:** Vitest and Testing Library with v8 coverage, gated at 90% lines
 - **Hosting:** GitHub Pages via GitHub Actions
