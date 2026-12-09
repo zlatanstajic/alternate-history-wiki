@@ -1,6 +1,6 @@
 # Alternate History Wiki
 
-[![Deploy](https://github.com/zlatanstajic/alternate-history-wiki/actions/workflows/pages.yml/badge.svg)](https://github.com/zlatanstajic/alternate-history-wiki/actions/workflows/pages.yml)
+[![CI and Pages](https://github.com/zlatanstajic/alternate-history-wiki/actions/workflows/pages.yml/badge.svg)](https://github.com/zlatanstajic/alternate-history-wiki/actions/workflows/pages.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE.md)
 [![Coverage: 90%+](https://img.shields.io/badge/Coverage-90%25%2B-brightgreen.svg)](https://github.com/zlatanstajic/alternate-history-wiki/actions)
 [![React 18](https://img.shields.io/badge/React-18-61DAFB.svg)](https://react.dev/)
