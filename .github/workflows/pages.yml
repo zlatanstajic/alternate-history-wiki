@@ -24,6 +24,8 @@ jobs:
         with:
           node-version-file: .nvmrc
       - run: npm ci
+      - run: npm run check
+      - run: npm run gen:seo:check
       - run: npx tsc --noEmit -p tsconfig.test.json
       - run: npm run test:coverage
       - run: npm run build
