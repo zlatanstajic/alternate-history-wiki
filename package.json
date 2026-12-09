@@ -4,6 +4,23 @@
   "type": "module",
   "description": "Static site for browsing alternate-history timelines",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zlatanstajic/alternate-history-wiki.git"
+  },
+  "homepage": "https://zlatanstajic.github.io/alternate-history-wiki/",
+  "bugs": {
+    "url": "https://github.com/zlatanstajic/alternate-history-wiki/issues"
+  },
+  "keywords": [
+    "alternate-history",
+    "static-site-generator",
+    "react",
+    "typescript",
+    "vite",
+    "github-pages",
+    "i18n"
+  ],
   "engines": {
     "node": "24.x"
   },
