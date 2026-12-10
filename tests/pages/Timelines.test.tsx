@@ -1,5 +1,5 @@
-import { describe, it, expect, beforeEach } from 'vitest';
-import { render, screen, within, act } from '@testing-library/react';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { render, screen, within, act, fireEvent } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
 import userEvent from '@testing-library/user-event';
 import { LangProvider } from '../../src/i18n/LangContext';
@@ -184,6 +184,28 @@ describe('Timelines page', () => {
     await user.type(screen.getByRole('searchbox'), 'roman survives');
     expect(screen.getAllByRole('listitem').length).toBe(1);
     expect(screen.getByText('Roman Empire Survives')).toBeInTheDocument();
+  });
+
+  it('cancels pending search persistence when the page unmounts', () => {
+    vi.useFakeTimers();
+    const { unmount } = renderList();
+    try {
+      fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'roman survives' } });
+      expect(screen.getByRole('searchbox')).toHaveValue('roman survives');
+      unmount();
+      window.history.pushState({}, '', '/people/');
+      const storedBefore = localStorage.getItem('ahw:data');
+
+      act(() => vi.advanceTimersByTime(300));
+
+      expect(location.pathname).toBe('/people/');
+      expect(location.search).toBe('');
+      expect(localStorage.getItem('ahw:data')).toBe(storedBefore);
+    } finally {
+      unmount();
+      vi.clearAllTimers();
+      vi.useRealTimers();
+    }
   });
 
   it('shows no-matches when nothing hits', async () => {

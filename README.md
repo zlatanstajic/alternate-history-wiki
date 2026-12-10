@@ -1,11 +1,11 @@
 # Alternate History Wiki
 
-[![Deploy](https://github.com/zlatanstajic/alternate-history-wiki/actions/workflows/pages.yml/badge.svg)](https://github.com/zlatanstajic/alternate-history-wiki/actions/workflows/pages.yml)
+[![CI and Pages](https://github.com/zlatanstajic/alternate-history-wiki/actions/workflows/pages.yml/badge.svg)](https://github.com/zlatanstajic/alternate-history-wiki/actions/workflows/pages.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE.md)
 [![Coverage: 90%+](https://img.shields.io/badge/Coverage-90%25%2B-brightgreen.svg)](https://github.com/zlatanstajic/alternate-history-wiki/actions)
-[![React 18](https://img.shields.io/badge/React-18-61DAFB.svg)](https://react.dev/)
-[![TypeScript 5](https://img.shields.io/badge/TypeScript-5-3178C6.svg)](https://www.typescriptlang.org/)
-[![Vite 6](https://img.shields.io/badge/Vite-6-646CFF.svg)](https://vite.dev/)
+[![React 19](https://img.shields.io/badge/React-19-61DAFB.svg)](https://react.dev/)
+[![TypeScript 7](https://img.shields.io/badge/TypeScript-7-3178C6.svg)](https://www.typescriptlang.org/)
+[![Vite 8](https://img.shields.io/badge/Vite-8-646CFF.svg)](https://vite.dev/)
 
 > Recorded history, reimagined.
 
@@ -58,8 +58,8 @@ A React and TypeScript static-site generator for alternate-history timelines. Ea
 
 ## Tech Stack
 
-- **Frontend:** React 18 and TypeScript 5
-- **Build:** Vite 6 with a custom virtual module that loads content at build time, plus a `react-dom/server` pre-render step
+- **Frontend:** React 19 and TypeScript 7
+- **Build:** Vite 8 with a custom virtual module that loads content at build time, plus a `react-dom/server` pre-render step
 - **Content:** Plain-text files under [`data/timelines/`](data/timelines) and committed JSON under [`data/people/`](data/people)
 - **Testing:** Vitest and Testing Library with v8 coverage, gated at 90% lines
 - **Hosting:** GitHub Pages via GitHub Actions
@@ -263,7 +263,7 @@ git commit --no-verify
 
 ## Continuous Integration
 
-Pushes to `master`, pull requests against `master`, and manual `workflow_dispatch` runs trigger [`.github/workflows/pages.yml`](.github/workflows/pages.yml). The `build` job installs dependencies with `npm ci` on the Node.js version in [`.nvmrc`](.nvmrc), type-checks the test tree with `npx tsc --noEmit -p tsconfig.test.json`, runs `npm run test:coverage`, and runs `npm run build`, which type-checks the build tree. It then runs `npm run check:site`, installs Chromium with its system dependencies, and runs `npm run test:e2e` against the generated output. Browser failure artifacts are retained for seven days. On pushes and manual runs, the `deploy` job then publishes `dist/` to GitHub Pages; pull requests run the checks only. A failing check aborts the deploy.
+Pushes to `master`, pull requests against `master`, and manual `workflow_dispatch` runs trigger [`.github/workflows/pages.yml`](.github/workflows/pages.yml). The `build` job installs dependencies with `npm ci` on the Node.js version in [`.nvmrc`](.nvmrc), runs `npm run check` (the parser check over every committed timeline file) and `npm run gen:seo:check` (the drift guard for the generated EN↔SR pair maps), type-checks the test tree with `npx tsc --noEmit -p tsconfig.test.json`, runs `npm run test:coverage`, and runs `npm run build`, which type-checks the build tree. It then runs `npm run check:site`, installs Chromium with its system dependencies, and runs `npm run test:e2e` against the generated output. Browser failure artifacts are retained for seven days. On pushes and manual runs, the `deploy` job then publishes `dist/` to GitHub Pages; pull requests run the checks only. A failing check aborts the deploy.
 
 Enable Pages once under **Settings → Pages → Source: GitHub Actions**. Because `vite build` runs with `emptyOutDir: false`, CI's fresh checkout is the authoritative build after content deletions or renames.
 
