@@ -1,0 +1,56 @@
+name: Timeline proposal or content correction
+description: Propose a new alternate-history timeline or a correction to existing content
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Timelines are plain-text files at `data/timelines/<locale>/<slug>.txt`. See the README [Content Format](https://github.com/zlatanstajic/alternate-history-wiki#content-format) section for the required title, metadata fields and section markers.
+        Per [CONTRIBUTING.md](https://github.com/zlatanstajic/alternate-history-wiki/blob/master/CONTRIBUTING.md), open an issue first, then send a pull request from an `issues/<number>-<slug>` branch.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What are you proposing?
+      options:
+        - A new timeline
+        - A correction to an existing timeline
+    validations:
+      required: true
+  - type: dropdown
+    id: locale
+    attributes:
+      label: Language
+      options:
+        - English (en)
+        - Serbian Latin (sr)
+        - Both
+    validations:
+      required: true
+  - type: input
+    id: existing-timeline
+    attributes:
+      label: Existing timeline
+      description: For a correction, the page URL or the `data/timelines/<locale>/<slug>.txt` path. Leave empty for a new timeline.
+    validations:
+      required: false
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: For a new timeline, the title, the point of divergence and a short outline of the recorded and alternate history. For a correction, what is wrong and what it should say.
+    validations:
+      required: true
+  - type: input
+    id: tags
+    attributes:
+      label: Suggested tags
+      description: Optional. Tags come from the closed vocabulary in the README Content Format section, 2 to 4 per timeline.
+    validations:
+      required: false
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Optional. Links that support the recorded-history part or the correction.
+    validations:
+      required: false
