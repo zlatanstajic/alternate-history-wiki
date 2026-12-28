@@ -1,5 +1,5 @@
-import { describe, it, expect, beforeEach } from 'vitest';
-import { render, screen, within, act } from '@testing-library/react';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { render, screen, within, act, fireEvent } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
 import userEvent from '@testing-library/user-event';
 import { LangProvider } from '../../src/i18n/LangContext';
@@ -118,6 +118,28 @@ describe('People page', () => {
     const items = screen.getAllByRole('listitem');
     expect(items.length).toBe(1);
     expect(within(items[0]).getByText('nikola-tesla')).toBeInTheDocument();
+  });
+
+  it('cancels pending search persistence when the page unmounts', () => {
+    vi.useFakeTimers();
+    const { unmount } = renderList();
+    try {
+      fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'tesla' } });
+      expect(screen.getByRole('searchbox')).toHaveValue('tesla');
+      unmount();
+      window.history.pushState({}, '', '/timelines/');
+      const storedBefore = localStorage.getItem('ahw:data');
+
+      act(() => vi.advanceTimersByTime(300));
+
+      expect(location.pathname).toBe('/timelines/');
+      expect(location.search).toBe('');
+      expect(localStorage.getItem('ahw:data')).toBe(storedBefore);
+    } finally {
+      unmount();
+      vi.clearAllTimers();
+      vi.useRealTimers();
+    }
   });
 
   it('resets the visible window to 24 after auto-loading more then searching', async () => {

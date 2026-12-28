@@ -139,6 +139,8 @@ export function Timelines({ initialIndex }: { initialIndex?: SearchEntry[] } = {
   const [mounted, setMounted] = useState(false);
   const searchDebounce = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
+  useEffect(() => () => clearTimeout(searchDebounce.current), []);
+
   // Load data + restore state from URL/localStorage on mount, wire popstate.
   useEffect(() => {
     setMounted(true);
